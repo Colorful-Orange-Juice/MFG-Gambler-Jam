@@ -1,9 +1,12 @@
 name: Sync Project Board Status
 
 on:
-  create: # Triggers when a new branch is pushed
+  create:
   pull_request:
     types: [opened, ready_for_review]
+
+env:
+  PROJECT_NUMBER: 1   # the number in your project URL, e.g. /projects/1
 
 jobs:
   update-status:
@@ -16,22 +19,45 @@ jobs:
           ISSUE_NUM=$(echo "$BRANCH_NAME" | grep -oE '^[0-9]+|/[0-9]+' | grep -oE '[0-9]+' | head -n 1)
           echo "issue_number=$ISSUE_NUM" >> $GITHUB_OUTPUT
 
+      - name: Look up project item ID
+        id: item
+        if: steps.branch.outputs.issue_number != ''
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_PAT }}
+        run: |
+          ITEM_ID=$(gh api graphql \
+            -F owner="${{ github.repository_owner }}" \
+            -F repo="${{ github.event.repository.name }}" \
+            -F num=${{ steps.branch.outputs.issue_number }} \
+            -f query='
+              query($owner:String!, $repo:String!, $num:Int!) {
+                repository(owner:$owner, name:$repo) {
+                  issue(number:$num) {
+                    projectItems(first:20) {
+                      nodes { id project { number } }
+                    }
+                  }
+                }
+              }' \
+            --jq ".data.repository.issue.projectItems.nodes[] | select(.project.number == ${PROJECT_NUMBER}) | .id")
+          echo "item_id=$ITEM_ID" >> $GITHUB_OUTPUT
+
       - name: Move to In Progress (On Branch Creation)
-        if: github.event_name == 'create' && github.event.ref_type == 'branch' && steps.branch.outputs.issue_number != ''
+        if: github.event_name == 'create' && github.event.ref_type == 'branch' && steps.item.outputs.item_id != ''
         uses: titoportas/update-project-fields@v0.1.0
         with:
           project-url: https://github.com/orgs/Colorful-Orange-Juice/projects/2
           github-token: ${{ secrets.PROJECT_PAT }}
-          issue-number: ${{ steps.branch.outputs.issue_number }}
-          field-name: Status
-          field-value: In Progress
+          item-id: ${{ steps.item.outputs.item_id }}
+          field-keys: Status
+          field-values: In Progress
 
       - name: Move to In Review (On PR Open)
-        if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && steps.branch.outputs.issue_number != ''
+        if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && steps.item.outputs.item_id != ''
         uses: titoportas/update-project-fields@v0.1.0
         with:
           project-url: https://github.com/orgs/Colorful-Orange-Juice/projects/2
           github-token: ${{ secrets.PROJECT_PAT }}
-          issue-number: ${{ steps.branch.outputs.issue_number }}
-          field-name: Status
-          field-value: In Review
+          item-id: ${{ steps.item.outputs.item_id }}
+          field-keys: Status
+          field-values: In Review
