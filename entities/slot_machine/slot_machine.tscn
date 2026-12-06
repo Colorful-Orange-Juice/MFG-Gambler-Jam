@@ -7,21 +7,21 @@
 script = ExtResource("1_8y3ck")
 BASE_SPIN_TIME = 5.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1572181035]
-
-[node name="SlotReel" parent="CanvasLayer" unique_id=149180973 instance=ExtResource("1_02bot")]
-
-[node name="SlotReel2" parent="CanvasLayer" unique_id=1789030457 instance=ExtResource("1_02bot")]
-position = Vector2(128, 0)
-
-[node name="SlotReel3" parent="CanvasLayer" unique_id=858466413 instance=ExtResource("1_02bot")]
-position = Vector2(256, 0)
-
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=1417181685]
+[node name="Button" type="Button" parent="." unique_id=1417181685]
 offset_left = 528.0
 offset_top = 460.0
 offset_right = 570.0
 offset_bottom = 491.0
 text = "Spin"
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[node name="ReelCollection" type="CanvasLayer" parent="." unique_id=1572181035]
+
+[node name="SlotReel" parent="ReelCollection" unique_id=149180973 instance=ExtResource("1_02bot")]
+
+[node name="SlotReel2" parent="ReelCollection" unique_id=1789030457 instance=ExtResource("1_02bot")]
+position = Vector2(128, 0)
+
+[node name="SlotReel3" parent="ReelCollection" unique_id=858466413 instance=ExtResource("1_02bot")]
+position = Vector2(256, 0)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

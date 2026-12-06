@@ -13,26 +13,26 @@
 script = ExtResource("1_esl2c")
 symbol_textures = Array[Texture2D]([ExtResource("1_sclar"), ExtResource("2_esl2c"), ExtResource("3_rol4m"), ExtResource("5_mb3tb"), ExtResource("6_1rbus"), ExtResource("7_h05r1"), ExtResource("8_ttvvm")])
 
-[node name="TextureRect0" type="TextureRect" parent="." unique_id=830592361]
+[node name="NextSymbol" type="TextureRect" parent="." unique_id=830592361]
 offset_top = -128.0
 offset_right = 256.0
 offset_bottom = 128.0
 scale = Vector2(0.5, 0.5)
 
-[node name="TextureRect1" type="TextureRect" parent="." unique_id=1960012020]
+[node name="TopSymbol" type="TextureRect" parent="." unique_id=1960012020]
 offset_right = 256.0
 offset_bottom = 256.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_sclar")
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=1744906591]
+[node name="MiddleSymbol1" type="TextureRect" parent="." unique_id=1744906591]
 offset_top = 128.0
 offset_right = 256.0
 offset_bottom = 384.0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_esl2c")
 
-[node name="TextureRect3" type="TextureRect" parent="." unique_id=1171721657]
+[node name="BottomSymbol" type="TextureRect" parent="." unique_id=1171721657]
 offset_top = 256.0
 offset_right = 256.0
 offset_bottom = 512.0

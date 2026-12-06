@@ -1,7 +1,9 @@
 class_name slot_machine extends Node2D
 
-@onready var canvas_layer : CanvasLayer = $CanvasLayer
-@onready var button : Button = $CanvasLayer/Button
+@onready var canvas_layer : CanvasLayer = $ReelCollection
+@onready var button : Button = $Button
+
+@export var DEBUG_SLOTS : bool = false
 
 ## List of reels in the scene, built in ready
 var reels : Array[SlotReel] = []
@@ -17,7 +19,7 @@ var _target_grid : Array[Array] = []
 func _ready() -> void:
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in canvas_layer.get_children():
-		if child is Node2D and child.name.contains("SlotReel"):
+		if child is Node2D and child.name.contains("SlotReel") and child.visible:
 			reels.append(child)
 			(child as SlotReel).spin_finished.connect(_handle_spin_finshed)
 
@@ -25,6 +27,9 @@ func _ready() -> void:
 func spin() -> void:
 	_target_grid = _roll_outcome()
 	
+	if (OS.is_debug_build() and DEBUG_SLOTS):
+		print(_target_grid)
+
 	for col in reels.size():
 		var col_targets : Array[int] = [
 			_target_grid[col][0], # Top
@@ -36,7 +41,6 @@ func spin() -> void:
 ## Sets a targetted outcome
 func _roll_outcome() -> Array[Array]:
 	# Modify this method to create weighted outcomes
-	
 	var result : Array[Array] = []
 	
 	for col in reels.size():

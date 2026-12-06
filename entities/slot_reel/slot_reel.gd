@@ -3,7 +3,7 @@ class_name SlotReel extends Node2D
 signal spin_finished
 
 const TILE_SIZE : float = 128.0
-const VISIBLE_ROWS: int = 3
+@export var VISIBLE_ROWS: int = 3
 
 ## Actual textures for each symbol
 @export var symbol_textures : Array[Texture2D]
@@ -46,6 +46,7 @@ func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float 
 	tween.tween_method(_on_scroll_step, 0.0, total_distance, duration)
 	
 	await tween.finished
+	_reset_tile_positions_final()
 	# Emit spin_finished on exit
 	spin_finished.emit()
 
@@ -69,8 +70,8 @@ func _get_next_texture() -> Texture2D:
 	var remaining : int = _total_steps - _steps_completed
 	
 	# Check final 3 wraps, injecting targetted symbols
-	if (remaining < VISIBLE_ROWS and remaining >= 0):
-		var symbol_id : int = _target_symbols[remaining]
+	if (remaining >= 1 and remaining <= VISIBLE_ROWS):
+		var symbol_id : int = _target_symbols[remaining-1]
 		return symbol_textures[symbol_id]
 	
 	# Every other wrap, pick a random symbol
@@ -79,3 +80,8 @@ func _get_next_texture() -> Texture2D:
 func _reset_tile_positions() -> void:
 	for i in _tiles.size():
 		_tiles[i].position.y = (i - 1) * TILE_SIZE
+
+## Snaps tiles to the nearest tile boundary
+func _reset_tile_positions_final() -> void:
+	for tile in _tiles:
+		tile.position.y = roundf(tile.position.y / TILE_SIZE) * TILE_SIZE
