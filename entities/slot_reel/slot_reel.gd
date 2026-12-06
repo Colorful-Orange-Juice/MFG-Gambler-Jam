@@ -3,7 +3,7 @@ class_name SlotReel extends Node2D
 signal spin_finished
 
 const TILE_SIZE : float = 128.0
-@export var VISIBLE_ROWS: int = 3
+var VISIBLE_ROWS: int
 
 ## Actual textures for each symbol
 @export var symbol_textures : Array[Texture2D]
@@ -25,6 +25,8 @@ func _ready() -> void:
 	for child in get_children():
 		if child is TextureRect:
 			_tiles.append(child)
+	
+	VISIBLE_ROWS = _tiles.size() - 1
 	_reset_tile_positions()
 	
 	# Initialize tiles with random textures
