@@ -12,7 +12,9 @@ signal timeout
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_clock.max_value = TIMER_LENGTH as float
-	_timer.wait_time = TIMER_LENGTH
+	_clock.value = TIMER_LENGTH as float
+	
+	_timer.wait_time = TIMER_LENGTH as float
 	_timer.timeout.connect(_on_timeout)
 
 func _process(delta: float) -> void:
@@ -33,4 +35,4 @@ func _on_timeout() -> void:
 
 ## Updates the clock ui element by delta seconds
 func _update_ui(delta: float) -> void:
-	_clock.value += delta
+	_clock.value -= delta
