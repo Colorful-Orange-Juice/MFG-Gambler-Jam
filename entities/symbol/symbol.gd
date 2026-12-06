@@ -99,3 +99,9 @@ func _set_attrs(symbol : Dictionary) -> void:
 	value = symbol.value
 	type = symbol.type
 	sprite.texture = load(symbol.texture)
+
+func equals(other : Symbol) -> bool:
+	return type == other.type
+
+func _to_string():
+	return type

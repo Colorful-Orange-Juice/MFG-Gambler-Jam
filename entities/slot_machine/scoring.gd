@@ -45,7 +45,7 @@ const PATTERNS = [
 	}
 ]
 
-func get_score(g : Array) -> int:
+func get_score(g : Array[Array]) -> int:
 	var score : int = 0
 	grid = g
 	for r in len(grid):
@@ -82,7 +82,7 @@ func search_for_pattern(target_symbol, r, c, dr, dc) -> int:
 		return 0
 	var current_symbol = grid[r][c]
 	# replace with symbol comparison method
-	if current_symbol != target_symbol:
+	if not current_symbol.equals(target_symbol):
 		return 0
 	else:
 		var next_r : int = r + dr

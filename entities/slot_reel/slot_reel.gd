@@ -8,7 +8,7 @@ var VISIBLE_ROWS: int
 ## Actual textures for each symbol
 @export var symbols : Array[Symbol]
 
-## List of texture rects in the scene (1 non-visible + 3 visible)
+## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
 var _target_symbols: Array[int] = [] # [top_ip, mid_id, bottom_id]
 
@@ -89,4 +89,4 @@ func _reset_tile_positions_final() -> void:
 		symbol.position.y = roundf(symbol.position.y / TILE_SIZE) * TILE_SIZE
 
 func symbols_to_array() -> Array[Symbol]:
-	return []
+	return _symbols.slice(0, _symbols.size() - 1)
