@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://diwr0qcu3jf4r"]
+
+[ext_resource type="Texture2D" uid="uid://chkxgu57ia101" path="res://assets/icon.svg" id="1_ptfcr"]
+[ext_resource type="Script" uid="uid://dilg48yonsuf8" path="res://entities/upgrade_button/upgrade_button.gd" id="2_asbca"]
+
+[node name="UpgradeButton" type="Button" unique_id=738225994]
+z_index = 3
+z_as_relative = false
+offset_right = 136.0
+offset_bottom = 182.0
+tooltip_text = "Unlocks an Upgrade"
+disabled = true
+text = "Upgrade"
+icon = ExtResource("1_ptfcr")
+icon_alignment = 1
+vertical_icon_alignment = 0
+script = ExtResource("2_asbca")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
