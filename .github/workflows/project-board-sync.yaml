@@ -52,13 +52,3 @@ jobs:
           item-id: ${{ steps.item.outputs.item_id }}
           field-keys: Status
           field-values: In Progress
-
-      - name: Move to In Review (On PR Open)
-        if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && steps.item.outputs.item_id != ''
-        uses: titoportas/update-project-fields@v0.1.0
-        with:
-          project-url: https://github.com/orgs/Colorful-Orange-Juice/projects/2
-          github-token: ${{ secrets.PROJECT_PAT }}
-          item-id: ${{ steps.item.outputs.item_id }}
-          field-keys: Status
-          field-values: In Review
