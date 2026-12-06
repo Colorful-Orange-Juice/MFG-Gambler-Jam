@@ -31,13 +31,13 @@ const PATTERNS = [
 		"mult": 3,
 		"min": 3
 	},
-	{ # right
+	{ # down
 		"dr": 1,
 		"dc": 0,
 		"mult": 2,
 		"min": 3
 	},
-	{ # down
+	{ # right
 		"dr": 0,
 		"dc": 1,
 		"mult": 2,

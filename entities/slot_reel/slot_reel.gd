@@ -2,14 +2,14 @@ class_name SlotReel extends Node2D
 
 signal spin_finished
 
-const TILE_SIZE : float = 128.0
+const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
 
 ## Actual textures for each symbol
-@export var symbol_textures : Array[Texture2D]
+@export var symbols : Array[Symbol]
 
 ## List of texture rects in the scene (1 non-visible + 3 visible)
-var _tiles: Array[TextureRect] = []
+var _symbols: Array[Symbol] = []
 var _target_symbols: Array[int] = [] # [top_ip, mid_id, bottom_id]
 
 ## Total of number of steps to take
@@ -23,15 +23,15 @@ func _ready() -> void:
 	# Dynamic creation of _tiles array to allow for expanding size
 	# Required: One tile must remain off screen
 	for child in get_children():
-		if child is TextureRect:
-			_tiles.append(child)
+		if child is Symbol:
+			_symbols.append(child)
 	
-	VISIBLE_ROWS = _tiles.size() - 1
+	VISIBLE_ROWS = _symbols.size() - 1
 	_reset_tile_positions()
 	
 	# Initialize tiles with random textures
-	for tile in _tiles:
-		tile.texture = symbol_textures.pick_random()
+	for symbol in _symbols:
+		symbol.randomize()
 
 func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float = 1.0) -> void:
 	_target_symbols = target_ids
@@ -57,33 +57,36 @@ func _on_scroll_step(curr_px: float) -> void:
 	_last_scroll_px = curr_px
 	
 	# Move every tile on reel
-	for tile in _tiles:
-		tile.position.y += delta
+	for symbol in _symbols:
+		symbol.position.y += delta
 	
 	# Check if the tile has crossed below the visible bottom (VISIBLE_ROWS * TILE_SIZE)
-	for tile in _tiles:
+	for symbol in _symbols:
 		# -1 to avoid floating point errors
-		if (tile.position.y > VISIBLE_ROWS * TILE_SIZE - 1):
-			tile.position.y -= _tiles.size() * TILE_SIZE
+		if (symbol.position.y > VISIBLE_ROWS * TILE_SIZE - 1):
+			symbol.position.y -= _symbols.size() * TILE_SIZE
 			_steps_completed += 1
-			tile.texture = _get_next_texture()
+			_set_next_symbol(symbol)
 
-func _get_next_texture() -> Texture2D:
+func _set_next_symbol(sym : Symbol) -> void:
 	var remaining : int = _total_steps - _steps_completed
 	
 	# Check final 3 wraps, injecting targetted symbols
 	if (remaining >= 1 and remaining <= VISIBLE_ROWS):
 		var symbol_id : int = _target_symbols[remaining-1]
-		return symbol_textures[symbol_id]
+		sym.set_to(symbol_id)
 	
 	# Every other wrap, pick a random symbol
-	return symbol_textures.pick_random()
+	sym.randomize()
 
 func _reset_tile_positions() -> void:
-	for i in _tiles.size():
-		_tiles[i].position.y = (i - 1) * TILE_SIZE
+	for i in _symbols.size():
+		_symbols[i].position.y = (i - 1) * TILE_SIZE
 
 ## Snaps tiles to the nearest tile boundary
 func _reset_tile_positions_final() -> void:
-	for tile in _tiles:
-		tile.position.y = roundf(tile.position.y / TILE_SIZE) * TILE_SIZE
+	for symbol in _symbols:
+		symbol.position.y = roundf(symbol.position.y / TILE_SIZE) * TILE_SIZE
+
+func symbols_to_array() -> Array[Symbol]:
+	return []
