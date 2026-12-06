@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://dyoyuc4povgsa"]
+
+[ext_resource type="Texture2D" uid="uid://chkxgu57ia101" path="res://assets/icon.svg" id="1_oite6"]
+[ext_resource type="Script" uid="uid://cbcfbov0cle6l" path="res://scenes/upgrade_menu/upgrade_menu.gd" id="1_vkj85"]
+[ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
+
+[sub_resource type="Theme" id="Theme_ps246"]
+default_font_size = 50
+
+[sub_resource type="Theme" id="Theme_vkj85"]
+default_font_size = 30
+
+[node name="UpgradeMenu" type="Control" unique_id=365608588]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vkj85")
+
+[node name="UpgradeCam" type="Camera2D" parent="." unique_id=1860538367]
+position = Vector2(960, 540)
+limit_left = -6720
+limit_top = -3780
+limit_right = 8640
+limit_bottom = 4860
+script = ExtResource("3_credd")
+
+[node name="MouseFilter" type="ColorRect" parent="." unique_id=2039263503]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7680.0
+offset_top = -4320.0
+offset_right = 7680.0
+offset_bottom = 4320.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="MouseFilter" unique_id=1467023025]
+
+[node name="NextDay" type="Button" parent="MouseFilter/CanvasLayer" unique_id=1834508924]
+offset_left = 48.0
+offset_top = 48.0
+offset_right = 276.0
+offset_bottom = 125.0
+theme = SubResource("Theme_ps246")
+text = "Next Day"
+
+[node name="Line2D" type="Line2D" parent="." unique_id=315193409]
+points = PackedVector2Array(958, 430, 958, 258)
+
+[node name="Line2D2" type="Line2D" parent="." unique_id=1957931505]
+points = PackedVector2Array(1072, 534, 1420, 680)
+
+[node name="SpeedUpgrade" type="Button" parent="." unique_id=1109354248]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -113.0
+offset_top = -110.0
+offset_right = 143.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vkj85")
+text = "Speed Increase"
+icon = ExtResource("1_oite6")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="SpeedUpgrade2" type="Button" parent="." unique_id=2144358330]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -501.0
+offset_right = 111.0
+offset_bottom = -281.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vkj85")
+disabled = true
+text = "Speed Increase"
+icon = ExtResource("1_oite6")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="SpeedUpgrade3" type="Button" parent="." unique_id=147152934]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 449.0
+offset_top = 37.0
+offset_right = 675.0
+offset_bottom = 257.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_vkj85")
+disabled = true
+text = "Speed Increase"
+icon = ExtResource("1_oite6")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[connection signal="mouse_entered" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_entered"]
+[connection signal="mouse_exited" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_exited"]
+[connection signal="pressed" from="MouseFilter/CanvasLayer/NextDay" to="." method="_on_next_day_pressed"]
+[connection signal="pressed" from="SpeedUpgrade" to="." method="_on_speed_upgrade_pressed"]
