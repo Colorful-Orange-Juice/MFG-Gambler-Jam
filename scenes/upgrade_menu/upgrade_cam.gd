@@ -1,11 +1,20 @@
 extends Camera2D
 
+const ZOOM_MIN : float = 0.125
+const ZOOM_MAX : float = 1
+const ZOOM_BUCKETS : int = 16
+var ZOOM_SCALE : float
+
 var panning : bool = false
 var over_button : bool = true
 
+func _ready() -> void:
+	ZOOM_SCALE = (ZOOM_MAX-ZOOM_MIN) / ZOOM_BUCKETS
+	zoom = Vector2.ONE * ZOOM_MIN
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if panning:
+		if panning and zoom.x != ZOOM_MIN:
 			position -= (event.relative).round()/zoom
 	
 	if event.is_action("cam_move"):
@@ -15,11 +24,9 @@ func _input(event: InputEvent) -> void:
 			panning = false
 	
 	if event.is_action("zoom_in"):
-		zoom.x = clampf(zoom.x+0.2, 1, 3)
-		zoom.y = clampf(zoom.y+0.2, 1, 3)
+		zoom = Vector2.ONE * clampf(zoom.x+ZOOM_SCALE, ZOOM_MIN, ZOOM_MAX)
 	if event.is_action("zoom_out"):
-		zoom.x = clampf(zoom.x-0.2, 1, 3)
-		zoom.y = clampf(zoom.y-0.2, 1, 3)
+		zoom = Vector2.ONE * clampf(zoom.x-ZOOM_SCALE, ZOOM_MIN, ZOOM_MAX)
 
 # mouse filter is everything EXCEPT the buttons
 func _on_mouse_filter_mouse_entered() -> void:
