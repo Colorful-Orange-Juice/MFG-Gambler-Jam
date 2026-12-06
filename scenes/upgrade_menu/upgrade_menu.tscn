@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyoyuc4povgsa"]
 
-[ext_resource type="Texture2D" uid="uid://dribhbxn6f6ht" path="res://assets/icon.svg" id="1_oite6"]
+[ext_resource type="Texture2D" uid="uid://chkxgu57ia101" path="res://assets/icon.svg" id="1_oite6"]
 [ext_resource type="Script" uid="uid://cbcfbov0cle6l" path="res://scenes/upgrade_menu/upgrade_menu.gd" id="1_vkj85"]
 [ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
 
@@ -68,8 +68,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -113.0
 offset_top = -110.0
-offset_right = 113.0
-offset_bottom = 110.0
+offset_right = 143.0
+offset_bottom = 146.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_vkj85")

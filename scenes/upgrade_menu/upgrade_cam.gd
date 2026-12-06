@@ -14,8 +14,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if panning and zoom.x != ZOOM_MIN:
-			position -= (event.relative).round()/zoom
+		if panning:
+			position =  get_screen_center_position() - (event.relative).round()/zoom
 	
 	if event.is_action("cam_move"):
 		if event.pressed:	# on press, allow if not on button
