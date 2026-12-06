@@ -8,10 +8,10 @@ script = ExtResource("1_8y3ck")
 BASE_SPIN_TIME = 5.0
 
 [node name="Button" type="Button" parent="." unique_id=1417181685]
-offset_left = 528.0
-offset_top = 460.0
-offset_right = 570.0
-offset_bottom = 491.0
+offset_left = 1319.0
+offset_top = 701.0
+offset_right = 1585.9032
+offset_bottom = 898.0
 text = "Spin"
 
 [node name="ReelCollection" type="CanvasLayer" parent="." unique_id=1572181035]

@@ -22,20 +22,21 @@ func _ready() -> void:
 		if child is Node2D and child.name.contains("SlotReel") and child.visible:
 			reels.append(child)
 			(child as SlotReel).spin_finished.connect(_handle_spin_finshed)
+			
+	_reset_reel_position()
 
 ## Spins the slot machine
 func spin() -> void:
 	_target_grid = _roll_outcome()
 	
 	if (OS.is_debug_build() and DEBUG_SLOTS):
-		print(_target_grid)
+		print(transpose_target())
 
 	for col in reels.size():
-		var col_targets : Array[int] = [
-			_target_grid[col][0], # Top
-			_target_grid[col][1], # Middle
-			_target_grid[col][2], # Bottom
-		]
+		var col_targets : Array[int] = []
+		for row in reels[0].VISIBLE_ROWS:
+			col_targets.append(_target_grid[col][row])
+			
 		reels[col].spin_to(col_targets, 10 + (col * 5), BASE_SPIN_TIME + (col * COL_SPIN_MULT))
 
 ## Sets a targetted outcome
@@ -45,7 +46,7 @@ func _roll_outcome() -> Array[Array]:
 	
 	for col in reels.size():
 		var col_ids : Array[int] = []
-		for row in 3:
+		for row in reels[0].VISIBLE_ROWS:
 			col_ids.append(randi_range(0, 6))
 		result.append(col_ids)
 	return result
@@ -64,3 +65,21 @@ func _handle_spin_finshed() -> void:
 	
 	if (signals_received >= reels.size()):
 		button.disabled = false
+
+func _reset_reel_position() -> void:
+	for i in reels.size():
+		reels[i].position.x = (i) * reels[i].TILE_SIZE
+		
+func transpose_target() -> Array[Array]:
+	var rows : int = _target_grid.size()
+	var cols : int = _target_grid[0].size()
+	var res : Array[Array] = []
+	
+	for c in range(cols):
+		var new_row := []
+		new_row.resize(rows)
+		for r in range(rows):
+			new_row[r] = _target_grid[r][c]
+		res.append(new_row)
+		
+	return res
