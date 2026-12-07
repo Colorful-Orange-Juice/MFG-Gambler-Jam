@@ -2,17 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="1_02bot"]
 [ext_resource type="Script" uid="uid://bn2v3u3821pnr" path="res://entities/slot_machine/slot_machine.gd" id="1_8y3ck"]
+[ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="2_qun03"]
 
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_8y3ck")
 BASE_SPIN_TIME = 5.0
 
-[node name="Button" type="Button" parent="." unique_id=1417181685]
-offset_left = 1319.0
-offset_top = 701.0
-offset_right = 1585.9032
-offset_bottom = 898.0
-text = "Spin"
+[node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("2_qun03")]
+offset_left = 818.0
+offset_top = 63.0
+offset_right = 818.0
+offset_bottom = 63.0
 
 [node name="ReelCollection" type="CanvasLayer" parent="." unique_id=1572181035]
 
@@ -23,5 +23,3 @@ position = Vector2(128, 0)
 
 [node name="SlotReel3" parent="ReelCollection" unique_id=858466413 instance=ExtResource("1_02bot")]
 position = Vector2(256, 0)
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,7 +1,7 @@
 class_name slot_machine extends Node2D
 
 @onready var canvas_layer : CanvasLayer = $ReelCollection
-@onready var button : Button = $Button
+@onready var lever : SlotLever = $SlotLever
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -22,11 +22,14 @@ func _ready() -> void:
 		if child is Node2D and child.name.contains("SlotReel") and child.visible:
 			reels.append(child)
 			(child as SlotReel).spin_finished.connect(_handle_spin_finshed)
-			
+	
 	_reset_reel_position()
+	
+	lever.lever_flipped.connect(spin)
 
 ## Spins the slot machine
 func spin() -> void:
+	signals_received = 0
 	_target_grid = _roll_outcome()
 	
 	if (OS.is_debug_build() and DEBUG_SLOTS):
@@ -51,21 +54,13 @@ func _roll_outcome() -> Array[Array]:
 		result.append(col_ids)
 	return result
 
-## Spin wheel and disable the button from being pressed
-func _on_button_pressed() -> void:
-	signals_received = 0
-	
-	# Repeated button presses mess up the tween, disable the button
-	button.disabled = true
-	spin()
-
 ## Wait until all reels have finished spinning before giving back button control
 func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
-		button.disabled = false
-
+		lever.handle_spins_finished()
+		
 func _reset_reel_position() -> void:
 	for i in reels.size():
 		reels[i].position.x = (i) * reels[i].TILE_SIZE
