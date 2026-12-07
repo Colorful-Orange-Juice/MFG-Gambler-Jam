@@ -5,9 +5,6 @@ signal spin_finished
 const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
 
-## Actual textures for each symbol
-@export var symbols : Array[Symbol]
-
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
 var _target_symbols: Array[int] = [] # [top_ip, mid_id, bottom_id]
@@ -75,6 +72,7 @@ func _set_next_symbol(sym : Symbol) -> void:
 	if (remaining >= 1 and remaining <= VISIBLE_ROWS):
 		var symbol_id : int = _target_symbols[remaining-1]
 		sym.set_to(symbol_id)
+		return
 	
 	# Every other wrap, pick a random symbol
 	sym.randomize()

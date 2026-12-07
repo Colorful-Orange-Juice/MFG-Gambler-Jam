@@ -5,9 +5,7 @@
 
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_8y3ck")
-DEBUG_SLOTS = null
 BASE_SPIN_TIME = 5.0
-COL_SPIN_MULT = null
 
 [node name="Button" type="Button" parent="." unique_id=1417181685]
 offset_left = 1319.0

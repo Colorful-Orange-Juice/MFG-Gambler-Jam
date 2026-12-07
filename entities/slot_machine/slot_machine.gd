@@ -33,7 +33,7 @@ func spin() -> void:
 	_target_grid = _roll_outcome()
 	
 	if (OS.is_debug_build() and DEBUG_SLOTS):
-		print(transpose_target(_target_grid))
+		print(_transpose_target())
 
 	for col in reels.size():
 		var col_targets : Array[int] = []
@@ -68,28 +68,31 @@ func _handle_spin_finshed() -> void:
 	
 	if (signals_received >= reels.size()):
 		button.disabled = false
-		var result = []
-		for reel_slot in reels:
-			result.append(reel_slot.symbols_to_array())
-		print(result)
-		result = transpose_target(result)
-		print(result)
-		print(scoring.get_score(result))
+		var res := _to_type(_transpose_target())
+		print(res)
+		print(scoring.get_score(res))
 
 func _reset_reel_position() -> void:
 	for i in reels.size():
 		reels[i].position.x = (i) * reels[i].TILE_SIZE
 		
-func transpose_target(matrix) -> Array[Array]:
-	var rows : int = matrix.size()
-	var cols : int = matrix[0].size()
+func _transpose_target() -> Array[Array]:
+	var rows : int = _target_grid.size()
+	var cols : int = _target_grid[0].size()
 	var res : Array[Array] = []
 	
 	for c in range(cols):
 		var new_row := []
 		new_row.resize(rows)
 		for r in range(rows):
-			new_row[r] = matrix[r][c]
+			new_row[r] = _target_grid[r][c]
 		res.append(new_row)
 		
+	return res
+
+func _to_type(matrix: Array[Array]) -> Array[Array]:
+	var res : Array[Array] = matrix.duplicate(true)
+	for x in range(matrix.size()):
+		for y in range(matrix[0].size()):
+			res[x][y] = reels[0]._symbols[0].SYMBOLS[matrix[x][y]].type
 	return res
