@@ -1,7 +1,7 @@
 class_name slot_machine extends Node2D
 
-const Scoring = preload("uid://byn32an26737v")
-const SYMBOL = preload("uid://dep6kudeoqsok")
+const Scoring = preload("res://entities/slot_machine/scoring.gd")
+const SYMBOL = preload("res://entities/symbol/symbol.tscn")
 
 @onready var scoring = Scoring.new()
 

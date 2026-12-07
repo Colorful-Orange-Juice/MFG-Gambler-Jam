@@ -89,6 +89,10 @@ var value : float
 var type : String
 @onready var sprite: Sprite2D = $Sprite
 
+var scored_diagonal : bool = false
+var scored_horizon : bool = false
+var scored_vert : bool = false
+
 func randomize() -> void:
 	_set_attrs(SYMBOLS.pick_random())
 
@@ -105,3 +109,12 @@ func equals(other : Symbol) -> bool:
 
 func _to_string():
 	return type
+
+func scored(pattern_type : String) -> void:
+	match pattern_type:
+		"diagonal":
+			scored_diagonal = true
+		"horizon":
+			scored_horizon = true
+		"vertical":
+			scored_vert = true

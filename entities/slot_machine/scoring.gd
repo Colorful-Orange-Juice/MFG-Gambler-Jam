@@ -2,18 +2,6 @@ extends Node
 
 var grid : Array
 
-# need to track if a symbol is already scored for a pattern
-# [1, 1, 1, 1] should only score once for all four 1s
-# current algo will count the four 1s and then move to the next column and count
-# the next three ones over again
-# current planned approach is to keep track of symbols being scored for a pattern
-# inside of the symbol nodes
-# ...
-# if symbol scored for pattern
-#     continue
-# ...
-#var scored : Array
-
 # dr = delta row, dc = delta col
 # dr = 1, dc = 0 means move down one row, same column
 # mult determines the score multiplier for a pattern
@@ -23,41 +11,47 @@ const PATTERNS = [
 		"dr": 1,
 		"dc": 1,
 		"mult": 3,
-		"min": 3
+		"min": 3,
+		"type": "diagonal"
 	},
 	{ # bl-diag
 		"dr": 1,
 		"dc": -1,
 		"mult": 3,
-		"min": 3
+		"min": 3,
+		"type": "diagonal"
 	},
 	{ # down
 		"dr": 1,
 		"dc": 0,
 		"mult": 2,
-		"min": 3
+		"min": 3,
+		"type": "vertical"
 	},
 	{ # right
 		"dr": 0,
 		"dc": 1,
 		"mult": 2,
-		"min": 3
+		"min": 3,
+		"type": "horizon"
 	}
 ]
 
 func get_score(g : Array[Array]) -> int:
 	var score : int = 0
 	grid = g
-	for r in len(grid):
-		for c in len(grid[r]):
+	for r in grid.size():
+		for c in grid[r].size():
 			var symbol = grid[r][c]
 			score += score_patterns(symbol, r, c)
 	
 	return score
 
-func score_patterns(s, r : int, c: int) -> int:
+func score_patterns(s : Symbol, r : int, c: int) -> int:
 	var score : int = 0
 	for pattern in PATTERNS:
+		if symbol_scored_for_pattern(s, pattern["type"]):
+			continue
 		# if symbol scored for pattern
 		#	continue
 		var dr = pattern["dr"]
@@ -68,10 +62,21 @@ func score_patterns(s, r : int, c: int) -> int:
 		var num_symbols : int = search_for_pattern(s, r, c, dr, dc)
 		if num_symbols >= min_symbols:
 			score += s.value * num_symbols * mult
+			s.scored(pattern["type"])
 	
 	return score
 
-func search_for_pattern(target_symbol, r, c, dr, dc) -> int:
+func symbol_scored_for_pattern(s : Symbol, pattern_type : String) -> bool:
+	match pattern_type:
+		"diagonal":
+			return s.scored_diagonal
+		"vertical":
+			return s.scored_vert
+		"horizon":
+			return s.scored_horizon
+	return false
+
+func search_for_pattern(target_symbol : Symbol, r : int, c : int, dr : int, dc : int) -> int:
 	# bounds check on row
 	if (r >= len(grid) or r < 0):
 		return 0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dah6abwyhib5r"]
 
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
-[ext_resource type="PackedScene" uid="uid://cvbc21wq5mfhk" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
+[ext_resource type="PackedScene" uid="uid://dep6kudeoqsok" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
 
 [node name="SlotReel" type="Node2D" unique_id=1340954683]
 script = ExtResource("1_esl2c")
