@@ -62,7 +62,7 @@ func score_patterns(s : Symbol, r : int, c: int) -> int:
 		var num_symbols : int = search_for_pattern(s, r, c, dr, dc)
 		if num_symbols >= min_symbols:
 			score += s.value * num_symbols * mult
-			s.scored(pattern["type"])
+			score_symbols_in_pattern(s, r, c, dr, dc, pattern["type"])
 	
 	return score
 
@@ -91,3 +91,22 @@ func search_for_pattern(target_symbol : Symbol, r : int, c : int, dr : int, dc :
 		var next_r : int = r + dr
 		var next_c : int = c + dc
 		return 1 + search_for_pattern(target_symbol, next_r, next_c, dr, dc)
+
+func score_symbols_in_pattern(target_symbol : Symbol,
+							  r : int,
+							  c : int,
+							  dr : int,
+							  dc : int,
+							  pattern : String) -> void:
+	var current_symbol : Symbol = grid[r][c]
+	while current_symbol.equals(target_symbol):
+		current_symbol.scored(pattern)
+		var next_r : int = r + dr
+		var next_c : int = c + dc
+		if (next_r >= len(grid) or next_r < 0):
+			return
+		if (next_c >= len(grid[next_r]) or next_c < 0):
+			return
+		current_symbol = grid[next_r][next_c]
+		r = next_r
+		c = next_c
