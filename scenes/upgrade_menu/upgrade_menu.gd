@@ -1,4 +1,7 @@
 extends Control
 
 func _on_next_day_pressed() -> void:
-	get_tree().change_scene_to_file("res://entities/slot_machine/slot_machine.tscn")
+	if get_parent().has_method("switch_to_slot"):
+		get_parent().switch_to_slot()
+	else:
+		push_error("no switch_to_slot method")

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dyoyuc4povgsa"]
+[gd_scene format=3 uid="uid://bh8q1sjp1jc02"]
 
 [ext_resource type="Script" uid="uid://cbcfbov0cle6l" path="res://scenes/upgrade_menu/upgrade_menu.gd" id="1_vkj85"]
 [ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
@@ -16,14 +16,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vkj85")
 
-[node name="UpgradeCam" type="Camera2D" parent="." unique_id=1860538367]
-position = Vector2(960, 540)
-limit_left = -6720
-limit_top = -3780
-limit_right = 8640
-limit_bottom = 4860
-script = ExtResource("3_credd")
-
 [node name="MouseFilter" type="ColorRect" parent="." unique_id=2039263503]
 layout_mode = 1
 anchors_preset = 8
@@ -31,14 +23,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -7680.0
-offset_top = -4320.0
-offset_right = 7680.0
-offset_bottom = 4320.0
+offset_left = -14326.0
+offset_top = -9668.0
+offset_right = 15051.0
+offset_bottom = 8120.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-color = Color(0, 0, 0, 1)
+mouse_default_cursor_shape = 6
+color = Color(0.3292654, 0.30655345, 0.28499603, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="MouseFilter" unique_id=1467023025]
 
@@ -68,6 +61,7 @@ next_nodes = [NodePath("../UpgradeButton"), NodePath("../UpgradeButton2"), NodeP
 spin_speed = 0.1
 
 [node name="UpgradeButton" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 890.0
 offset_top = 10.0
@@ -81,6 +75,7 @@ bet_unlock = true
 free_spin = 4
 
 [node name="UpgradeButton2" parent="Buttons" unique_id=1809703119 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 1312.0
 offset_top = 557.0
@@ -89,6 +84,7 @@ offset_bottom = 739.0
 next_nodes = [NodePath("../UpgradeButton7"), NodePath("../UpgradeButton8")]
 
 [node name="UpgradeButton3" parent="Buttons" unique_id=909013 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 556.0
 offset_top = 580.0
@@ -96,6 +92,7 @@ offset_right = 692.0
 offset_bottom = 762.0
 
 [node name="UpgradeButton4" parent="Buttons" unique_id=221871552 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 1231.0
 offset_top = -183.0
@@ -103,6 +100,7 @@ offset_right = 1367.0
 offset_bottom = -1.0
 
 [node name="UpgradeButton5" parent="Buttons" unique_id=198071337 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 901.0
 offset_top = -369.0
@@ -110,6 +108,7 @@ offset_right = 1037.0
 offset_bottom = -187.0
 
 [node name="UpgradeButton6" parent="Buttons" unique_id=409758208 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 597.0
 offset_top = -183.0
@@ -117,6 +116,7 @@ offset_right = 733.0
 offset_bottom = -1.0
 
 [node name="UpgradeButton7" parent="Buttons" unique_id=838980606 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 1574.0
 offset_top = 347.0
@@ -124,12 +124,21 @@ offset_right = 1710.0
 offset_bottom = 529.0
 
 [node name="UpgradeButton8" parent="Buttons" unique_id=1563854485 instance=ExtResource("4_qmlff")]
+visible = false
 layout_mode = 0
 offset_left = 1567.0
 offset_top = 722.0
 offset_right = 1703.0
 offset_bottom = 904.0
 
-[connection signal="mouse_entered" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_entered"]
-[connection signal="mouse_exited" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_exited"]
+[node name="UpgradeCam" type="Camera2D" parent="Buttons" unique_id=1860538367]
+position = Vector2(955, 522)
+limit_left = -6550
+limit_top = -3597
+limit_right = 8441
+limit_bottom = 4573
+script = ExtResource("3_credd")
+
+[connection signal="mouse_entered" from="MouseFilter" to="Buttons/UpgradeCam" method="_on_mouse_filter_mouse_entered"]
+[connection signal="mouse_exited" from="MouseFilter" to="Buttons/UpgradeCam" method="_on_mouse_filter_mouse_exited"]
 [connection signal="pressed" from="MouseFilter/CanvasLayer/NextDay" to="." method="_on_next_day_pressed"]
