@@ -1,5 +1,7 @@
 class_name slot_machine extends Node2D
 
+@export var upgrade_data : Resource
+
 @onready var canvas_layer : CanvasLayer = $ReelCollection
 @onready var button : Button = $Button
 
@@ -12,11 +14,12 @@ var signals_received : int = 0;
 
 var _target_grid : Array[Array] = []
 
-@export var BASE_SPIN_TIME : float = 1.2
+var BASE_SPIN_TIME : float
 @export var COL_SPIN_MULT : float = 0.4
 
 
 func _ready() -> void:
+	BASE_SPIN_TIME = upgrade_data.spin_speed
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in canvas_layer.get_children():
 		if child is Node2D and child.name.contains("SlotReel") and child.visible:

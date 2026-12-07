@@ -56,7 +56,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Speed1" parent="Buttons" unique_id=1881857799 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 890.0
 offset_top = 429.0
@@ -65,20 +64,23 @@ offset_bottom = 611.0
 tooltip_text = "Increases Reel Spin Speed"
 disabled = false
 text = "Speed1"
-spin_speed = 0.1
 next_nodes = [NodePath("../UpgradeButton"), NodePath("../UpgradeButton2"), NodePath("../UpgradeButton3")]
+spin_speed = 0.1
 
 [node name="UpgradeButton" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 890.0
 offset_top = 10.0
 offset_right = 1026.0
 offset_bottom = 192.0
+text = "Speed"
 next_nodes = [NodePath("../UpgradeButton4"), NodePath("../UpgradeButton5"), NodePath("../UpgradeButton6")]
+col_inc = 2
+row_inc = 2
+bet_unlock = true
+free_spin = 4
 
 [node name="UpgradeButton2" parent="Buttons" unique_id=1809703119 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 1312.0
 offset_top = 557.0
@@ -87,7 +89,6 @@ offset_bottom = 739.0
 next_nodes = [NodePath("../UpgradeButton7"), NodePath("../UpgradeButton8")]
 
 [node name="UpgradeButton3" parent="Buttons" unique_id=909013 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 556.0
 offset_top = 580.0
@@ -95,7 +96,6 @@ offset_right = 692.0
 offset_bottom = 762.0
 
 [node name="UpgradeButton4" parent="Buttons" unique_id=221871552 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 1231.0
 offset_top = -183.0
@@ -103,7 +103,6 @@ offset_right = 1367.0
 offset_bottom = -1.0
 
 [node name="UpgradeButton5" parent="Buttons" unique_id=198071337 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 901.0
 offset_top = -369.0
@@ -111,7 +110,6 @@ offset_right = 1037.0
 offset_bottom = -187.0
 
 [node name="UpgradeButton6" parent="Buttons" unique_id=409758208 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 597.0
 offset_top = -183.0
@@ -119,7 +117,6 @@ offset_right = 733.0
 offset_bottom = -1.0
 
 [node name="UpgradeButton7" parent="Buttons" unique_id=838980606 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 1574.0
 offset_top = 347.0
@@ -127,7 +124,6 @@ offset_right = 1710.0
 offset_bottom = 529.0
 
 [node name="UpgradeButton8" parent="Buttons" unique_id=1563854485 instance=ExtResource("4_qmlff")]
-visible = true
 layout_mode = 0
 offset_left = 1567.0
 offset_top = 722.0
