@@ -52,8 +52,6 @@ func score_patterns(s : Symbol, r : int, c: int) -> int:
 	for pattern in PATTERNS:
 		if symbol_scored_for_pattern(s, pattern["type"]):
 			continue
-		# if symbol scored for pattern
-		#	continue
 		var dr = pattern["dr"]
 		var dc = pattern["dc"]
 		var min_symbols = pattern["min"]

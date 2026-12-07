@@ -80,7 +80,7 @@ const SYMBOLS = [
 	},
 	{
 		"value": 0.5,
-		"type": "star",
+		"type": "sparkle",
 		"texture": "res://assets/slot_icons/one_tmp.png"
 	}
 	"""
