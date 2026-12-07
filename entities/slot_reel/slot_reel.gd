@@ -24,7 +24,7 @@ func _ready() -> void:
 			_symbols.append(child)
 	
 	VISIBLE_ROWS = _symbols.size() - 1
-	_reset_tile_positions()
+	_reset_symbol_positions()
 	
 	# Initialize tiles with random textures
 	for symbol in _symbols:
@@ -35,7 +35,7 @@ func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float 
 	_total_steps = extra_cycles + VISIBLE_ROWS
 	_steps_completed = 0
 	_last_scroll_px = 0
-	_reset_tile_positions()
+	_reset_symbol_positions()
 	
 	var total_distance : float = _total_steps * TILE_SIZE
 	
@@ -45,7 +45,7 @@ func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float 
 	tween.tween_method(_on_scroll_step, 0.0, total_distance, duration)
 	
 	await tween.finished
-	_reset_tile_positions_final()
+	_reset_symbol_positions_final()
 	# Emit spin_finished on exit
 	spin_finished.emit()
 
@@ -77,14 +77,11 @@ func _set_next_symbol(sym : Symbol) -> void:
 	# Every other wrap, pick a random symbol
 	sym.randomize()
 
-func _reset_tile_positions() -> void:
+func _reset_symbol_positions() -> void:
 	for i in _symbols.size():
 		_symbols[i].position.y = (i - 1) * TILE_SIZE
 
 ## Snaps tiles to the nearest tile boundary
-func _reset_tile_positions_final() -> void:
+func _reset_symbol_positions_final() -> void:
 	for symbol in _symbols:
 		symbol.position.y = roundf(symbol.position.y / TILE_SIZE) * TILE_SIZE
-
-func symbols_to_array() -> Array[Symbol]:
-	return _symbols.slice(0, _symbols.size() - 1)

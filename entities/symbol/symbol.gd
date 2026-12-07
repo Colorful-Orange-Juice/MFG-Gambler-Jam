@@ -4,37 +4,37 @@ const SYMBOLS = [
 	{
 		"value": 1,
 		"type": "cherry",
-		"texture": "res://assets/slot_icons/one_tmp.png"
+		"texture": "res://assets/slot_icons/cherry.png"
 	},
 	{
 		"value": 1,
 		"type": "orange",
-		"texture": "res://assets/slot_icons/two_tmp.png"
+		"texture": "res://assets/slot_icons/orange.png"
 	},
 	{
 		"value": 2,
 		"type": "diamond",
-		"texture": "res://assets/slot_icons/three_tmp.png"
+		"texture": "res://assets/slot_icons/diamond.png"
 	},
 	{
 		"value": 1,
 		"type": "grape",
-		"texture": "res://assets/slot_icons/four_tmp.png"
+		"texture": "res://assets/slot_icons/grape.png"
 	},
 	{
 		"value": 0.5,
 		"type": "cat",
-		"texture": "res://assets/slot_icons/five_tmp.png"
+		"texture": "res://assets/slot_icons/cat.png"
 	},
 	{
 		"value": 0.5,
 		"type": "dog",
-		"texture": "res://assets/slot_icons/six_tmp.png"
+		"texture": "res://assets/slot_icons/dog.png"
 	},
 	{
 		"value": 2,
 		"type": "crown",
-		"texture": "res://assets/slot_icons/seven_tmp.png"
+		"texture": "res://assets/slot_icons/crown.png"
 	}
 ]
 """

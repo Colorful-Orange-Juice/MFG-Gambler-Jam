@@ -57,8 +57,6 @@ func get_score(g : Array[Array]) -> int:
 
 func score_patterns(s, r : int, c: int) -> int:
 	var score : int = 0
-	# replace with value stored in symbol node
-	var symbol_value : int = 1
 	for pattern in PATTERNS:
 		# if symbol scored for pattern
 		#	continue
@@ -69,7 +67,7 @@ func score_patterns(s, r : int, c: int) -> int:
 		# start with count of 1 to account for s
 		var num_symbols : int = search_for_pattern(s, r, c, dr, dc)
 		if num_symbols >= min_symbols:
-			score += symbol_value * num_symbols * mult
+			score += s.value * num_symbols * mult
 	
 	return score
 
@@ -82,7 +80,7 @@ func search_for_pattern(target_symbol, r, c, dr, dc) -> int:
 		return 0
 	var current_symbol = grid[r][c]
 	# replace with symbol comparison method
-	if not current_symbol == target_symbol:
+	if not current_symbol.equals(target_symbol):
 		return 0
 	else:
 		var next_r : int = r + dr

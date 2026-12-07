@@ -1,6 +1,8 @@
 class_name slot_machine extends Node2D
 
 const Scoring = preload("uid://byn32an26737v")
+const SYMBOL = preload("uid://dep6kudeoqsok")
+
 @onready var scoring = Scoring.new()
 
 @onready var canvas_layer : CanvasLayer = $ReelCollection
@@ -14,12 +16,18 @@ var reels : Array[SlotReel] = []
 var signals_received : int = 0;
 
 var _target_grid : Array[Array] = []
+var _symbol_outcome : Array[Array] = []
+var _debug : bool = false
 
 @export var BASE_SPIN_TIME : float = 1.2
 @export var COL_SPIN_MULT : float = 0.4
 
+signal spin_scored(score : int)
+
 
 func _ready() -> void:
+	_debug = (OS.is_debug_build() and DEBUG_SLOTS)
+	
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in canvas_layer.get_children():
 		if child is Node2D and child.name.contains("SlotReel") and child.visible:
@@ -28,12 +36,45 @@ func _ready() -> void:
 			
 	_reset_reel_position()
 
+## Wait until all reels have finished spinning before giving back button control
+func _handle_spin_finshed() -> void:
+	signals_received += 1
+	
+	if (signals_received >= reels.size()):
+		button.disabled = false
+		var score : int = scoring.get_score(_symbol_outcome)
+		if score > 0:
+			spin_scored.emit(score)
+			if _debug:
+				print(score)
+		_reset_symbol_outcome()
+
+func _reset_symbol_outcome() -> void:
+	for row in _symbol_outcome.size():
+		for col in _symbol_outcome[row].size():
+			_symbol_outcome[row][col].queue_free()
+	_symbol_outcome = []
+
+func _reset_reel_position() -> void:
+	for i in reels.size():
+		reels[i].position.x = (i) * reels[i].TILE_SIZE
+
+## Spin wheel and disable the button from being pressed
+func _on_button_pressed() -> void:
+	signals_received = 0
+	
+	# Repeated button presses mess up the tween, disable the button
+	button.disabled = true
+	spin()
+
 ## Spins the slot machine
 func spin() -> void:
 	_target_grid = _roll_outcome()
+	_determine_symbol_outcome()
 	
-	if (OS.is_debug_build() and DEBUG_SLOTS):
-		print(_transpose_target())
+	if _debug:
+		print(_transpose_matrix(_target_grid))
+		print(_symbol_outcome)
 
 	for col in reels.size():
 		var col_targets : Array[int] = []
@@ -54,45 +95,20 @@ func _roll_outcome() -> Array[Array]:
 		result.append(col_ids)
 	return result
 
-## Spin wheel and disable the button from being pressed
-func _on_button_pressed() -> void:
-	signals_received = 0
-	
-	# Repeated button presses mess up the tween, disable the button
-	button.disabled = true
-	spin()
+func _determine_symbol_outcome() -> void:
+	for r in _target_grid.size():
+		_symbol_outcome.append([])
+		for c in _target_grid[r].size():
+			var symbol : Symbol = SYMBOL.instantiate()
+			get_tree().current_scene.add_child(symbol)
+			symbol.set_to(_target_grid[r][c])
+			_symbol_outcome[r].append(symbol)
+	_symbol_outcome = _transpose_matrix(_symbol_outcome)
 
-## Wait until all reels have finished spinning before giving back button control
-func _handle_spin_finshed() -> void:
-	signals_received += 1
-	
-	if (signals_received >= reels.size()):
-		button.disabled = false
-		var res := _to_type(_transpose_target())
-		print(res)
-		print(scoring.get_score(res))
-
-func _reset_reel_position() -> void:
-	for i in reels.size():
-		reels[i].position.x = (i) * reels[i].TILE_SIZE
-		
-func _transpose_target() -> Array[Array]:
-	var rows : int = _target_grid.size()
-	var cols : int = _target_grid[0].size()
-	var res : Array[Array] = []
-	
-	for c in range(cols):
-		var new_row := []
-		new_row.resize(rows)
-		for r in range(rows):
-			new_row[r] = _target_grid[r][c]
-		res.append(new_row)
-		
-	return res
-
-func _to_type(matrix: Array[Array]) -> Array[Array]:
-	var res : Array[Array] = matrix.duplicate(true)
-	for x in range(matrix.size()):
-		for y in range(matrix[0].size()):
-			res[x][y] = reels[0]._symbols[0].SYMBOLS[matrix[x][y]].type
-	return res
+func _transpose_matrix(matrix) -> Array[Array]:
+	var transposed : Array[Array] = []
+	for c in matrix.size():
+		transposed.append([])
+		for r in matrix[c].size():
+			transposed[c].append(matrix[r][c])
+	return transposed
