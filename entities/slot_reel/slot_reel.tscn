@@ -1,40 +1,15 @@
 [gd_scene format=3 uid="uid://dah6abwyhib5r"]
 
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
-[ext_resource type="Texture2D" uid="uid://8qedhx3auhae" path="res://assets/slot_icons/one_tmp.png" id="1_sclar"]
-[ext_resource type="Texture2D" uid="uid://0drgu3jkx5kt" path="res://assets/slot_icons/two_tmp.png" id="2_esl2c"]
-[ext_resource type="Texture2D" uid="uid://eioniurnq3y0" path="res://assets/slot_icons/three_tmp.png" id="3_rol4m"]
-[ext_resource type="Texture2D" uid="uid://df54nmhooavgo" path="res://assets/slot_icons/four_tmp.png" id="5_mb3tb"]
-[ext_resource type="Texture2D" uid="uid://bmk51orqhwaqu" path="res://assets/slot_icons/five_tmp.png" id="6_1rbus"]
-[ext_resource type="Texture2D" uid="uid://dfm01m3ck5ls8" path="res://assets/slot_icons/six_tmp.png" id="7_h05r1"]
-[ext_resource type="Texture2D" uid="uid://dtu3auch8tb2q" path="res://assets/slot_icons/seven_tmp.png" id="8_ttvvm"]
+[ext_resource type="PackedScene" uid="uid://dep6kudeoqsok" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
 
 [node name="SlotReel" type="Node2D" unique_id=1340954683]
 script = ExtResource("1_esl2c")
-symbol_textures = Array[Texture2D]([ExtResource("1_sclar"), ExtResource("2_esl2c"), ExtResource("3_rol4m"), ExtResource("5_mb3tb"), ExtResource("6_1rbus"), ExtResource("7_h05r1"), ExtResource("8_ttvvm")])
 
-[node name="NextSymbol" type="TextureRect" parent="." unique_id=830592361]
-offset_top = -128.0
-offset_right = 256.0
-offset_bottom = 128.0
-scale = Vector2(0.5, 0.5)
+[node name="Symbol" parent="." unique_id=879093182 instance=ExtResource("2_yjaky")]
 
-[node name="TopSymbol" type="TextureRect" parent="." unique_id=1960012020]
-offset_right = 256.0
-offset_bottom = 256.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_sclar")
+[node name="Symbol2" parent="." unique_id=318979439 instance=ExtResource("2_yjaky")]
 
-[node name="MiddleSymbol1" type="TextureRect" parent="." unique_id=1744906591]
-offset_top = 128.0
-offset_right = 256.0
-offset_bottom = 384.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_esl2c")
+[node name="Symbol3" parent="." unique_id=433415793 instance=ExtResource("2_yjaky")]
 
-[node name="BottomSymbol" type="TextureRect" parent="." unique_id=1171721657]
-offset_top = 384.0
-offset_right = 256.0
-offset_bottom = 640.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_rol4m")
+[node name="Symbol4" parent="." unique_id=2130317868 instance=ExtResource("2_yjaky")]
