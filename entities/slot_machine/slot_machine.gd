@@ -20,12 +20,12 @@ var _symbol_outcome : Array[Array] = []
 var _debug : bool = false
 
 @export var BASE_SPIN_TIME : float = 1.2
-@export var COL_SPIN_MULT : float = 0.4xs
+@export var COL_SPIN_MULT : float = 0.4
 
 signal spin_scored(score : int)
 
 
-func _ready() -> void:xs
+func _ready() -> void:
 	_debug = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	# Dynamically find SlotReels so that slot machine can grow
