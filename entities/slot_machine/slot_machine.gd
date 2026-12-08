@@ -95,7 +95,7 @@ func _determine_symbol_outcome() -> void:
 		_symbol_outcome.append([])
 		for c in _target_grid[r].size():
 			var symbol : Symbol = SYMBOL.instantiate()
-			get_tree().current_scene.add_childs(symbol)
+			get_tree().current_scene.add_child(symbol)
 			symbol.set_to(_target_grid[r][c])
 			_symbol_outcome[r].append(symbol)
 	_symbol_outcome = _transpose_matrix(_symbol_outcome)
