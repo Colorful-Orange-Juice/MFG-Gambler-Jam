@@ -6,7 +6,7 @@ const SYMBOL = preload("res://entities/symbol/symbol.tscn")
 @onready var scoring = Scoring.new()
 
 @onready var canvas_layer : CanvasLayer = $ReelCollection
-@onready var button : Button = $Button
+@onready var lever : SlotLever = $SlotLever
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -33,14 +33,17 @@ func _ready() -> void:
 		if child is Node2D and child.name.contains("SlotReel") and child.visible:
 			reels.append(child)
 			(child as SlotReel).spin_finished.connect(_handle_spin_finshed)
-			
+	
 	_reset_reel_position()
+	
+	lever.lever_flipped.connect(spin)
 
 ## Wait until all reels have finished spinning before giving back button control
 func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
+		lever.handle_spins_finished()
 		button.disabled = false
 		var score : int = scoring.get_score(_symbol_outcome)
 		if score > 0:
@@ -69,6 +72,7 @@ func _on_button_pressed() -> void:
 
 ## Spins the slot machine
 func spin() -> void:
+	signals_received = 0
 	_target_grid = _roll_outcome()
 	_determine_symbol_outcome()
 	
