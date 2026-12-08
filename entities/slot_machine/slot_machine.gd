@@ -44,7 +44,6 @@ func _handle_spin_finshed() -> void:
 	
 	if (signals_received >= reels.size()):
 		lever.handle_spins_finished()
-		button.disabled = false
 		var score : int = scoring.get_score(_symbol_outcome)
 		if score > 0:
 			spin_scored.emit(score)
@@ -61,14 +60,6 @@ func _reset_symbol_outcome() -> void:
 func _reset_reel_position() -> void:
 	for i in reels.size():
 		reels[i].position.x = (i) * reels[i].TILE_SIZE
-
-## Spin wheel and disable the button from being pressed
-func _on_button_pressed() -> void:
-	signals_received = 0
-	
-	# Repeated button presses mess up the tween, disable the button
-	button.disabled = true
-	spin()
 
 ## Spins the slot machine
 func spin() -> void:
