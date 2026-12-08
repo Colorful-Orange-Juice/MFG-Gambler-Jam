@@ -5,6 +5,8 @@ const SYMBOL = preload("res://entities/symbol/symbol.tscn")
 
 @onready var scoring = Scoring.new()
 
+@export var upgrade_data : Resource
+
 @onready var canvas_layer : CanvasLayer = $ReelCollection
 @onready var button : Button = $Button
 
@@ -19,13 +21,14 @@ var _target_grid : Array[Array] = []
 var _symbol_outcome : Array[Array] = []
 var _debug : bool = false
 
-@export var BASE_SPIN_TIME : float = 1.2
+var BASE_SPIN_TIME : float
 @export var COL_SPIN_MULT : float = 0.4
 
 signal spin_scored(score : int)
 
 
 func _ready() -> void:
+	BASE_SPIN_TIME = upgrade_data.spin_speed
 	_debug = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	# Dynamically find SlotReels so that slot machine can grow
