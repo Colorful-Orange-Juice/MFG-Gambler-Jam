@@ -16,6 +16,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vkj85")
 
+[node name="UpgradeCam" type="Camera2D" parent="." unique_id=1860538367]
+position = Vector2(955, 522)
+limit_left = -6550
+limit_top = -3597
+limit_right = 8441
+limit_bottom = 4573
+script = ExtResource("3_credd")
+
 [node name="MouseFilter" type="ColorRect" parent="." unique_id=2039263503]
 layout_mode = 1
 anchors_preset = 8
@@ -23,10 +31,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -14326.0
-offset_top = -9668.0
-offset_right = 15051.0
-offset_bottom = 8120.0
+offset_left = -14668.0
+offset_top = -8926.0
+offset_right = 14709.0
+offset_bottom = 8862.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -48,97 +56,174 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="UpgradeButton" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_right = 168.0
+disabled = false
+text = "Upgradable Machine"
+next_nodes = [NodePath("../Speed1"), NodePath("../Row1"), NodePath("../ColumnUp1")]
+
 [node name="Speed1" parent="Buttons" unique_id=1881857799 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 890.0
-offset_top = 429.0
-offset_right = 1026.0
-offset_bottom = 611.0
+offset_left = -300.0
+offset_top = -300.0
+offset_right = -164.0
+offset_bottom = -118.0
 tooltip_text = "Increases Reel Spin Speed"
-disabled = false
 text = "Speed1"
-next_nodes = [NodePath("../UpgradeButton"), NodePath("../UpgradeButton2"), NodePath("../UpgradeButton3")]
+next_nodes = [NodePath("../Speed2")]
 spin_speed = 0.1
 
-[node name="UpgradeButton" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Speed2" parent="Buttons" unique_id=2006755560 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 890.0
-offset_top = 10.0
-offset_right = 1026.0
-offset_bottom = 192.0
-text = "Speed"
-next_nodes = [NodePath("../UpgradeButton4"), NodePath("../UpgradeButton5"), NodePath("../UpgradeButton6")]
-col_inc = 2
-row_inc = 2
-bet_unlock = true
-free_spin = 4
+offset_left = -600.0
+offset_top = -600.0
+offset_right = -464.0
+offset_bottom = -418.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed2"
+next_nodes = [NodePath("../Speed3")]
+spin_speed = 0.1
 
-[node name="UpgradeButton2" parent="Buttons" unique_id=1809703119 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Speed3" parent="Buttons" unique_id=359601329 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 1312.0
-offset_top = 557.0
-offset_right = 1448.0
-offset_bottom = 739.0
-next_nodes = [NodePath("../UpgradeButton7"), NodePath("../UpgradeButton8")]
+offset_left = -900.0
+offset_top = -900.0
+offset_right = -764.0
+offset_bottom = -718.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed3"
+next_nodes = [NodePath("../Speed4")]
+spin_speed = 0.2
 
-[node name="UpgradeButton3" parent="Buttons" unique_id=909013 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Row2" parent="Buttons" unique_id=659565030 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 556.0
-offset_top = 580.0
-offset_right = 692.0
-offset_bottom = 762.0
+offset_left = 600.0
+offset_top = -600.0
+offset_right = 736.0
+offset_bottom = -418.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+next_nodes = [NodePath("../Row3")]
+spin_speed = 0.1
 
-[node name="UpgradeButton4" parent="Buttons" unique_id=221871552 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Row3" parent="Buttons" unique_id=1456525840 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 1231.0
-offset_top = -183.0
-offset_right = 1367.0
-offset_bottom = -1.0
+offset_left = 900.0
+offset_top = -900.0
+offset_right = 1036.0
+offset_bottom = -718.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+spin_speed = 0.2
 
-[node name="UpgradeButton5" parent="Buttons" unique_id=198071337 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Row1" parent="Buttons" unique_id=260592932 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 901.0
-offset_top = -369.0
-offset_right = 1037.0
-offset_bottom = -187.0
+offset_left = 300.0
+offset_top = -300.0
+offset_right = 436.0
+offset_bottom = -118.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+next_nodes = [NodePath("../Row2")]
+spin_speed = 0.1
 
-[node name="UpgradeButton6" parent="Buttons" unique_id=409758208 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Speed4" parent="Buttons" unique_id=1479477952 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 597.0
-offset_top = -183.0
-offset_right = 733.0
-offset_bottom = -1.0
+offset_left = -1200.0
+offset_top = -1200.0
+offset_right = -1064.0
+offset_bottom = -1018.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed5")]
+spin_speed = 0.1
 
-[node name="UpgradeButton7" parent="Buttons" unique_id=838980606 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Speed5" parent="Buttons" unique_id=1015583219 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 1574.0
-offset_top = 347.0
-offset_right = 1710.0
-offset_bottom = 529.0
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = -1364.0
+offset_bottom = -1318.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed6")]
+spin_speed = 0.1
 
-[node name="UpgradeButton8" parent="Buttons" unique_id=1563854485 instance=ExtResource("4_qmlff")]
-visible = false
+[node name="Speed6" parent="Buttons" unique_id=247796379 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 1567.0
-offset_top = 722.0
-offset_right = 1703.0
-offset_bottom = 904.0
+offset_left = -1800.0
+offset_top = -1800.0
+offset_right = -1664.0
+offset_bottom = -1618.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed7")]
+spin_speed = 0.1
 
-[node name="UpgradeCam" type="Camera2D" parent="Buttons" unique_id=1860538367]
-position = Vector2(955, 522)
-limit_left = -6550
-limit_top = -3597
-limit_right = 8441
-limit_bottom = 4573
-script = ExtResource("3_credd")
+[node name="Speed7" parent="Buttons" unique_id=910607530 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -2100.0
+offset_top = -2100.0
+offset_right = -1964.0
+offset_bottom = -1918.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed8")]
+spin_speed = 0.1
 
-[connection signal="mouse_entered" from="MouseFilter" to="Buttons/UpgradeCam" method="_on_mouse_filter_mouse_entered"]
-[connection signal="mouse_exited" from="MouseFilter" to="Buttons/UpgradeCam" method="_on_mouse_filter_mouse_exited"]
+[node name="Speed8" parent="Buttons" unique_id=1492658391 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -2400.0
+offset_top = -2400.0
+offset_right = -2264.0
+offset_bottom = -2218.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed9")]
+spin_speed = 0.1
+
+[node name="Speed9" parent="Buttons" unique_id=1661458649 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -2700.0
+offset_top = -2700.0
+offset_right = -2564.0
+offset_bottom = -2518.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed1"
+next_nodes = [NodePath("../Speed10")]
+spin_speed = 0.1
+
+[node name="Speed10" parent="Buttons" unique_id=603531949 instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -3000.0
+offset_top = -3000.0
+offset_right = -2864.0
+offset_bottom = -2818.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed10"
+spin_speed = 0.1
+
+[node name="ColumnUp1" parent="Buttons" unique_id=246957633 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_top = -300.0
+offset_bottom = -118.0
+text = "ColUp1"
+next_nodes = [NodePath("../ColumnUp2")]
+
+[node name="ColumnUp2" parent="Buttons" unique_id=1386724581 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_top = -600.0
+offset_bottom = -418.0
+text = "ColUp1"
+next_nodes = [NodePath("../ColumnUp3")]
+
+[node name="ColumnUp3" parent="Buttons" unique_id=1964374514 instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_top = -900.0
+offset_bottom = -718.0
+text = "ColUp1"
+
+[connection signal="mouse_entered" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_entered"]
+[connection signal="mouse_exited" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_exited"]
 [connection signal="pressed" from="MouseFilter/CanvasLayer/NextDay" to="." method="_on_next_day_pressed"]
