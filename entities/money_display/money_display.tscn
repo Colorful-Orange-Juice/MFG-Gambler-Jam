@@ -1,13 +1,7 @@
 [gd_scene format=3 uid="uid://cu28wtmvsrjrn"]
 
 [ext_resource type="Script" uid="uid://blltr0tn26xcl" path="res://entities/money_display/money_display.gd" id="1_4spx6"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y4ntn"]
-load_path = "res://.godot/imported/icons.png-ec94ab6dcf5c9748c61da3c3cdfbb16f.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_751a5"]
-atlas = SubResource("CompressedTexture2D_y4ntn")
-region = Rect2(784, 544, 208, 192)
+[ext_resource type="Texture2D" uid="uid://cft4jc0uf507o" path="res://assets/resources/symbols/icons/coin.tres" id="2_f452s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_751a5"]
 font_size = 32
@@ -26,12 +20,13 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.25, 0.25)
-texture = SubResource("AtlasTexture_751a5")
+texture = ExtResource("2_f452s")
 
 [node name="Label" type="Label" parent="." unique_id=629734831]
 layout_mode = 0
 offset_left = 55.0
 offset_right = 110.0
-offset_bottom = 45.0
+offset_bottom = 64.0
 text = "100"
 label_settings = SubResource("LabelSettings_751a5")
+vertical_alignment = 1

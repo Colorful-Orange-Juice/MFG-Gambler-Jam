@@ -7,7 +7,7 @@ var VISIBLE_ROWS: int
 
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
-var _target_symbols: Array[int] = [] # [top_ip, mid_id, bottom_id]
+var _target_idx: Array[int] = [] # [top_ip, mid_id, bottom_id]
 
 ## Total of number of steps to take
 var _total_steps : int = 0
@@ -17,25 +17,38 @@ var _steps_completed : int = 0
 var _last_scroll_px : float = 0.0
 
 func _ready() -> void:
-	# Dynamic creation of _tiles array to allow for expanding size
-	# Required: One tile must remain off screen
+	# Dynamic creation of _symbols array to allow for expanding size
+	# Required: For a N-row slot machine, N+1 tiles are needed
 	for child in get_children():
 		if child is Symbol:
 			_symbols.append(child)
 	
 	VISIBLE_ROWS = _symbols.size() - 1
-	_reset_symbol_positions()
 	
-	# Initialize tiles with random textures
+	_init_symbol_positions()
+	_init_random_symbols()
+
+## Randomly initialize symbols
+func _init_random_symbols():
 	for symbol in _symbols:
 		symbol.randomize()
 
+## Sets symbols to inital positions
+func _init_symbol_positions() -> void:
+	for i in _symbols.size():
+		_symbols[i].position.y = (i - 1) * TILE_SIZE
+		
+## Snaps tiles to the nearest tile boundary
+func _snap_final_symbol_pos() -> void:
+	for symbol in _symbols:
+		symbol.position.y = roundf(symbol.position.y / TILE_SIZE) * TILE_SIZE
+
 func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float = 1.0) -> void:
-	_target_symbols = target_ids
+	_target_idx = target_ids
 	_total_steps = extra_cycles + VISIBLE_ROWS
 	_steps_completed = 0
 	_last_scroll_px = 0
-	_reset_symbol_positions()
+	#_reset_symbol_positions()
 	
 	var total_distance : float = _total_steps * TILE_SIZE
 	
@@ -45,7 +58,7 @@ func spin_to(target_ids : Array[int], extra_cycles : int = 20, duration : float 
 	tween.tween_method(_on_scroll_step, 0.0, total_distance, duration)
 	
 	await tween.finished
-	_reset_symbol_positions_final()
+	_snap_final_symbol_pos()
 	# Emit spin_finished on exit
 	spin_finished.emit()
 
@@ -68,20 +81,11 @@ func _on_scroll_step(curr_px: float) -> void:
 func _set_next_symbol(sym : Symbol) -> void:
 	var remaining : int = _total_steps - _steps_completed
 	
-	# Check final 3 wraps, injecting targetted symbols
+	# Check final VISIBLE_ROW wraps, injecting targetted symbols
 	if (remaining >= 1 and remaining <= VISIBLE_ROWS):
-		var symbol_id : int = _target_symbols[remaining-1]
+		var symbol_id : int = _target_idx[remaining-1]
 		sym.set_to(symbol_id)
 		return
 	
 	# Every other wrap, pick a random symbol
 	sym.randomize()
-
-func _reset_symbol_positions() -> void:
-	for i in _symbols.size():
-		_symbols[i].position.y = (i - 1) * TILE_SIZE
-
-## Snaps tiles to the nearest tile boundary
-func _reset_symbol_positions_final() -> void:
-	for symbol in _symbols:
-		symbol.position.y = roundf(symbol.position.y / TILE_SIZE) * TILE_SIZE
