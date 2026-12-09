@@ -79,7 +79,11 @@ func _on_bet_button_pressed(bet_button : BetButton) -> void:
 
 ## Spins the slot machine
 func spin() -> void:
-	if (current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet)):
+	if current_bet == 0:
+		lever.invalid_spin()
+		return
+	if not CurrencyManager.pay_for_spin(current_bet):
+		lever.invalid_spin()
 		return
 	spin_bet = current_bet
 	

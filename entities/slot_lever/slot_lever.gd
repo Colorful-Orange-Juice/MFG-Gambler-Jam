@@ -16,3 +16,6 @@ func _on_lever_button_down() -> void:
 func handle_spins_finished() -> void:
 	await get_tree().create_timer(DELAY).timeout
 	_is_spinning = false
+
+func invalid_spin() -> void:
+	_is_spinning = false
