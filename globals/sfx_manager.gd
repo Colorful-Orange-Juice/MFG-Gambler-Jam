@@ -15,7 +15,7 @@ const MIN_PRIORITY: float = 0.0
 
 ## Values are for playback play_stream params: stream, volume, scale
 const SFX : Dictionary = {
-	&"click": [preload("res://assets/audio/ui_sfx/confirm_03.ogg"), 0.0, 1.0],
+	&"click": [preload("res://assets/audio/ui_sfx/confirm_03.ogg"), -9.0, 1.0],
 }
 
 ## Specified default click incase we need other UI click sound groups
