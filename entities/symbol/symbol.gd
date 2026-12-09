@@ -9,6 +9,7 @@ var type : String
 var scored_diagonal : bool = false
 var scored_horizon : bool = false
 var scored_vert : bool = false
+var scored_vee : bool = false
 
 func randomize() -> void:
 	_set_attrs(symbol_data.SYMBOLS.pick_random())
@@ -37,3 +38,5 @@ func scored(pattern_type : String) -> void:
 			scored_horizon = true
 		"vertical":
 			scored_vert = true
+		"vee":
+			scored_vee = true
