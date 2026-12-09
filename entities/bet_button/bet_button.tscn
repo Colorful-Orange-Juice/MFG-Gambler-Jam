@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://e5cpxdj0lqex"]
+
+[ext_resource type="Script" uid="uid://mgspuyli1l8g" path="res://entities/bet_button/bet_button.gd" id="1_q12r4"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_sqcbo"]
+resource_local_to_scene = false
+
+[node name="BetButton" type="Control" unique_id=1725218437]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_q12r4")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1445368646]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_sqcbo")
