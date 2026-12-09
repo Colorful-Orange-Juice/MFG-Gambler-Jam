@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7g8u20ggex0g"
-path="res://.godot/imported/right line.png-a7bd150bcc11b446f56f9ac8b220ddd1.ctex"
+uid="uid://ccp6s0wxkn0jv"
+path="res://.godot/imported/left_line.png-3d850561e76d5c15825b2c61c2e5f897.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_machine/right line.png"
-dest_files=["res://.godot/imported/right line.png-a7bd150bcc11b446f56f9ac8b220ddd1.ctex"]
+source_file="res://assets/slot_machine/left_line.png"
+dest_files=["res://.godot/imported/left_line.png-3d850561e76d5c15825b2c61c2e5f897.ctex"]
 
 [params]
 

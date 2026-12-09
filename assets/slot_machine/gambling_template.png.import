@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dajeckq1t33n3"
-path="res://.godot/imported/gambling template.png-4db1b43b816e450c1c68a1f928aa9a64.ctex"
+path="res://.godot/imported/gambling_template.png-9f48989f82799acf4a68c19df3aa637a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_machine/gambling template.png"
-dest_files=["res://.godot/imported/gambling template.png-4db1b43b816e450c1c68a1f928aa9a64.ctex"]
+source_file="res://assets/slot_machine/gambling_template.png"
+dest_files=["res://.godot/imported/gambling_template.png-9f48989f82799acf4a68c19df3aa637a.ctex"]
 
 [params]
 
