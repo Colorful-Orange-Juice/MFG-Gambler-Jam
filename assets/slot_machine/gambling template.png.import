@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0drgu3jkx5kt"
-path="res://.godot/imported/two_tmp.png-5743ae953b70197e6460ec049874da03.ctex"
+uid="uid://dajeckq1t33n3"
+path="res://.godot/imported/gambling template.png-4db1b43b816e450c1c68a1f928aa9a64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_icons/two_tmp.png"
-dest_files=["res://.godot/imported/two_tmp.png-5743ae953b70197e6460ec049874da03.ctex"]
+source_file="res://assets/slot_machine/gambling template.png"
+dest_files=["res://.godot/imported/gambling template.png-4db1b43b816e450c1c68a1f928aa9a64.ctex"]
 
 [params]
 

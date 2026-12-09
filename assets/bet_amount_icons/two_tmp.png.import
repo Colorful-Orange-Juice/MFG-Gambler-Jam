@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7g8u20ggex0g"
-path="res://.godot/imported/right line.png-c92edaf8dacce4b8438c5de1524e0844.ctex"
+uid="uid://0drgu3jkx5kt"
+path="res://.godot/imported/two_tmp.png-f1c9c8cf91e7a3987bf4999034edb088.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/main_background/right line.png"
-dest_files=["res://.godot/imported/right line.png-c92edaf8dacce4b8438c5de1524e0844.ctex"]
+source_file="res://assets/bet_amount_icons/two_tmp.png"
+dest_files=["res://.godot/imported/two_tmp.png-f1c9c8cf91e7a3987bf4999034edb088.ctex"]
 
 [params]
 

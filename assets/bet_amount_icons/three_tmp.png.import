@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3mmp8mq2wobs"
-path="res://.godot/imported/cat.png-6b86930b66f9762cc5730235ca535703.ctex"
+uid="uid://eioniurnq3y0"
+path="res://.godot/imported/three_tmp.png-d8b6533f9f15f6bf39abcfe42527c88e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_icons/cat.png"
-dest_files=["res://.godot/imported/cat.png-6b86930b66f9762cc5730235ca535703.ctex"]
+source_file="res://assets/bet_amount_icons/three_tmp.png"
+dest_files=["res://.godot/imported/three_tmp.png-d8b6533f9f15f6bf39abcfe42527c88e.ctex"]
 
 [params]
 

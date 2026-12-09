@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfm01m3ck5ls8"
-path="res://.godot/imported/six_tmp.png-3e5c695ca540714440dac776966898bc.ctex"
+uid="uid://ccp6s0wxkn0jv"
+path="res://.godot/imported/left line.png-027640b536ed7f646d0195b376cb8d18.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_icons/six_tmp.png"
-dest_files=["res://.godot/imported/six_tmp.png-3e5c695ca540714440dac776966898bc.ctex"]
+source_file="res://assets/slot_machine/left line.png"
+dest_files=["res://.godot/imported/left line.png-027640b536ed7f646d0195b376cb8d18.ctex"]
 
 [params]
 

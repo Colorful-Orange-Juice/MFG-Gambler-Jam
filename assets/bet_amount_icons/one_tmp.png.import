@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfkjjv7g8n3yo"
-path="res://.godot/imported/cherry.png-c29d053953c78c203ca16d09a6495574.ctex"
+uid="uid://8qedhx3auhae"
+path="res://.godot/imported/one_tmp.png-022f7565317d1c1d02f5f2754c5fa361.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_icons/cherry.png"
-dest_files=["res://.godot/imported/cherry.png-c29d053953c78c203ca16d09a6495574.ctex"]
+source_file="res://assets/bet_amount_icons/one_tmp.png"
+dest_files=["res://.godot/imported/one_tmp.png-022f7565317d1c1d02f5f2754c5fa361.ctex"]
 
 [params]
 
