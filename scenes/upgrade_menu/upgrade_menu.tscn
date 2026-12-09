@@ -31,10 +31,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -13944.0
-offset_top = -7679.0
-offset_right = 15433.0
-offset_bottom = 10109.0
+offset_left = -14688.5
+offset_top = -8894.0
+offset_right = 14688.5
+offset_bottom = 8894.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
@@ -53,15 +53,26 @@ text = "Next Day"
 
 [node name="Buttons" type="Control" parent="." unique_id=624531947]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 871.0
+offset_top = 451.0
+offset_right = 911.0
+offset_bottom = 491.0
+
+[node name="UpgradeButton" parent="Buttons" unique_id=2070672569 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_right = 168.0
+disabled = false
+text = "Upgradable Machine"
+next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1")]
+spin_speed = 64.0
+free_spin = 1
 
 [node name="AutoSlots" parent="Buttons" unique_id=1445951365 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = 900.0
-offset_top = -1500.0
-offset_right = 1036.0
-offset_bottom = -1318.0
+offset_left = -11.0
+offset_top = -2680.0
+offset_right = 125.0
+offset_bottom = -2498.0
 text = "AutoSlot"
 
 [node name="Diag1" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
@@ -72,6 +83,7 @@ offset_right = 436.0
 offset_bottom = 482.0
 text = "Diagonal1"
 next_nodes = [NodePath("../Diag2")]
+pattern = "diagonal"
 
 [node name="Diag2" parent="Buttons" unique_id=1631281287 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -81,6 +93,7 @@ offset_right = 736.0
 offset_bottom = 782.0
 text = "Diagonal2"
 next_nodes = [NodePath("../Diag3")]
+pattern = "diagonal"
 
 [node name="Diag3" parent="Buttons" unique_id=568794322 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -90,6 +103,8 @@ offset_right = 1036.0
 offset_bottom = 1082.0
 text = "Diagonal3"
 next_nodes = [NodePath("../AllMult3")]
+free_spin = 1
+pattern = "diagonal"
 
 [node name="Vert1" parent="Buttons" unique_id=277177369 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -98,6 +113,7 @@ offset_bottom = -318.0
 text = "Vert1
 "
 next_nodes = [NodePath("../Vert2")]
+pattern = "vertical"
 
 [node name="Vert2" parent="Buttons" unique_id=1097457632 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -105,13 +121,16 @@ offset_top = -1000.0
 offset_bottom = -818.0
 text = "Vert2"
 next_nodes = [NodePath("../Vert3")]
+pattern = "vertical"
 
 [node name="Vert3" parent="Buttons" unique_id=130851587 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_top = -1500.0
 offset_bottom = -1318.0
 text = "Vert3"
-next_nodes = [NodePath("../AllMult6"), NodePath("../AutoSlots")]
+next_nodes = [NodePath("../AllMult6")]
+free_spin = 1
+pattern = "vertical"
 
 [node name="Hori1" parent="Buttons" unique_id=1004215277 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -119,6 +138,7 @@ offset_left = 500.0
 offset_right = 636.0
 text = "Horizontal1"
 next_nodes = [NodePath("../Hori2")]
+pattern = "horizontal"
 
 [node name="Hori2" parent="Buttons" unique_id=429761716 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -126,6 +146,7 @@ offset_left = 1000.0
 offset_right = 1136.0
 text = "Horizontal2"
 next_nodes = [NodePath("../Hori3")]
+pattern = "horizontal"
 
 [node name="Hori3" parent="Buttons" unique_id=448077733 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -133,14 +154,38 @@ offset_left = 1500.0
 offset_right = 1636.0
 text = "Horizontal3"
 next_nodes = [NodePath("../AllMult4")]
+free_spin = 1
+pattern = "horizontal"
 
-[node name="UpgradeButton" parent="Buttons" unique_id=2070672569 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="Row1" parent="Buttons" unique_id=260592932 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_right = 168.0
-disabled = false
-text = "Upgradable Machine"
-next_nodes = [NodePath("../Speed1"), NodePath("../Row1"), NodePath("../ColumnUp1"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1")]
-spin_speed = 64.0
+offset_left = 300.0
+offset_top = -300.0
+offset_right = 436.0
+offset_bottom = -118.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+spin_speed = 0.1
+
+[node name="Row2" parent="Buttons" unique_id=659565030 instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 600.0
+offset_top = -600.0
+offset_right = 736.0
+offset_bottom = -418.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+spin_speed = 0.1
+
+[node name="Row3" parent="Buttons" unique_id=1456525840 instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 900.0
+offset_top = -900.0
+offset_right = 1036.0
+offset_bottom = -718.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "RowUp"
+spin_speed = 0.2
 
 [node name="Speed1" parent="Buttons" unique_id=1881857799 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -152,6 +197,7 @@ tooltip_text = "Increases Reel Spin Speed"
 text = "Speed1"
 next_nodes = [NodePath("../Speed2")]
 spin_speed = 0.1
+free_spin = 1
 
 [node name="Speed2" parent="Buttons" unique_id=2006755560 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -175,39 +221,6 @@ text = "Speed3"
 next_nodes = [NodePath("../Speed4")]
 spin_speed = 0.2
 
-[node name="Row2" parent="Buttons" unique_id=659565030 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-layout_mode = 0
-offset_left = 600.0
-offset_top = -600.0
-offset_right = 736.0
-offset_bottom = -418.0
-tooltip_text = "Increases Reel Spin Speed"
-text = "RowUp"
-next_nodes = [NodePath("../Row3")]
-spin_speed = 0.1
-
-[node name="Row3" parent="Buttons" unique_id=1456525840 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-layout_mode = 0
-offset_left = 900.0
-offset_top = -900.0
-offset_right = 1036.0
-offset_bottom = -718.0
-tooltip_text = "Increases Reel Spin Speed"
-text = "RowUp"
-next_nodes = [NodePath("../AutoSlots")]
-spin_speed = 0.2
-
-[node name="Row1" parent="Buttons" unique_id=260592932 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
-layout_mode = 0
-offset_left = 300.0
-offset_top = -300.0
-offset_right = 436.0
-offset_bottom = -118.0
-tooltip_text = "Increases Reel Spin Speed"
-text = "RowUp"
-next_nodes = [NodePath("../Row2")]
-spin_speed = 0.1
-
 [node name="Speed4" parent="Buttons" unique_id=1479477952 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = -1200.0
@@ -215,7 +228,7 @@ offset_top = -1200.0
 offset_right = -1064.0
 offset_bottom = -1018.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed4"
 next_nodes = [NodePath("../Speed5")]
 spin_speed = 0.1
 
@@ -226,7 +239,7 @@ offset_top = -1500.0
 offset_right = -1364.0
 offset_bottom = -1318.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed5"
 next_nodes = [NodePath("../Speed6")]
 spin_speed = 0.1
 
@@ -237,7 +250,7 @@ offset_top = -1800.0
 offset_right = -1664.0
 offset_bottom = -1618.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed6"
 next_nodes = [NodePath("../Speed7")]
 spin_speed = 0.1
 
@@ -248,7 +261,7 @@ offset_top = -2100.0
 offset_right = -1964.0
 offset_bottom = -1918.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed7"
 next_nodes = [NodePath("../Speed8")]
 spin_speed = 0.1
 
@@ -259,7 +272,7 @@ offset_top = -2400.0
 offset_right = -2264.0
 offset_bottom = -2218.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed8"
 next_nodes = [NodePath("../Speed9")]
 spin_speed = 0.1
 
@@ -270,11 +283,11 @@ offset_top = -2700.0
 offset_right = -2564.0
 offset_bottom = -2518.0
 tooltip_text = "Increases Reel Spin Speed"
-text = "Speed1"
+text = "Speed9"
 next_nodes = [NodePath("../Speed10")]
 spin_speed = 0.1
 
-[node name="Speed10" parent="Buttons" unique_id=603531949 instance=ExtResource("4_qmlff")]
+[node name="Speed10" parent="Buttons" unique_id=603531949 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = -3000.0
 offset_top = -3000.0
@@ -282,7 +295,20 @@ offset_right = -2864.0
 offset_bottom = -2818.0
 tooltip_text = "Increases Reel Spin Speed"
 text = "Speed10"
+next_nodes = [NodePath("../Speed11")]
 spin_speed = 0.1
+
+[node name="Speed11" parent="Buttons" unique_id=973180486 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -3300.0
+offset_top = -3300.0
+offset_right = -3164.0
+offset_bottom = -3118.0
+tooltip_text = "Increases Reel Spin Speed"
+text = "Speed11"
+next_nodes = [NodePath("../AllMult7"), NodePath("../AllMult8"), NodePath("../AllMult9")]
+spin_speed = 0.1
+free_spin = 11
 
 [node name="ColumnUp1" parent="Buttons" unique_id=246957633 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -300,7 +326,7 @@ offset_top = 600.0
 offset_right = -464.0
 offset_bottom = 782.0
 text = "ColUp1"
-next_nodes = [NodePath("../ColumnUp3"), NodePath("../PatternV"), NodePath("../PatternɅ")]
+next_nodes = [NodePath("../ColumnUp3"), NodePath("../PatternɅ"), NodePath("../PatternV")]
 
 [node name="ColumnUp3" parent="Buttons" unique_id=1964374514 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -309,23 +335,14 @@ offset_top = 900.0
 offset_right = -764.0
 offset_bottom = 1082.0
 text = "Col3"
-next_nodes = [NodePath("../ColumnUp4")]
+next_nodes = [NodePath("../ColRoll"), NodePath("../ColRoll2"), NodePath("../ColRoll3")]
 
-[node name="ColumnUp4" parent="Buttons" unique_id=1568789343 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="ColRoll" parent="Buttons" unique_id=1573738260 instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = -1200.0
 offset_top = 1200.0
 offset_right = -1064.0
 offset_bottom = 1382.0
-text = "Col4"
-next_nodes = [NodePath("../ColRoll"), NodePath("../ColRoll2"), NodePath("../ColRoll3")]
-
-[node name="ColRoll" parent="Buttons" unique_id=1573738260 instance=ExtResource("4_qmlff")]
-layout_mode = 0
-offset_left = -1500.0
-offset_top = 1500.0
-offset_right = -1364.0
-offset_bottom = 1682.0
 text = "ColReroll"
 
 [node name="ColRoll2" parent="Buttons" unique_id=2055172031 instance=ExtResource("4_qmlff")]
@@ -352,6 +369,8 @@ offset_right = -764.0
 offset_bottom = 482.0
 text = "V"
 next_nodes = [NodePath("../PatternW"), NodePath("../PatternV2")]
+free_spin = 1
+pattern = "v"
 
 [node name="PatternV2" parent="Buttons" unique_id=1529635142 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -362,6 +381,7 @@ offset_bottom = 482.0
 text = "V2
 "
 next_nodes = [NodePath("../PatternV3")]
+pattern = "v"
 
 [node name="PatternV3" parent="Buttons" unique_id=1918646744 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -371,6 +391,7 @@ offset_right = -1764.0
 offset_bottom = 482.0
 text = "V3"
 next_nodes = [NodePath("../AllMult2")]
+pattern = "v"
 
 [node name="PatternW" parent="Buttons" unique_id=1941908857 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -380,6 +401,8 @@ offset_right = -764.0
 offset_bottom = 32.0
 text = "W"
 next_nodes = [NodePath("../PatternW2")]
+free_spin = 1
+pattern = "w"
 
 [node name="PatternW2" parent="Buttons" unique_id=1204992109 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -389,6 +412,7 @@ offset_right = -1264.0
 offset_bottom = 32.0
 text = "W2"
 next_nodes = [NodePath("../PatternW3")]
+pattern = "w"
 
 [node name="PatternW3" parent="Buttons" unique_id=2061879474 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -398,6 +422,7 @@ offset_right = -1764.0
 offset_bottom = 32.0
 text = "W3"
 next_nodes = [NodePath("../AllMult2")]
+pattern = "w"
 
 [node name="PatternM" parent="Buttons" unique_id=814884945 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -407,6 +432,8 @@ offset_right = 236.0
 offset_bottom = 1082.0
 text = "M"
 next_nodes = [NodePath("../PatternM2")]
+free_spin = 1
+pattern = "m"
 
 [node name="PatternM2" parent="Buttons" unique_id=1631552477 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -416,6 +443,7 @@ offset_right = 236.0
 offset_bottom = 1582.0
 text = "M2"
 next_nodes = [NodePath("../PatternM3")]
+pattern = "m"
 
 [node name="PatternM3" parent="Buttons" unique_id=504546198 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -425,22 +453,58 @@ offset_right = 236.0
 offset_bottom = 2082.0
 text = "M2"
 next_nodes = [NodePath("../AllMult1")]
+pattern = "m"
 
-[node name="AllMult1" parent="Buttons" unique_id=657951775 instance=ExtResource("4_qmlff")]
+[node name="PatternɅ" parent="Buttons" unique_id=923508461 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -300.0
+offset_top = 900.0
+offset_right = -164.0
+offset_bottom = 1082.0
+text = "Ʌ"
+next_nodes = [NodePath("../PatternɅ2"), NodePath("../PatternM")]
+free_spin = 1
+pattern = "wedge"
+
+[node name="PatternɅ2" parent="Buttons" unique_id=170757683 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -300.0
+offset_top = 1400.0
+offset_right = -164.0
+offset_bottom = 1582.0
+text = "Ʌ"
+next_nodes = [NodePath("../PatternɅ3")]
+pattern = "wedge"
+
+[node name="PatternɅ3" parent="Buttons" unique_id=915028993 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = -300.0
+offset_top = 1900.0
+offset_right = -164.0
+offset_bottom = 2082.0
+text = "Ʌ"
+next_nodes = [NodePath("../AllMult1")]
+pattern = "wedge"
+
+[node name="AllMult1" parent="Buttons" unique_id=657951775 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = -100.0
 offset_top = 2400.0
 offset_right = 36.0
 offset_bottom = 2582.0
 text = "AllMult1"
+requirements = [NodePath("../PatternM3"), NodePath("../PatternɅ3")]
+free_spin = 3
 
-[node name="AllMult2" parent="Buttons" unique_id=1786608581 instance=ExtResource("4_qmlff")]
+[node name="AllMult2" parent="Buttons" unique_id=1786608581 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = -2400.0
 offset_top = 100.0
 offset_right = -2264.0
 offset_bottom = 282.0
 text = "AllMult2"
+requirements = [NodePath("../PatternV3"), NodePath("../PatternW3")]
+free_spin = 3
 
 [node name="AllMult3" parent="Buttons" unique_id=1060367629 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -460,13 +524,15 @@ offset_bottom = 482.0
 text = "AllMult4"
 next_nodes = [NodePath("../AllMult5")]
 
-[node name="AllMult5" parent="Buttons" unique_id=1005834779 instance=ExtResource("4_qmlff")]
+[node name="AllMult5" parent="Buttons" unique_id=1005834779 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
 layout_mode = 0
 offset_left = 1550.0
 offset_top = 600.0
 offset_right = 1686.0
 offset_bottom = 782.0
 text = "AllMult5"
+requirements = [NodePath("../AllMult3"), NodePath("../AllMult4")]
+free_spin = 3
 
 [node name="AllMult6" parent="Buttons" unique_id=1489712183 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -474,32 +540,88 @@ offset_top = -2000.0
 offset_bottom = -1818.0
 text = "AllMult5"
 
-[node name="PatternɅ" parent="Buttons" unique_id=923508461 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="AllMult7" parent="Buttons" unique_id=1491480015 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = -300.0
-offset_top = 900.0
-offset_right = -164.0
-offset_bottom = 1082.0
-text = "Ʌ"
-next_nodes = [NodePath("../PatternM"), NodePath("../PatternɅ2")]
+offset_left = -3000.0
+offset_top = -3600.0
+offset_right = -2864.0
+offset_bottom = -3418.0
+text = "AllMult5"
 
-[node name="PatternɅ2" parent="Buttons" unique_id=170757683 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="AllMult8" parent="Buttons" unique_id=112878603 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = -300.0
-offset_top = 1400.0
-offset_right = -164.0
-offset_bottom = 1582.0
-text = "Ʌ"
-next_nodes = [NodePath("../PatternɅ3")]
+offset_left = -3600.0
+offset_top = -3000.0
+offset_right = -3464.0
+offset_bottom = -2818.0
+text = "AllMult5"
 
-[node name="PatternɅ3" parent="Buttons" unique_id=915028993 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="AllMult9" parent="Buttons" unique_id=1892002009 instance=ExtResource("4_qmlff")]
 layout_mode = 0
-offset_left = -300.0
-offset_top = 1900.0
-offset_right = -164.0
-offset_bottom = 2082.0
-text = "Ʌ"
-next_nodes = [NodePath("../AllMult1")]
+offset_left = -3600.0
+offset_top = -3600.0
+offset_right = -3464.0
+offset_bottom = -3418.0
+text = "AllMult5"
+
+[node name="AllMult10" parent="Buttons" unique_id=1092239734 instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 1800.0
+offset_top = -1800.0
+offset_right = 1936.0
+offset_bottom = -1618.0
+text = "AllMult5"
+
+[node name="BetUp" parent="Buttons" unique_id=1916831395 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 300.0
+offset_top = -300.0
+offset_right = 436.0
+offset_bottom = -118.0
+text = "Bet2"
+next_nodes = [NodePath("../BetUp2")]
+bet_unlock = true
+
+[node name="BetUp2" parent="Buttons" unique_id=2127205997 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 600.0
+offset_top = -600.0
+offset_right = 736.0
+offset_bottom = -418.0
+text = "Bet3"
+next_nodes = [NodePath("../BetUp3")]
+bet_unlock = true
+
+[node name="BetUp3" parent="Buttons" unique_id=943126171 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 900.0
+offset_top = -900.0
+offset_right = 1036.0
+offset_bottom = -718.0
+text = "Bet5"
+next_nodes = [NodePath("../BetUp4")]
+bet_unlock = true
+
+[node name="BetUp4" parent="Buttons" unique_id=937889232 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = -1200.0
+offset_right = 1336.0
+offset_bottom = -1018.0
+text = "Bet7"
+next_nodes = [NodePath("../BetUp5")]
+bet_unlock = true
+
+[node name="BetUp5" parent="Buttons" unique_id=1443469482 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+layout_mode = 0
+offset_left = 1500.0
+offset_top = -1500.0
+offset_right = 1636.0
+offset_bottom = -1318.0
+text = "Bet11"
+next_nodes = [NodePath("../AllMult10")]
+bet_unlock = true
+free_spin = 5
 
 [connection signal="mouse_entered" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_entered"]
 [connection signal="mouse_exited" from="MouseFilter" to="UpgradeCam" method="_on_mouse_filter_mouse_exited"]

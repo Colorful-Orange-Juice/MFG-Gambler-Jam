@@ -1,9 +1,9 @@
 class_name UpgradeButton extends Button
 
 @export var data : Resource
-
 @export var cost : int
 @export var next_nodes : Array[UpgradeButton]
+@export var requirements : Array[UpgradeButton]
 
 @export_category("Upgrades")
 @export var spin_speed : float
@@ -14,7 +14,7 @@ class_name UpgradeButton extends Button
 @export var free_spin : int
 @export var reroll_col : int
 @export var swap : bool
-@export var pattern_idx : int
+@export var pattern : String
 
 func _ready() -> void:
 	for node in next_nodes:
@@ -30,7 +30,14 @@ func _reveal_next() -> void:
 	
 	for node in next_nodes:
 		node.show()
-		node.disabled = false
+		var req_count : int = 0
+		if node.requirements:
+			for req in node.requirements:
+				if req.disabled == true and req.visible:
+					req_count+=1
+		if req_count == len(node.requirements):
+			node.disabled = false
+		
 	
 	for child in get_children():
 		child.show()
@@ -43,7 +50,7 @@ func _apply_upgrade() -> void:
 	if row_inc:
 		data.rows += row_inc
 	if payout_inc:
-		pass
+		data.payout_mul *= payout_inc
 	if bet_unlock:
 		_increase_max_bet()
 	if free_spin:
@@ -52,7 +59,7 @@ func _apply_upgrade() -> void:
 		data.reroll_level += reroll_col
 	if swap:
 		data.symbol_swap = true
-	if pattern_idx:
+	if pattern:
 		pass
 
 func _draw_line_to(node : Node) -> void:

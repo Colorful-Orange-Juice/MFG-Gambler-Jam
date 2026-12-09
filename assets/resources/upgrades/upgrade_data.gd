@@ -6,4 +6,4 @@ class_name UpgradeData extends Resource
 @export var max_bet : int
 @export var reroll_level : int
 @export var symbol_swap : bool
-@export var patterns : Array[int]
+@export var patterns : Array[String]
