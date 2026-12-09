@@ -8,6 +8,7 @@ const SYMBOL = preload("res://entities/symbol/symbol.tscn")
 @export var upgrade_data : Resource
 
 @onready var canvas_layer : CanvasLayer = $ReelCollection
+@onready var bets: CanvasLayer = $Bets
 @onready var lever : SlotLever = $SlotLever
 
 @export var DEBUG_SLOTS : bool = false
@@ -24,12 +25,16 @@ var _debug : bool = false
 var BASE_SPIN_TIME : float
 @export var COL_SPIN_MULT : float = 0.4
 
-signal spin_scored(score : int)
-
+var current_bet : int = 0
+var spin_bet : int = 0
 
 func _ready() -> void:
 	BASE_SPIN_TIME = upgrade_data.spin_speed
 	_debug = (OS.is_debug_build() and DEBUG_SLOTS)
+	
+	if _debug:
+		CurrencyManager.add_money(100)
+		print(CurrencyManager.money)
 	
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in canvas_layer.get_children():
@@ -40,6 +45,11 @@ func _ready() -> void:
 	_reset_reel_position()
 	
 	lever.lever_flipped.connect(spin)
+	
+	for child in bets.get_children():
+		if child is BetButton:
+			var button : TextureButton = child.texture_button
+			button.pressed.connect(_on_bet_button_pressed.bind(child))
 
 ## Wait until all reels have finished spinning before giving back button control
 func _handle_spin_finshed() -> void:
@@ -49,9 +59,10 @@ func _handle_spin_finshed() -> void:
 		lever.handle_spins_finished()
 		var score : int = scoring.get_score(_symbol_outcome)
 		if score > 0:
-			spin_scored.emit(score)
+			var winnings : int = spin_bet * score
+			CurrencyManager.add_money(winnings)
 			if _debug:
-				print(score)
+				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
 		_reset_symbol_outcome()
 
 func _reset_symbol_outcome() -> void:
@@ -64,8 +75,18 @@ func _reset_reel_position() -> void:
 	for i in reels.size():
 		reels[i].position.x = (i) * reels[i].TILE_SIZE
 
+func _on_bet_button_pressed(bet_button : BetButton) -> void:
+	current_bet = bet_button.value
+	if _debug:
+		print(current_bet)
+
 ## Spins the slot machine
 func spin() -> void:
+	if current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
+		lever.invalid_spin()
+		return
+	spin_bet = current_bet
+	
 	signals_received = 0
 	_target_grid = _roll_outcome()
 	_determine_symbol_outcome()
