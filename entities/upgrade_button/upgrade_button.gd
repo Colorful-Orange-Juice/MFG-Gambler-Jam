@@ -21,9 +21,9 @@ func _ready() -> void:
 		_draw_line_to(node)
 
 func _on_pressed() -> void:
-	#if Money.money >cost:
-	_apply_upgrade()
-	_reveal_next()
+	if CurrencyManager.spend_money(cost):
+		_apply_upgrade()
+		_reveal_next()
 
 func _reveal_next() -> void:
 	disabled = true
