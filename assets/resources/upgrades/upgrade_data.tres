@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bjkaq3byvgw6d"]
+
+[ext_resource type="Script" uid="uid://bfom7cav66ay7" path="res://assets/resources/upgrades/upgrade_data.gd" id="1_dlxun"]
+
+[resource]
+script = ExtResource("1_dlxun")
+spin_speed = 1.2
+columns = 3
+rows = 3
+max_bet = 1

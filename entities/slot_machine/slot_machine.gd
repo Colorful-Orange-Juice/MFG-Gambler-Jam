@@ -5,6 +5,8 @@ const SYMBOL = preload("res://entities/symbol/symbol.tscn")
 
 @onready var scoring = Scoring.new()
 
+@export var upgrade_data : Resource
+
 @onready var canvas_layer : CanvasLayer = $ReelCollection
 @onready var bets: CanvasLayer = $Bets
 @onready var lever : SlotLever = $SlotLever
@@ -20,13 +22,14 @@ var _target_grid : Array[Array] = []
 var _symbol_outcome : Array[Array] = []
 var _debug : bool = false
 
-@export var BASE_SPIN_TIME : float = 1.2
+var BASE_SPIN_TIME : float
 @export var COL_SPIN_MULT : float = 0.4
 
 var current_bet : int = 0
 var spin_bet : int = 0
 
 func _ready() -> void:
+	BASE_SPIN_TIME = upgrade_data.spin_speed
 	_debug = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	if _debug:
@@ -53,13 +56,13 @@ func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
+		lever.handle_spins_finished()
 		var score : int = scoring.get_score(_symbol_outcome)
 		if score > 0:
 			var winnings : int = spin_bet * score
 			CurrencyManager.add_money(winnings)
 			if _debug:
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
-		lever.handle_spins_finished()
 		_reset_symbol_outcome()
 
 func _reset_symbol_outcome() -> void:

@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="1_02bot"]
 [ext_resource type="Script" uid="uid://bn2v3u3821pnr" path="res://entities/slot_machine/slot_machine.gd" id="1_8y3ck"]
-[ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="2_qun03"]
+[ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_qun03"]
+[ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="3_kxevw"]
 [ext_resource type="PackedScene" uid="uid://e5cpxdj0lqex" path="res://entities/bet_button/bet_button.tscn" id="4_d1k80"]
 [ext_resource type="Texture2D" uid="uid://8qedhx3auhae" path="res://assets/slot_icons/one_tmp.png" id="5_kxevw"]
 [ext_resource type="Texture2D" uid="uid://3mmp8mq2wobs" path="res://assets/slot_icons/cat.png" id="6_j3tak"]
@@ -13,8 +14,9 @@
 
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_8y3ck")
+upgrade_data = ExtResource("2_qun03")
 
-[node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("2_qun03")]
+[node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("3_kxevw")]
 offset_left = 818.0
 offset_top = 63.0
 offset_right = 818.0
