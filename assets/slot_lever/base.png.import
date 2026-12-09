@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl7kqq2d2mnjo"
-path="res://.godot/imported/slot_lever_up.png-d605e7f993ab1269dd9304e5c20c3cdd.ctex"
+uid="uid://b5m7icm6j4vhv"
+path="res://.godot/imported/base.png-03ec550a5b5b29b54a6100dfa54436d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_lever/slot_lever_up.png"
-dest_files=["res://.godot/imported/slot_lever_up.png-d605e7f993ab1269dd9304e5c20c3cdd.ctex"]
+source_file="res://assets/slot_lever/base.png"
+dest_files=["res://.godot/imported/base.png-03ec550a5b5b29b54a6100dfa54436d6.ctex"]
 
 [params]
 
