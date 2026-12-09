@@ -79,7 +79,7 @@ func _roll_outcome() -> Array[Array]:
 	for col in reels.size():
 		var col_ids : Array[int] = []
 		for row in reels[0].VISIBLE_ROWS:
-			col_ids.append(randi_range(0, symbol_data.NUM_SYMBOLS))
+			col_ids.append(randi_range(0, symbol_data.NUM_SYMBOLS-1))
 		result.append(col_ids)
 	return result
 
