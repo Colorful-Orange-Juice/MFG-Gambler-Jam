@@ -32,3 +32,4 @@ mono_crash.*.json
 
 #Krita
 *~
+*.import
