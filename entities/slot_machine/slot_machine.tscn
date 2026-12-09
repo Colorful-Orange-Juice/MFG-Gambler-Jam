@@ -13,8 +13,6 @@
 
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_8y3ck")
-DEBUG_SLOTS = true
-BASE_SPIN_TIME = 5.0
 
 [node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("2_qun03")]
 offset_left = 818.0
