@@ -1,0 +1,99 @@
+extends Node
+var playback:AudioStreamPlaybackPolyphonic
+
+## SfxManager (for global sfx) Scene References
+# ex: @onready var near_end_clock_sfx: AudioStreamPlayer2D = $NearEndClockSfx
+
+## Volume constants
+# ex: const IMPACT_VOLUME: float = -11.0
+
+## Generic polyphony related constants
+const MAX_VOICES: int = 8
+const MAX_NEW_PER_STEP: int = 2
+## Requests below this priority are dropped
+const MIN_PRIORITY: float = 0.0
+
+## Values are for playback play_stream params: stream, volume, scale
+const SFX : Dictionary = {
+	&"click": [preload("res://assets/audio/ui_sfx/confirm_03.ogg"), 0.0, 1.0],
+}
+
+## Specified default click incase we need other UI click sound groups
+const DEFAULT_CLICK = &"click"
+## Output bus name
+const SFX_BUS = "Sfx"
+
+## Generic polyphony stream for sfx, controls polyphony
+# ex: var _impact_playback: AudioStreamPlaybackPolyphonic
+## Queued poly_request() calls, shared by every poly stream
+var _poly_requests: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	## Register poly, one per playback sound
+	# ex: _impact_playback = register_poly(MAX_VOICES)
+	## Connect signals
+	# ex: LevelManager.near_end.connect(_on_near_end)
+	pass
+
+## Create player with polyphonic stream and returns playback
+func register_poly(max_voices: int = MAX_VOICES) -> AudioStreamPlaybackPolyphonic:
+	var poly: AudioStreamPolyphonic = AudioStreamPolyphonic.new()
+	# number of audio player sounds that are accepted into stream
+	poly.polyphony = max_voices
+	
+	var poly_player: AudioStreamPlayer = AudioStreamPlayer.new()
+	poly_player.stream = poly
+	poly_player.bus = SFX_BUS
+	# add player to SfxManager scene
+	add_child(poly_player)
+	poly_player.play()
+	return poly_player.get_stream_playback()
+
+# ex: poly_request(_impact_playback, stream, speed, IMPACT_VOLUME, randf_range(0.8, 1.1))
+## Queues a sound for a resgistered poly stream
+## highest priority requests play first per physics process up to MAX_NEW_PER_STEP.
+func poly_request(poly_playback: AudioStreamPlaybackPolyphonic, stream: AudioStream, priority: float, volume_db: float = 0.0, pitch: float = 1.0) -> void:
+	if poly_playback == null or stream == null or priority < MIN_PRIORITY:
+		return
+	_poly_requests.append({"playback": poly_playback, "stream": stream, "priority": priority, "volume": volume_db, "pitch": pitch})
+
+func _physics_process(_delta: float) -> void:
+	if _poly_requests.is_empty():
+		return
+
+	# Highest priority first, dropped if too many new sounds this step
+	_poly_requests.sort_custom(func(a, b): return a.priority > b.priority)
+	for i in mini(MAX_NEW_PER_STEP, _poly_requests.size()):
+		var r: Dictionary = _poly_requests[i]
+		var poly_playback: AudioStreamPlaybackPolyphonic = r.playback
+		# Returns INVALID_ID (doesn't play) when stream full
+		poly_playback.play_stream(r.stream, 0.0, r.volume, r.pitch, AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
+	_poly_requests.clear()
+
+## Generic gameobject sfx functions (called by gameobject)
+#  func play_explosion() -> void:
+	#_explosion_playback.play_stream(EXPLOSION_SFX, 0.0, EXPLOSION_VOLUME, randf_range(0.9, 1.1), AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
+## Poly example
+# func impact_request(stream: AudioStream, speed: float) -> void:
+	#poly_request(_impact_playback, stream, speed, IMPACT_VOLUME, randf_range(0.8, 1.1))
+
+func _enter_tree() -> void:
+	## UI stream (before any control nodes enter scene)
+	playback = register_poly(32)
+	get_tree().node_added.connect(_on_node_added)
+
+## When UI control nodes added to scene tree, assign sfx and their related signals
+func _on_node_added(node: Node) -> void:
+	if node is not BaseButton:
+		return
+	var click: StringName = DEFAULT_CLICK
+	# ex: hover
+	# node.mouse_entered.connect(_play_hover)
+	node.pressed.connect(_play_clicked.bind(click))
+
+## Global UI play sfx function
+func _play_clicked(sfx_name: StringName) -> void:
+	var sfx: Array = SFX.get(sfx_name)
+	if sfx:
+		playback.play_stream(sfx[0], 0, sfx[1], sfx[2])
