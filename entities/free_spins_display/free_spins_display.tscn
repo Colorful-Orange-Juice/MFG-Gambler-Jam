@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dwfd3bo82sjsi"]
+
+[ext_resource type="Script" uid="uid://bdct6bvoh145m" path="res://entities/free_spins_display/free_spins_display.gd" id="1_da2gr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_751a5"]
+font_size = 32
+
+[node name="FreeSpinsDisplay" type="Control" unique_id=465310677]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1678.0
+offset_bottom = -1035.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_da2gr")
+
+[node name="Label" type="Label" parent="." unique_id=1092415744]
+layout_mode = 0
+anchor_right = 0.9504132
+anchor_bottom = 1.0
+offset_right = -190.0
+offset_bottom = -22.0
+text = "Free Spins: 100"
+label_settings = SubResource("LabelSettings_751a5")
+metadata/_edit_use_anchors_ = true

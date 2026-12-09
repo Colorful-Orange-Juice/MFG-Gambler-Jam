@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dxpte0vin80nm"]
+
+[ext_resource type="Script" uid="uid://bn2v3u3821pnr" path="res://scenes/slot_machine/slot_machine.gd" id="1_rjhxo"]
+[ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_7r4ao"]
+[ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="3_trrce"]
+[ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="4_cod6h"]
+[ext_resource type="PackedScene" uid="uid://e5cpxdj0lqex" path="res://entities/bet_button/bet_button.tscn" id="5_c7vpv"]
+[ext_resource type="Texture2D" uid="uid://8qedhx3auhae" path="res://assets/bet_amount_icons/one_tmp.png" id="6_lpx8c"]
+[ext_resource type="Texture2D" uid="uid://85ba7rlmsgbo" path="res://assets/resources/symbols/icons/cat.tres" id="7_uxnkr"]
+[ext_resource type="Texture2D" uid="uid://0drgu3jkx5kt" path="res://assets/bet_amount_icons/two_tmp.png" id="8_ewjix"]
+[ext_resource type="Texture2D" uid="uid://cu1cuinlvily7" path="res://assets/resources/symbols/icons/bear.tres" id="9_5mijd"]
+[ext_resource type="Texture2D" uid="uid://eioniurnq3y0" path="res://assets/bet_amount_icons/three_tmp.png" id="10_gsge8"]
+[ext_resource type="Texture2D" uid="uid://buq5btk05cgsj" path="res://assets/resources/symbols/icons/crown.tres" id="11_rjhxo"]
+[ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="12_80ynb"]
+[ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="13_k600i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjhxo"]
+atlas = ExtResource("7_uxnkr")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mijd"]
+atlas = ExtResource("9_5mijd")
+
+[node name="SlotMachine" type="Node2D" unique_id=1830310096]
+script = ExtResource("1_rjhxo")
+upgrade_data = ExtResource("2_7r4ao")
+
+[node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("3_trrce")]
+offset_left = 818.0
+offset_top = 63.0
+offset_right = 818.0
+offset_bottom = 63.0
+
+[node name="ReelCollection" type="CanvasLayer" parent="." unique_id=1572181035]
+
+[node name="SlotReel" parent="ReelCollection" unique_id=149180973 instance=ExtResource("4_cod6h")]
+
+[node name="SlotReel2" parent="ReelCollection" unique_id=1789030457 instance=ExtResource("4_cod6h")]
+position = Vector2(128, 0)
+
+[node name="SlotReel3" parent="ReelCollection" unique_id=858466413 instance=ExtResource("4_cod6h")]
+position = Vector2(256, 0)
+
+[node name="Bets" type="CanvasLayer" parent="." unique_id=252971166]
+
+[node name="BetButton" parent="Bets" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
+anchors_preset = -1
+anchor_left = 0.057291668
+anchor_top = 0.72962964
+anchor_right = 0.057291668
+anchor_bottom = 0.72962964
+normal = ExtResource("6_lpx8c")
+pressed = SubResource("AtlasTexture_rjhxo")
+metadata/_edit_use_anchors_ = true
+
+[node name="BetButton2" parent="Bets" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
+anchors_preset = -1
+anchor_left = 0.21354167
+anchor_top = 0.72962964
+anchor_right = 0.21354167
+anchor_bottom = 0.72962964
+value = 2
+normal = ExtResource("8_ewjix")
+pressed = SubResource("AtlasTexture_5mijd")
+metadata/_edit_use_anchors_ = true
+
+[node name="BetButton3" parent="Bets" unique_id=216888748 instance=ExtResource("5_c7vpv")]
+anchors_preset = -1
+anchor_left = 0.36979166
+anchor_top = 0.72962964
+anchor_right = 0.36979166
+anchor_bottom = 0.72962964
+value = 3
+normal = ExtResource("10_gsge8")
+pressed = ExtResource("11_rjhxo")
+metadata/_edit_use_anchors_ = true
+
+[node name="Currency" type="CanvasLayer" parent="." unique_id=2105990887]
+
+[node name="FreeSpinsDisplay" parent="Currency" unique_id=465310677 instance=ExtResource("12_80ynb")]
+offset_left = 1680.0
+offset_top = 50.0
+offset_right = 2.0
+offset_bottom = -985.0
+
+[node name="MoneyDisplay" parent="Currency" unique_id=1778548141 instance=ExtResource("13_k600i")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_right = -120.0
+grow_horizontal = 0
+grow_vertical = 1

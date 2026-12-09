@@ -29,3 +29,6 @@ mono_crash.*.json
 ._.DS_STORE
 
 *[Tt]est*
+
+#Krita
+*~
