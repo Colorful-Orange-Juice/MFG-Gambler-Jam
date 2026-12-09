@@ -15,6 +15,10 @@ run/main_scene="uid://y7uldpc3an8t"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://chkxgu57ia101"
 
+[audio]
+
+buses/default_bus_layout="uid://c3fnev7joopx1"
+
 [autoload]
 
 CurrencyManager="*uid://mh8pyrijpfyc"
