@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp55tkxat4lfe"
-path="res://.godot/imported/base.png-3d236577d8f191eb83173396abe7f8af.ctex"
+uid="uid://ekib7spjomxq"
+path="res://.godot/imported/w_pattern.png-9f714a626a108f14b7d6b4d7d6109454.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lever/base.png"
-dest_files=["res://.godot/imported/base.png-3d236577d8f191eb83173396abe7f8af.ctex"]
+source_file="res://assets/tree_icons/w_pattern.png"
+dest_files=["res://.godot/imported/w_pattern.png-9f714a626a108f14b7d6b4d7d6109454.ctex"]
 
 [params]
 

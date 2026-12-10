@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv1nhqtpna8nd"
-path="res://.godot/imported/knob.png-b23bedfdaa5d9e9e30cf916ad879c218.ctex"
+uid="uid://bv6ui6y6xi51n"
+path="res://.godot/imported/payout_multiplier.png-3a7af3b19a3fbceed809c56b3ddfee14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lever/knob.png"
-dest_files=["res://.godot/imported/knob.png-b23bedfdaa5d9e9e30cf916ad879c218.ctex"]
+source_file="res://assets/tree_icons/payout_multiplier.png"
+dest_files=["res://.godot/imported/payout_multiplier.png-3a7af3b19a3fbceed809c56b3ddfee14.ctex"]
 
 [params]
 
