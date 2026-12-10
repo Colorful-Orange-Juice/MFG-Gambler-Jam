@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv2h8ieicnev"
-path="res://.godot/imported/timer_hand.png-c3e26d51fcb73dd40eba5bc6e7d9e5f9.ctex"
+uid="uid://dvqlm6dc5jwkl"
+path="res://.godot/imported/payout_multiplier.png-3a7af3b19a3fbceed809c56b3ddfee14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/game_timer/timer_hand.png"
-dest_files=["res://.godot/imported/timer_hand.png-c3e26d51fcb73dd40eba5bc6e7d9e5f9.ctex"]
+source_file="res://assets/tree_icons/payout_multiplier.png"
+dest_files=["res://.godot/imported/payout_multiplier.png-3a7af3b19a3fbceed809c56b3ddfee14.ctex"]
 
 [params]
 
