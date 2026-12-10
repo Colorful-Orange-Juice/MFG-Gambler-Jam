@@ -3,6 +3,12 @@ extends Node
 @onready var play_button = $Play
 @onready var credits_button = $Credits
 
+# hover animation settings
+@export var hover_distance: float = 6.0
+@export var hover_duration: float = 0.4
+@export var reset_duration: float = 0.2
+@export var animation_name: String = "main_menu_button"
+
 func _ready():
 	setup_button(play_button)
 	setup_button(credits_button)
@@ -35,7 +41,7 @@ func setup_button(button):
 
 # hover animations
 func hover(button, anim, label, original_position, original_label_position):
-	anim.play("main_menu_button")
+	anim.play(animation_name)
 
 	var tween = create_tween().set_loops()
 	button.set_meta("hover_tween", tween)
@@ -45,14 +51,14 @@ func hover(button, anim, label, original_position, original_label_position):
 	tween.set_parallel(true)
 
 	tween.tween_property(anim, "position:y",
-		original_position.y - 6, 0.4)
+		original_position.y - hover_distance, hover_duration)
 	tween.tween_property(label, "position:y",
-		original_label_position.y - 6, 0.4)
+		original_label_position.y - hover_distance, hover_duration)
 
 	tween.chain().tween_property(anim, "position:y",
-		original_position.y, 0.4)
+		original_position.y, hover_duration)
 	tween.parallel().tween_property(label, "position:y",
-		original_label_position.y, 0.4)
+		original_label_position.y, hover_duration)
 
 # stop hovering
 func unhover(button, anim, label, original_position, original_label_position):
@@ -66,9 +72,9 @@ func unhover(button, anim, label, original_position, original_label_position):
 	var tween = create_tween().set_parallel(true)
 
 	tween.tween_property(anim, "position",
-		original_position, 0.2)
+		original_position, reset_duration)
 	tween.tween_property(label, "position",
-		original_label_position, 0.2)
+		original_label_position, reset_duration)
 
 # go to main scene
 func _on_play_pressed():
