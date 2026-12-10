@@ -17,14 +17,5 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 script = ExtResource("2_asbca")
 data = ExtResource("3_kmlqg")
-cost = null
-spin_speed = null
-col_inc = null
-row_inc = null
-payout_inc = null
-bet_unlock = null
-free_spin = null
-reroll_col = null
-swap = null
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

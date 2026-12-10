@@ -35,6 +35,7 @@ func _ready() -> void:
 		CurrencyManager.add_money(100)
 		print(CurrencyManager.money)
 		scoring.shapes_unlocked = true
+		print(upgrade_data.properties())
 	
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in reel_collection.get_children():

@@ -60,7 +60,7 @@ func _apply_upgrade() -> void:
 	if swap:
 		data.symbol_swap = true
 	if pattern:
-		pass
+		data.pattern_tiers[pattern] = data.pattern_tiers.get_or_add(pattern, 0) + 1
 
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()

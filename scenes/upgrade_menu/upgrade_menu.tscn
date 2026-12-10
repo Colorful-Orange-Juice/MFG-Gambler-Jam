@@ -385,7 +385,6 @@ offset_top = 1500.0
 offset_right = -764.0
 offset_bottom = 1682.0
 text = "ColReroll"
-free_spin = 0
 reroll_col = 1
 
 [node name="ColRoll3" parent="Buttons" unique_id=30143293 instance=ExtResource("4_qmlff")]
