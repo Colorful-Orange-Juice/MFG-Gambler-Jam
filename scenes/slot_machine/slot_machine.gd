@@ -9,6 +9,7 @@ var symbol_data : SymbolData
 @onready var reel_collection : CanvasLayer = $ReelCollection
 @onready var bets: CanvasLayer = $Bets
 @onready var lever : SlotLever = $SlotLever
+@onready var clock: GameTimer = $GameTimer
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -51,6 +52,8 @@ func _ready() -> void:
 		if child is BetButton:
 			var button : TextureButton = child.texture_button
 			button.pressed.connect(_on_bet_button_pressed.bind(child))
+			
+	clock.start()
 
 
 ## Spins the slot machine
