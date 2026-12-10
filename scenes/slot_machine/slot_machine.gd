@@ -9,6 +9,7 @@ var symbol_data : SymbolData
 @onready var reel_collection : CanvasLayer = $ReelCollection
 @onready var bets: CanvasLayer = $Bets
 @onready var lever : SlotLever = $SlotLever
+@onready var clock: GameTimer = $GameTimer
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -27,11 +28,15 @@ var spin_bet : int = 0
 
 func _ready() -> void:
 	BASE_SPIN_TIME = upgrade_data.spin_speed
+	if upgrade_data.pattern_upgrade:
+		scoring.shapes_unlocked = true
 	DEBUG_SLOTS = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	if (DEBUG_SLOTS):
 		CurrencyManager.add_money(100)
 		print(CurrencyManager.money)
+		scoring.shapes_unlocked = true
+		print(upgrade_data.properties())
 	
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in reel_collection.get_children():
@@ -47,12 +52,14 @@ func _ready() -> void:
 		if child is BetButton:
 			var button : TextureButton = child.texture_button
 			button.pressed.connect(_on_bet_button_pressed.bind(child))
+			
+	clock.start()
 
 
 ## Spins the slot machine
 func spin() -> void:
 	if current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
-		lever.invalid_spin()
+		lever.handle_spins_finished()
 		return
 	spin_bet = current_bet
 	

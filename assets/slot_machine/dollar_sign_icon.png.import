@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv1nhqtpna8nd"
-path="res://.godot/imported/knob.png-b23bedfdaa5d9e9e30cf916ad879c218.ctex"
+uid="uid://cn7m4bgewyqod"
+path="res://.godot/imported/dollar_sign_icon.png-04e3b82cf3960e8efda8ae4187acb394.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lever/knob.png"
-dest_files=["res://.godot/imported/knob.png-b23bedfdaa5d9e9e30cf916ad879c218.ctex"]
+source_file="res://assets/slot_machine/dollar_sign_icon.png"
+dest_files=["res://.godot/imported/dollar_sign_icon.png-04e3b82cf3960e8efda8ae4187acb394.ctex"]
 
 [params]
 

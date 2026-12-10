@@ -1,9 +1,9 @@
 class_name UpgradeButton extends Button
 
 @export var data : Resource
-
 @export var cost : int
 @export var next_nodes : Array[UpgradeButton]
+@export var requirements : Array[UpgradeButton]
 
 @export_category("Upgrades")
 @export var spin_speed : float
@@ -14,23 +14,31 @@ class_name UpgradeButton extends Button
 @export var free_spin : int
 @export var reroll_col : int
 @export var swap : bool
-@export var pattern_idx : int
+@export var pattern : String
 
 func _ready() -> void:
 	for node in next_nodes:
 		_draw_line_to(node)
 
 func _on_pressed() -> void:
-	#if Money.money >cost:
-	_apply_upgrade()
-	_reveal_next()
+	if CurrencyManager.spend_money(cost):
+		_apply_upgrade()
+		_reveal_next()
 
 func _reveal_next() -> void:
 	disabled = true
-	
+	add_theme_color_override("icon_disabled_color",Color.WHITE)
 	for node in next_nodes:
 		node.show()
-		node.disabled = false
+		var req_count : int = 0
+		if node.requirements:
+			for req in node.requirements:
+				if req.disabled == true and req.visible:
+					req_count+=1
+		if req_count == len(node.requirements):
+			node.disabled = false
+		else:
+			node.add_theme_color_override("icon_disabled_color",Color(0.49, 0.49, 0.49))
 	
 	for child in get_children():
 		child.show()
@@ -43,17 +51,17 @@ func _apply_upgrade() -> void:
 	if row_inc:
 		data.rows += row_inc
 	if payout_inc:
-		pass
+		data.payout_mul *= payout_inc
 	if bet_unlock:
 		_increase_max_bet()
 	if free_spin:
-		pass
+		CurrencyManager.add_free_spins(free_spin)
 	if reroll_col:
 		data.reroll_level += reroll_col
 	if swap:
 		data.symbol_swap = true
-	if pattern_idx:
-		pass
+	if pattern:
+		data.pattern_tiers[pattern] = data.pattern_tiers.get_or_add(pattern, 0) + 1
 
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()
@@ -62,6 +70,7 @@ func _draw_line_to(node : Node) -> void:
 	line.z_as_relative = false
 	add_child(line)
 	line.hide()
+	line.default_color = Color.BLACK
 
 func _increase_max_bet() -> void:
 	match data.max_bet:

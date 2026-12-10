@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://b83tyoj8bk5xw"]
+
+[ext_resource type="Texture2D" uid="uid://04dlexpqw176" path="res://assets/tree_icons/bet_increase.png" id="1_wma7d"]
+
+[resource]
+atlas = ExtResource("1_wma7d")
+region = Rect2(771, 261, 189, 190)

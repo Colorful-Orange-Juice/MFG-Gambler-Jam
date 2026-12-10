@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp55tkxat4lfe"
-path="res://.godot/imported/base.png-3d236577d8f191eb83173396abe7f8af.ctex"
+uid="uid://cs8hckkx8s2xk"
+path="res://.godot/imported/timer_inner.png-5a844c0f821973c90588d28816b64379.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/lever/base.png"
-dest_files=["res://.godot/imported/base.png-3d236577d8f191eb83173396abe7f8af.ctex"]
+source_file="res://assets/game_timer/timer_inner.png"
+dest_files=["res://.godot/imported/timer_inner.png-5a844c0f821973c90588d28816b64379.ctex"]
 
 [params]
 
