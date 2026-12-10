@@ -81,7 +81,6 @@ disabled = false
 text = "Upgradable Machine"
 flat = true
 next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1")]
-spin_speed = 64.0
 free_spin = 1
 
 [node name="AutoSlots" parent="Buttons" unique_id=1445951365 instance=ExtResource("4_qmlff")]

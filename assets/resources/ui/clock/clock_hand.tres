@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://ct5mvvx3ovqmd"]
+
+[ext_resource type="Texture2D" uid="uid://cv2h8ieicnev" path="res://assets/game_timer/timer_hand.png" id="1_xjr8y"]
+
+[resource]
+atlas = ExtResource("1_xjr8y")
+region = Rect2(22, 69, 260, 260)
