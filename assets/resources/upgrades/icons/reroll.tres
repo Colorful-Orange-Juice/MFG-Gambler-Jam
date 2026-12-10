@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://d0g6bj2jug6ao"]
+
+[ext_resource type="Texture2D" uid="uid://bsyn6yj0c0j3i" path="res://assets/tree_icons/reroll.png" id="1_sswnt"]
+
+[resource]
+atlas = ExtResource("1_sswnt")
+region = Rect2(264, 259, 189, 190)

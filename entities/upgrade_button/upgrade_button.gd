@@ -27,7 +27,7 @@ func _on_pressed() -> void:
 
 func _reveal_next() -> void:
 	disabled = true
-	
+	add_theme_color_override("icon_disabled_color",Color.WHITE)
 	for node in next_nodes:
 		node.show()
 		var req_count : int = 0
@@ -37,7 +37,8 @@ func _reveal_next() -> void:
 					req_count+=1
 		if req_count == len(node.requirements):
 			node.disabled = false
-		
+		else:
+			node.add_theme_color_override("icon_disabled_color",Color(0.49, 0.49, 0.49))
 	
 	for child in get_children():
 		child.show()
@@ -69,6 +70,7 @@ func _draw_line_to(node : Node) -> void:
 	line.z_as_relative = false
 	add_child(line)
 	line.hide()
+	line.default_color = Color.BLACK
 
 func _increase_max_bet() -> void:
 	match data.max_bet:
