@@ -52,7 +52,7 @@ func _ready() -> void:
 ## Spins the slot machine
 func spin() -> void:
 	if current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
-		lever.invalid_spin()
+		lever.handle_spins_finished()
 		return
 	spin_bet = current_bet
 	
