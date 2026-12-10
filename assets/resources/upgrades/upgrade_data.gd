@@ -8,3 +8,4 @@ class_name UpgradeData extends Resource
 @export var symbol_swap : bool
 @export var patterns : Array[String]
 @export var payout_mul : float
+@export var pattern_upgrade : bool

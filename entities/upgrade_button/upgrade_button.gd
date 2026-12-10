@@ -54,7 +54,7 @@ func _apply_upgrade() -> void:
 	if bet_unlock:
 		_increase_max_bet()
 	if free_spin:
-		pass
+		CurrencyManager.add_free_spins(free_spin)
 	if reroll_col:
 		data.reroll_level += reroll_col
 	if swap:

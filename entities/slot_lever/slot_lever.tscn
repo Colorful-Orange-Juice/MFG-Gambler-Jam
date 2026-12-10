@@ -1,33 +1,35 @@
-[gd_scene format=3 uid="uid://olkvf708f2lh"]
+[gd_scene format=3 uid="uid://byaxhnimpj3ir"]
 
-[ext_resource type="Script" uid="uid://b2lukpfb2axe" path="res://entities/slot_lever/slot_lever.gd" id="1_3eox6"]
-[ext_resource type="Texture2D" uid="uid://bo51b1mio843a" path="res://assets/slot_lever/slot_lever_up.png" id="2_qlekd"]
-[ext_resource type="Texture2D" uid="uid://c1rf5wmfjkelk" path="res://assets/slot_lever/slot_lever_down.png" id="3_aj2r6"]
+[ext_resource type="Texture2D" uid="uid://b5m7icm6j4vhv" path="res://assets/slot_lever/base.png" id="1_vo5uk"]
+[ext_resource type="Script" uid="uid://b2lukpfb2axe" path="res://entities/slot_lever/slot_lever.gd" id="1_ymt7c"]
+[ext_resource type="Texture2D" uid="uid://dqe8gwe3evaup" path="res://assets/slot_lever/handle.png" id="2_vd3e5"]
+[ext_resource type="Texture2D" uid="uid://qef0w7iniov6" path="res://assets/slot_lever/knob.png" id="3_8rvwh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo5uk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn0t7"]
+atlas = ExtResource("1_vo5uk")
+region = Rect2(1700, 580, 120, 320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_riqys"]
-atlas = ExtResource("2_qlekd")
-region = Rect2(87, 8, 80, 220)
+atlas = ExtResource("2_vd3e5")
+region = Rect2(1700, 230, 120, 420)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qlekd"]
-atlas = ExtResource("3_aj2r6")
-region = Rect2(87, 8, 80, 220)
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhunq"]
+atlas = ExtResource("3_8rvwh")
+region = Rect2(1680, 136, 168, 176)
 
-[node name="SlotLever" type="Control" unique_id=858807450]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_3eox6")
+[node name="SlotLever" type="Sprite2D" unique_id=2032416451]
+texture = SubResource("AtlasTexture_vo5uk")
+script = ExtResource("1_ymt7c")
 
-[node name="Lever" type="TextureButton" parent="." unique_id=1571321987]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(2, 2)
-texture_normal = SubResource("AtlasTexture_riqys")
-texture_pressed = SubResource("AtlasTexture_qlekd")
-texture_disabled = SubResource("AtlasTexture_qlekd")
+[node name="Base" type="Sprite2D" parent="." unique_id=654187072]
+position = Vector2(0, 220)
+texture = SubResource("AtlasTexture_sn0t7")
 
-[connection signal="button_down" from="Lever" to="." method="_on_lever_button_down"]
+[node name="Handle" type="Sprite2D" parent="." unique_id=1256175041]
+position = Vector2(798.5, 466.5)
+texture = SubResource("AtlasTexture_riqys")
+
+[node name="Knob" type="Sprite2D" parent="." unique_id=1125489774]
+texture = SubResource("AtlasTexture_bhunq")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqs84r24xqowh"]
+
+[ext_resource type="Script" uid="uid://cjb0utre2j374" path="res://globals/sfx_manager.gd" id="1_vmu13"]
+
+[node name="SfxManager" type="Node2D" unique_id=232083395]
+script = ExtResource("1_vmu13")
