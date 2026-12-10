@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://cc5mleg3wmfv8"]
+
+[ext_resource type="Texture2D" uid="uid://cpcomtf1divbe" path="res://assets/slot_machine/background.png" id="1_fsom3"]
+[ext_resource type="Script" uid="uid://cai21nm1mbpdo" path="res://scenes/main_menu/main_menu.gd" id="1_ob46e"]
+[ext_resource type="Texture2D" uid="uid://nrum4qq47huj" path="res://assets/main_menu/button_animation_main_menu.png" id="2_0ebjn"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_uqeha"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ob46e"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqeha"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wem23"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ovsr"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(5760, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5seab"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(0, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xg86"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(1920, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thkx5"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(3840, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2yjq"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(5760, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqpn7"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(0, 2160, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qel0l"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(1920, 2160, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrgl4"]
+atlas = ExtResource("2_0ebjn")
+region = Rect2(3840, 2160, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_40o6g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ob46e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqeha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wem23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ovsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5seab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xg86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thkx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2yjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqpn7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qel0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrgl4")
+}],
+"loop": 1,
+"name": &"main_menu_button",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Node2D" unique_id=1158207947]
+script = ExtResource("1_ob46e")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1173212302]
+offset_right = 1930.6666
+offset_bottom = 1086.0
+texture = ExtResource("1_fsom3")
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1081795595]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 877.0
+offset_right = 1927.0
+offset_bottom = 1968.25
+texture = ExtResource("1_fsom3")
+
+[node name="Play" type="Button" parent="." unique_id=1355065393]
+offset_left = 637.0
+offset_top = 486.0
+offset_right = 1312.0
+offset_bottom = 661.0
+flat = true
+
+[node name="Label" type="Label" parent="Play" unique_id=1563112953]
+modulate = Color(0, 0, 0, 1)
+top_level = true
+layout_mode = 1
+offset_left = 892.0
+offset_top = 536.0
+offset_right = 1046.0
+offset_bottom = 624.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uqeha")
+theme_override_font_sizes/font_size = 70
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Play" unique_id=1984970341]
+position = Vector2(326, -235)
+sprite_frames = SubResource("SpriteFrames_40o6g")
+animation = &"main_menu_button"
+speed_scale = 2.0
+
+[node name="Credits" type="Button" parent="." unique_id=894023075]
+offset_left = 634.0
+offset_top = 762.0
+offset_right = 1309.0
+offset_bottom = 937.0
+flat = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Credits" unique_id=1062747570]
+position = Vector2(326, -235)
+sprite_frames = SubResource("SpriteFrames_40o6g")
+animation = &"main_menu_button"
+speed_scale = 2.0
+
+[node name="Label" type="Label" parent="Credits" unique_id=1442805763]
+modulate = Color(0, 0, 0, 1)
+top_level = true
+layout_mode = 0
+offset_left = 864.0
+offset_top = 813.0
+offset_right = 1078.0
+offset_bottom = 901.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_uqeha")
+theme_override_font_sizes/font_size = 70
+text = "CREDITS"
+horizontal_alignment = 1
+vertical_alignment = 1
