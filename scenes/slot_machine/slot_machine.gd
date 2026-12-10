@@ -27,11 +27,14 @@ var spin_bet : int = 0
 
 func _ready() -> void:
 	BASE_SPIN_TIME = upgrade_data.spin_speed
+	if upgrade_data.pattern_upgrade:
+		scoring.shapes_unlocked = true
 	DEBUG_SLOTS = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	if (DEBUG_SLOTS):
 		CurrencyManager.add_money(100)
 		print(CurrencyManager.money)
+		scoring.shapes_unlocked = true
 	
 	# Dynamically find SlotReels so that slot machine can grow
 	for child in reel_collection.get_children():

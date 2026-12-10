@@ -47,13 +47,13 @@ func _apply_upgrade() -> void:
 	if bet_unlock:
 		_increase_max_bet()
 	if free_spin:
-		pass
+		CurrencyManager.add_free_spins(free_spin)
 	if reroll_col:
 		data.reroll_level += reroll_col
 	if swap:
 		data.symbol_swap = true
 	if pattern_idx:
-		pass
+		data.pattern_upgrade = true
 
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()
