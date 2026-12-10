@@ -89,8 +89,12 @@ func _on_node_added(node: Node) -> void:
 		return
 	var click: StringName = DEFAULT_CLICK
 	# ex: hover
-	# node.mouse_entered.connect(_play_hover)
-	node.pressed.connect(_play_clicked.bind(click))
+	# if not node.mouse_entered.is_connected(_play_hover):
+	# 	node.mouse_entered.connect(_play_hover)
+	var on_pressed: Callable = _play_clicked.bind(click)
+	#	Check if button has no connection to signal yet (new button instance)
+	if not node.pressed.is_connected(on_pressed):
+		node.pressed.connect(on_pressed)
 
 ## Global UI play sfx function
 func _play_clicked(sfx_name: StringName) -> void:
