@@ -318,6 +318,7 @@ offset_right = -164.0
 offset_bottom = 482.0
 text = "ColUp1"
 next_nodes = [NodePath("../ColumnUp2")]
+col_inc = 1
 
 [node name="ColumnUp2" parent="Buttons" unique_id=1386724581 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -327,6 +328,7 @@ offset_right = -464.0
 offset_bottom = 782.0
 text = "ColUp1"
 next_nodes = [NodePath("../ColumnUp3"), NodePath("../PatternɅ"), NodePath("../PatternV")]
+col_inc = 1
 
 [node name="ColumnUp3" parent="Buttons" unique_id=1964374514 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -336,6 +338,7 @@ offset_right = -764.0
 offset_bottom = 1082.0
 text = "Col3"
 next_nodes = [NodePath("../ColRoll"), NodePath("../ColRoll2"), NodePath("../ColRoll3")]
+col_inc = 1
 
 [node name="ColRoll" parent="Buttons" unique_id=1573738260 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -344,6 +347,7 @@ offset_top = 1200.0
 offset_right = -1064.0
 offset_bottom = 1382.0
 text = "ColReroll"
+reroll_col = 1
 
 [node name="ColRoll2" parent="Buttons" unique_id=2055172031 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -352,6 +356,8 @@ offset_top = 1500.0
 offset_right = -764.0
 offset_bottom = 1682.0
 text = "ColReroll"
+free_spin = 0
+reroll_col = 1
 
 [node name="ColRoll3" parent="Buttons" unique_id=30143293 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -360,6 +366,7 @@ offset_top = 900.0
 offset_right = -1364.0
 offset_bottom = 1082.0
 text = "ColReroll"
+reroll_col = 1
 
 [node name="PatternV" parent="Buttons" unique_id=2112510483 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -494,6 +501,7 @@ offset_right = 36.0
 offset_bottom = 2582.0
 text = "AllMult1"
 requirements = [NodePath("../PatternM3"), NodePath("../PatternɅ3")]
+payout_inc = 1.25
 free_spin = 3
 
 [node name="AllMult2" parent="Buttons" unique_id=1786608581 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
@@ -504,6 +512,7 @@ offset_right = -2264.0
 offset_bottom = 282.0
 text = "AllMult2"
 requirements = [NodePath("../PatternV3"), NodePath("../PatternW3")]
+payout_inc = 1.25
 free_spin = 3
 
 [node name="AllMult3" parent="Buttons" unique_id=1060367629 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
@@ -514,6 +523,7 @@ offset_right = 1436.0
 offset_bottom = 1082.0
 text = "AllMult3"
 next_nodes = [NodePath("../AllMult5")]
+payout_inc = 1.25
 
 [node name="AllMult4" parent="Buttons" unique_id=908705213 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -523,6 +533,7 @@ offset_right = 1936.0
 offset_bottom = 482.0
 text = "AllMult4"
 next_nodes = [NodePath("../AllMult5")]
+payout_inc = 1.25
 
 [node name="AllMult5" parent="Buttons" unique_id=1005834779 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -532,6 +543,7 @@ offset_right = 1686.0
 offset_bottom = 782.0
 text = "AllMult5"
 requirements = [NodePath("../AllMult3"), NodePath("../AllMult4")]
+payout_inc = 1.5
 free_spin = 3
 
 [node name="AllMult6" parent="Buttons" unique_id=1489712183 instance=ExtResource("4_qmlff")]
@@ -539,6 +551,7 @@ layout_mode = 0
 offset_top = -2000.0
 offset_bottom = -1818.0
 text = "AllMult5"
+payout_inc = 1.5
 
 [node name="AllMult7" parent="Buttons" unique_id=1491480015 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -547,6 +560,7 @@ offset_top = -3600.0
 offset_right = -2864.0
 offset_bottom = -3418.0
 text = "AllMult5"
+payout_inc = 1.5
 
 [node name="AllMult8" parent="Buttons" unique_id=112878603 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -555,6 +569,7 @@ offset_top = -3000.0
 offset_right = -3464.0
 offset_bottom = -2818.0
 text = "AllMult5"
+payout_inc = 1.5
 
 [node name="AllMult9" parent="Buttons" unique_id=1892002009 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -563,6 +578,7 @@ offset_top = -3600.0
 offset_right = -3464.0
 offset_bottom = -3418.0
 text = "AllMult5"
+payout_inc = 1.75
 
 [node name="AllMult10" parent="Buttons" unique_id=1092239734 instance=ExtResource("4_qmlff")]
 layout_mode = 0
@@ -571,6 +587,7 @@ offset_top = -1800.0
 offset_right = 1936.0
 offset_bottom = -1618.0
 text = "AllMult5"
+payout_inc = 1.25
 
 [node name="BetUp" parent="Buttons" unique_id=1916831395 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 layout_mode = 0
