@@ -9,7 +9,6 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_teohk")
-TIMER_LENGTH = 10
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1067375534]
 
