@@ -28,7 +28,6 @@ upgrade_data = ExtResource("2_7r4ao")
 [node name="GameTimer" parent="." unique_id=1880408512 instance=ExtResource("3_7r4ao")]
 offset_top = -2.0
 offset_bottom = -2.0
-TIMER_LENGTH = 60
 
 [node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("3_trrce")]
 position = Vector2(1463, 312)

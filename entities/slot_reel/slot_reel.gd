@@ -1,6 +1,7 @@
 class_name SlotReel extends Node2D
 
 signal spin_finished
+signal reroll_requested
 
 const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
@@ -16,6 +17,8 @@ var _steps_completed : int = 0
 ## Last pixel that was scrolled to by tween
 var _last_scroll_px : float = 0.0
 
+@onready var reroll_button : Button = $RerollButton
+
 func _ready() -> void:
 	# Dynamic creation of _symbols array to allow for expanding size
 	# Required: For a N-row slot machine, N+1 tiles are needed
@@ -27,6 +30,11 @@ func _ready() -> void:
 	
 	_init_symbol_positions()
 	_init_random_symbols()
+	reroll_button.pressed.connect(_on_reroll_pressed)
+
+## Shows or hides this reel's reroll button
+func set_reroll_available(available : bool) -> void:
+	reroll_button.visible = available
 
 ## Randomly initialize symbols
 func _init_random_symbols():
@@ -89,3 +97,7 @@ func _set_next_symbol(sym : Symbol) -> void:
 	
 	# Every other wrap, pick a random symbol
 	sym.randomize()
+
+
+func _on_reroll_pressed() -> void:
+	reroll_requested.emit()

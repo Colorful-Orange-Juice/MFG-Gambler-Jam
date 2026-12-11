@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
 [ext_resource type="PackedScene" uid="uid://dep6kudeoqsok" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
+[ext_resource type="PackedScene" uid="uid://krsyd2k6xwmj" path="res://entities/reroll_button/reroll_button.tscn" id="3_sclar"]
 
 [node name="SlotReel" type="Node2D" unique_id=1340954683]
 script = ExtResource("1_esl2c")
@@ -13,3 +14,8 @@ script = ExtResource("1_esl2c")
 [node name="Symbol3" parent="." unique_id=433415793 instance=ExtResource("2_yjaky")]
 
 [node name="Symbol4" parent="." unique_id=2130317868 instance=ExtResource("2_yjaky")]
+
+[node name="RerollButton" parent="." unique_id=758839998 instance=ExtResource("3_sclar")]
+visible = false
+offset_top = 768.0
+offset_bottom = 864.0
