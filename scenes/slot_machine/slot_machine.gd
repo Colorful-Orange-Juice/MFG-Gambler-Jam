@@ -48,6 +48,7 @@ func _ready() -> void:
 			reels.append(child)
 			child.spin_finished.connect(_handle_spin_finshed)
 	
+	signals_received = reels.size()
 	_init_reel_position()
 	_set_rerolls_visible(_rerolls_left > 0)
 	
@@ -66,7 +67,7 @@ func _ready() -> void:
 
 ## Spins the slot machine
 func spin() -> void:
-	if current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
+	if signals_received < reels.size() or current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
 		lever.handle_spins_finished()
 		return
 	spin_bet = current_bet
