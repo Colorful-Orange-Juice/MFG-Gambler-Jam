@@ -6,13 +6,13 @@ const MIN_SYMBOLS : int = 3
 
 @export var upgrade_data : UpgradeData
 
-const W : int = upgrade_data.PATTERNS.W
-const V : int = upgrade_data.PATTERNS.V
-const HORIZONTAL : int = upgrade_data.PATTERNS.HORIZONTAL
-const VERTICAL : int = upgrade_data.PATTERNS.VERTICAL
-const DIAGONAL : int = upgrade_data.PATTERNS.DIAGONAL
+const W : int = UpgradeData.PATTERNS.W
+const V : int = UpgradeData.PATTERNS.V
+const HORIZONTAL : int = UpgradeData.PATTERNS.HORIZONTAL
+const VERTICAL : int = UpgradeData.PATTERNS.VERTICAL
+const DIAGONAL : int = UpgradeData.PATTERNS.DIAGONAL
 
-var grid : Array
+var grid : Array[Array]
 var symbol : Symbol
 var row : int
 var col : int
@@ -41,13 +41,13 @@ func score_patterns() -> int:
 
 func score_diagonal() -> int:
 	var score : int = 0
-	if upgrade_data.unlocked_patterns[W] and \
+	if upgrade_data.pattern_tiers[W] and \
 	   not symbol_scored_for_pattern(W):
 		score += score_static_pattern(W_PATTERN, W)
-	if upgrade_data.unlocked_patterns[V] and \
+	if upgrade_data.pattern_tiers[V] and \
 	   not symbol_scored_for_pattern(V):
 		score += score_static_pattern(V_PATTERN, V)
-	if upgrade_data.unlocked_patterns[DIAGONAL] and \
+	if upgrade_data.pattern_tiers[DIAGONAL] and \
 	   not symbol_scored_for_pattern(DIAGONAL):
 		score += score_dynamic_pattern(1, 1, DIAGONAL)
 		score += score_dynamic_pattern(1, -1, DIAGONAL)
@@ -69,9 +69,9 @@ func symbol_scored_for_pattern(pattern : int) -> bool:
 	return false
 
 func score_static_pattern(pattern : Array[Array], pattern_type : int) -> int:
-	var mult : int = upgrade_data.pattern_multipliers[pattern_type]
+	var mult : int = upgrade_data.pattern_tiers[pattern_type]
 	var score : int = 0
-	var inverted : Array = []
+	var inverted : Array[Array] = []
 	for p in pattern:
 		inverted.append([p[0] * -1, p[1]])
 	var num_symbols = len(pattern)
@@ -89,8 +89,8 @@ func pattern_found(pattern : Array[Array]) -> bool:
 	for offset in pattern:
 		var offset_r : int = row + offset[0]
 		var offset_c : int = col + offset[1]
-		if offset_r > len(grid) or offset_r < 0 or \
-		   offset_c > len(grid[row]) or offset_c < 0:
+		if offset_r >= len(grid) or offset_r < 0 or \
+		   offset_c >= len(grid[row]) or offset_c < 0:
 			return false
 		var offset_symbol : Symbol = grid[offset_r][offset_c]
 		if not offset_symbol.equals(symbol):
@@ -103,7 +103,7 @@ func set_pattern_scored(symbols : Array, pattern : int) -> void:
 		target_symbol.scored(pattern)
 
 func score_dynamic_pattern(dr : int, dc : int, pattern_type : int) -> int:
-	var mult : int = upgrade_data.pattern_multipliers[pattern_type]
+	var mult : int = upgrade_data.pattern_tiers[pattern_type]
 	var scoring_symbols = []
 	var current_row = row
 	var current_col = col
@@ -112,22 +112,22 @@ func score_dynamic_pattern(dr : int, dc : int, pattern_type : int) -> int:
 		scoring_symbols.append([current_row - row, current_col - col])
 		current_row = current_row + dr
 		current_col = current_col + dc
-		if current_row > len(grid) or current_row < 0 or \
-		   current_col > len(grid[row]) or current_col < 0:
+		if current_row >= len(grid) or current_row < 0 or \
+		   current_col >= len(grid[row]) or current_col < 0:
 			break
 		current_symbol = grid[current_row][current_col]
 	
-	if len(scoring_symbols) > MIN_SYMBOLS:
+	if len(scoring_symbols) >= MIN_SYMBOLS:
 		set_pattern_scored(scoring_symbols, pattern_type)
 		return symbol.value * len(scoring_symbols) * mult
 	return 0
 
 func score_horizontal() -> int:
-	if not upgrade_data.unlocked_patterns[HORIZONTAL]:
+	if not upgrade_data.pattern_tiers[HORIZONTAL]:
 		return 0
-	return score_dynamic_pattern(0, 1, upgrade_data.pattern_multipliers[HORIZONTAL])
+	return score_dynamic_pattern(0, 1, HORIZONTAL)
 
 func score_vertical() -> int:
-	if not upgrade_data.unlocked_patterns[VERTICAL]:
+	if not upgrade_data.pattern_tiers[VERTICAL]:
 		return 0
-	return score_dynamic_pattern(1, 0, upgrade_data.pattern_multipliers[VERTICAL])
+	return score_dynamic_pattern(1, 0, VERTICAL)

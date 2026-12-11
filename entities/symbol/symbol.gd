@@ -1,12 +1,12 @@
 class_name Symbol extends Node2D
 
-@export var upgrade_data : UpgradeData
+@export var upgrade_data : UpgradeData = preload("uid://bjkaq3byvgw6d")
 
-const W : int = upgrade_data.PATTERNS.W
-const V : int = upgrade_data.PATTERNS.V
-const HORIZONTAL : int = upgrade_data.PATTERNS.HORIZONTAL
-const VERTICAL : int = upgrade_data.PATTERNS.VERTICAL
-const DIAGONAL : int = upgrade_data.PATTERNS.DIAGONAL
+const W : int = UpgradeData.PATTERNS.W
+const V : int = UpgradeData.PATTERNS.V
+const HORIZONTAL : int = UpgradeData.PATTERNS.HORIZONTAL
+const VERTICAL : int = UpgradeData.PATTERNS.VERTICAL
+const DIAGONAL : int = UpgradeData.PATTERNS.DIAGONAL
 
 var symbol_data: SymbolData
 

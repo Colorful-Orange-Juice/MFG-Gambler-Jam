@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bn2v3u3821pnr" path="res://scenes/slot_machine/slot_machine.gd" id="1_rjhxo"]
 [ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_7r4ao"]
 [ext_resource type="PackedScene" uid="uid://8s51qebynqbp" path="res://entities/game_timer/game_timer.tscn" id="3_7r4ao"]
-[ext_resource type="PackedScene" uid="uid://byaxhnimpj3ir" path="res://entities/slot_lever/slot_lever.tscn" id="3_trrce"]
+[ext_resource type="PackedScene" uid="uid://c2y6r0u3dp2pg" path="res://entities/scoring/scoring.tscn" id="3_cod6h"]
+[ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="3_trrce"]
 [ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="4_cod6h"]
 [ext_resource type="PackedScene" uid="uid://e5cpxdj0lqex" path="res://entities/bet_button/bet_button.tscn" id="5_c7vpv"]
 [ext_resource type="Texture2D" uid="uid://8qedhx3auhae" path="res://assets/bet_amount_icons/one_tmp.png" id="6_lpx8c"]
@@ -25,10 +26,11 @@ atlas = ExtResource("9_5mijd")
 script = ExtResource("1_rjhxo")
 upgrade_data = ExtResource("2_7r4ao")
 
+[node name="Scoring" parent="." unique_id=1750490014 instance=ExtResource("3_cod6h")]
+
 [node name="GameTimer" parent="." unique_id=1880408512 instance=ExtResource("3_7r4ao")]
 offset_top = -2.0
 offset_bottom = -2.0
-TIMER_LENGTH = 60
 
 [node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("3_trrce")]
 position = Vector2(1463, 312)

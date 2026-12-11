@@ -1,11 +1,11 @@
 class_name UpgradeData extends Resource
 
 enum PATTERNS {
-	HORIZONTAL,
-	VERTICAL,
-	DIAGONAL,
-	V,
-	W
+	HORIZONTAL = 1,
+	VERTICAL = 2,
+	DIAGONAL = 3,
+	V = 4,
+	W = 5
 }
 
 @export var spin_speed : float
@@ -14,24 +14,8 @@ enum PATTERNS {
 @export var max_bet : int
 @export var reroll_level : int
 @export var symbol_swap : bool
-@export var unlocked_patterns : Dictionary = {
-	PATTERNS.HORIZONTAL: true,
-	PATTERNS.VERTICAL: true,
-	PATTERNS.DIAGONAL: true,
-	PATTERNS.V: false,
-	PATTERNS.W: false
-}
-@export var pattern_multipliers : Dictionary = {
-	PATTERNS.HORIZONTAL: 2,
-	PATTERNS.VERTICAL: 2,
-	PATTERNS.DIAGONAL: 3,
-	PATTERNS.V: 4,
-	PATTERNS.W: 5
-}
-@export var patterns : Array[String]
 @export var payout_mul : float
-@export var pattern_upgrade : bool
-@export var pattern_tiers : Dictionary
+@export var pattern_tiers : Dictionary[PATTERNS, int]
 
 func properties() -> Dictionary:
 	return {
@@ -40,6 +24,6 @@ func properties() -> Dictionary:
 		"rows" : rows,
 		"bet" : max_bet,
 		"reroll_level" : reroll_level,
-		"pattern_tiers" : patterns,
+		"pattern_tiers" : pattern_tiers,
 		"payout_mul" : payout_mul,
 	}

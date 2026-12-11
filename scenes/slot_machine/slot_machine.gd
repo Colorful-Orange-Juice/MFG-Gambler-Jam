@@ -1,11 +1,9 @@
 class_name slot_machine extends Node2D
 
-const Scoring = preload("res://scenes/slot_machine/scoring.gd")
-var scoring = Scoring.new()
-
 @export var upgrade_data : UpgradeData
 var symbol_data : SymbolData
 
+@onready var scoring = $Scoring
 @onready var reel_collection : CanvasLayer = $ReelCollection
 @onready var bets: CanvasLayer = $Bets
 @onready var lever : SlotLever = $SlotLever
@@ -65,7 +63,12 @@ func spin() -> void:
 	
 	signals_received = 0
 	_target_grid = _roll_outcome()
-	
+	_target_grid = [
+		[1,1,1],
+		[1,1,1],
+		[1,1,1]
+	]
+
 	if (DEBUG_SLOTS):
 		print(_transpose_matrix(_target_grid))
 	
@@ -137,9 +140,9 @@ func _on_bet_button_pressed(bet_button : BetButton) -> void:
 ## Transposes a given matrix
 func _transpose_matrix(matrix) -> Array[Array]:
 	var transposed : Array[Array] = []
-	for c in matrix.size():
+	for c in matrix[0].size():
 		transposed.append([])
-		for r in matrix[c].size():
+		for r in matrix.size():
 			transposed[c].append(matrix[r][c])
 	
 	return transposed
