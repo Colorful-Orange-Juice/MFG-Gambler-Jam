@@ -43,11 +43,8 @@ func _ready() -> void:
 	
 	lever.lever_flipped.connect(spin)
 	
-	for child in bets.get_children():
-		if child is BetButton:
-			var button : TextureButton = child.texture_button
-			button.pressed.connect(_on_bet_button_pressed.bind(child))
-			
+	_set_bet_buttons()
+	
 	clock.start()
 
 
@@ -72,6 +69,14 @@ func spin() -> void:
 			
 		reels[col].spin_to(col_targets, 10 + (col * 5), BASE_SPIN_TIME + (col * COL_SPIN_MULT))
 
+func _set_bet_buttons() -> void:
+	for child in bets.get_children():
+		if child is BetButton:
+			child.pressed.connect(_on_bet_button_pressed.bind(child))
+			if upgrade_data.max_bet >= child.value:
+				child.enable()
+			else:
+				child.disable()
 
 ## Sets a targetted outcome
 func _roll_outcome() -> Array[Array]:
