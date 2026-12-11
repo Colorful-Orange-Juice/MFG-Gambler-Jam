@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dilg48yonsuf8" path="res://entities/upgrade_button/upgrade_button.gd" id="2_asbca"]
 [ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="3_kmlqg"]
 
-[node name="UpgradeButton" type="Button" unique_id=738225994]
+[node name="UpgradeButton" type="Button" unique_id=1445951365]
 z_index = 3
 z_as_relative = false
 offset_right = 136.0
