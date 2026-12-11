@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c2y6r0u3dp2pg"]
+
+[ext_resource type="Script" uid="uid://byn32an26737v" path="res://entities/scoring/scoring.gd" id="1_s6jk5"]
+[ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_e7t8w"]
+
+[node name="Scoring" type="Node" unique_id=1750490014]
+script = ExtResource("1_s6jk5")
+upgrade_data = ExtResource("2_e7t8w")
