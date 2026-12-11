@@ -1,5 +1,13 @@
 class_name Symbol extends Node2D
 
+@export var upgrade_data : UpgradeData
+
+const W : int = upgrade_data.PATTERNS.W
+const V : int = upgrade_data.PATTERNS.V
+const HORIZONTAL : int = upgrade_data.PATTERNS.HORIZONTAL
+const VERTICAL : int = upgrade_data.PATTERNS.VERTICAL
+const DIAGONAL : int = upgrade_data.PATTERNS.DIAGONAL
+
 var symbol_data: SymbolData
 
 var value : float
@@ -9,7 +17,8 @@ var type : String
 var scored_diagonal : bool = false
 var scored_horizon : bool = false
 var scored_vert : bool = false
-var scored_vee : bool = false
+var scored_v : bool = false
+var scored_w : bool = false
 
 func randomize() -> void:
 	_set_attrs(symbol_data.SYMBOLS.pick_random())
@@ -30,13 +39,15 @@ func equals(other : Symbol) -> bool:
 func _to_string():
 	return type
 
-func scored(pattern_type : String) -> void:
+func scored(pattern_type : int) -> void:
 	match pattern_type:
-		"diagonal":
+		DIAGONAL:
 			scored_diagonal = true
-		"horizon":
+		HORIZONTAL:
 			scored_horizon = true
-		"vertical":
+		VERTICAL:
 			scored_vert = true
-		"vee":
-			scored_vee = true
+		V:
+			scored_v = true
+		W:
+			scored_w = true
