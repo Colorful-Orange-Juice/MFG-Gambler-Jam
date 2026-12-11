@@ -14,9 +14,9 @@ script = ExtResource("1_teohk")
 
 [node name="Clock" type="TextureProgressBar" parent="CanvasLayer" unique_id=975571822]
 offset_left = 1660.0
-offset_top = 820.0
+offset_top = 586.0
 offset_right = 1920.0
-offset_bottom = 1079.0
+offset_bottom = 845.0
 max_value = 60.0
 step = 0.0
 fill_mode = 4
@@ -26,7 +26,7 @@ texture_progress = ExtResource("3_5due2")
 tint_progress = Color(0.38466468, 0.37421995, 0.34286535, 1)
 
 [node name="ClockHand" type="Sprite2D" parent="CanvasLayer" unique_id=1309557264]
-position = Vector2(1790, 950)
+position = Vector2(1790, 716)
 texture = ExtResource("3_q3ngx")
 
 [node name="Timer" type="Timer" parent="." unique_id=1890971327]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://diwr0qcu3jf4r"]
 
 [ext_resource type="Texture2D" uid="uid://chkxgu57ia101" path="res://assets/icon.svg" id="1_ptfcr"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="1_vhfyg"]
 [ext_resource type="Script" uid="uid://dilg48yonsuf8" path="res://entities/upgrade_button/upgrade_button.gd" id="2_asbca"]
 [ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="3_kmlqg"]
 
@@ -10,6 +11,9 @@ z_as_relative = false
 offset_right = 136.0
 offset_bottom = 182.0
 tooltip_text = "Unlocks an Upgrade"
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("1_vhfyg")
+theme_override_font_sizes/font_size = 32
 disabled = true
 text = "Upgrade"
 icon = ExtResource("1_ptfcr")

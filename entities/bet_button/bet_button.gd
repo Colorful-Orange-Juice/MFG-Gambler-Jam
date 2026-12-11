@@ -1,11 +1,13 @@
-class_name BetButton extends Control
+class_name BetButton extends TextureButton
 
 @export var value : int = 1
-@export var normal : Texture2D
-@export var pressed : Texture2D
+@onready var amount: Label = $Amount
 
-@onready var texture_button: TextureButton = $TextureButton
+func disable() -> void:
+	disabled = true
+	amount.text = ""
+	modulate = Color(Color.LIGHT_SLATE_GRAY)
 
-func _ready() -> void:
-	texture_button.texture_normal = normal
-	texture_button.texture_pressed = pressed
+func enable() -> void:
+	disabled = false
+	amount.text = "%d" % value

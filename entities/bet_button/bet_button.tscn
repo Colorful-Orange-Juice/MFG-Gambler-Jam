@@ -1,19 +1,59 @@
 [gd_scene format=3 uid="uid://e5cpxdj0lqex"]
 
 [ext_resource type="Script" uid="uid://mgspuyli1l8g" path="res://entities/bet_button/bet_button.gd" id="1_q12r4"]
+[ext_resource type="Texture2D" uid="uid://c2ngc00dxl0ey" path="res://assets/resources/bet_button/pressed.tres" id="3_djgwx"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="4_djgwx"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_sqcbo"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_mlj4u"]
 resource_local_to_scene = false
 
-[node name="BetButton" type="Control" unique_id=1725218437]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_q12r4")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5mjpn"]
+load_path = "res://.godot/imported/bet_buttons.png-510e2c930884f3a14e00e44772f38d38.ctex"
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1445368646]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8q1g"]
+atlas = SubResource("CompressedTexture2D_5mjpn")
+region = Rect2(496, 944, 232, 116)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu8xt"]
+atlas = SubResource("CompressedTexture2D_5mjpn")
+region = Rect2(496, 944, 232, 116)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sqcbo"]
+line_spacing = 0.0
+font = ExtResource("4_djgwx")
+font_size = 96
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BetButton" type="TextureButton" unique_id=1267473273]
+anchors_preset = -1
+anchor_right = 0.12083333
+anchor_bottom = 0.107407406
+offset_right = -232.0
+offset_bottom = -116.0
 toggle_mode = true
 action_mode = 0
-button_group = SubResource("ButtonGroup_sqcbo")
+button_group = SubResource("ButtonGroup_mlj4u")
+texture_normal = SubResource("AtlasTexture_l8q1g")
+texture_pressed = ExtResource("3_djgwx")
+texture_disabled = SubResource("AtlasTexture_pu8xt")
+script = ExtResource("1_q12r4")
+metadata/_edit_use_anchors_ = true
+
+[node name="Amount" type="Label" parent="." unique_id=1850656968]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = -39.5
+offset_right = 11.0
+offset_bottom = 57.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = SubResource("LabelSettings_sqcbo")
+horizontal_alignment = 1
+vertical_alignment = 1
