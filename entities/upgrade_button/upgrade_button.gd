@@ -1,5 +1,10 @@
 class_name UpgradeButton extends Button
 
+const INITIAL_MULT = {
+	UpgradeData.PATTERNS.V: 4,
+	UpgradeData.PATTERNS.W: 5
+}
+
 @export var data : Resource
 @export var cost : int
 @export var next_nodes : Array[UpgradeButton]
@@ -61,7 +66,11 @@ func _apply_upgrade() -> void:
 	if swap:
 		data.symbol_swap = true
 	if pattern:
-		data.pattern_tiers[pattern] = data.pattern_tiers[pattern] + 1
+		if INITIAL_MULT.has(pattern) and \
+		   data.pattern_tiers[pattern] == 0:
+			data.pattern_tiers[pattern] = INITIAL_MULT[pattern]
+		else:
+			data.pattern_tiers[pattern] = data.pattern_tiers[pattern] + 1
 
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()
