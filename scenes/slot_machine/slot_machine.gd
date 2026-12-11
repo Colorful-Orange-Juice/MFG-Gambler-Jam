@@ -26,14 +26,11 @@ var spin_bet : int = 0
 
 func _ready() -> void:
 	BASE_SPIN_TIME = upgrade_data.spin_speed
-	#if upgrade_data.pattern_upgrade:
-		#scoring.shapes_unlocked = true
 	DEBUG_SLOTS = (OS.is_debug_build() and DEBUG_SLOTS)
 	
 	if (DEBUG_SLOTS):
 		CurrencyManager.add_money(100)
 		print(CurrencyManager.money)
-		#scoring.shapes_unlocked = true
 		print(upgrade_data.properties())
 	
 	# Dynamically find SlotReels so that slot machine can grow
@@ -63,11 +60,6 @@ func spin() -> void:
 	
 	signals_received = 0
 	_target_grid = _roll_outcome()
-	_target_grid = [
-		[1,1,1],
-		[1,1,1],
-		[1,1,1]
-	]
 
 	if (DEBUG_SLOTS):
 		print(_transpose_matrix(_target_grid))
