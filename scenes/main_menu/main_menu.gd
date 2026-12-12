@@ -2,6 +2,7 @@ extends Node
 
 @onready var play_button = $Play
 @onready var credits_button = $Credits
+@onready var title = $AnimatedSprite2D
 
 # hover animation settings
 @export var hover_distance: float = 6.0
@@ -15,6 +16,9 @@ func _ready():
 
 	play_button.pressed.connect(_on_play_pressed)
 	credits_button.pressed.connect(_on_credits_pressed)
+	
+	# play title animation
+	title.play()
 
 # will play animations when hovering or not
 func setup_button(button):
