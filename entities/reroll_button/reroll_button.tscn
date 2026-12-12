@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://krsyd2k6xwmj"]
+
+[ext_resource type="Texture2D" uid="uid://d0g6bj2jug6ao" path="res://assets/resources/upgrades/icons/reroll.tres" id="1_rsmec"]
+
+[node name="RerollButton" type="Button" unique_id=758839998]
+offset_right = 256.0
+offset_bottom = 96.0
+icon = ExtResource("1_rsmec")
+flat = true
+icon_alignment = 1
+expand_icon = true
