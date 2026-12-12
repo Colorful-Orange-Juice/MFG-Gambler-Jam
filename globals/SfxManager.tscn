@@ -4,3 +4,9 @@
 
 [node name="SfxManager" type="Node2D" unique_id=232083395]
 script = ExtResource("1_vmu13")
+
+[node name="LeverGrabSfx" type="AudioStreamPlayer" parent="." unique_id=951700535]
+
+[node name="LeverPull1Sfx" type="AudioStreamPlayer" parent="." unique_id=1680108428]
+
+[node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]

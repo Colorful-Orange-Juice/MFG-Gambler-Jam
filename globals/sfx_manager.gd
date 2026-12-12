@@ -3,6 +3,9 @@ var playback:AudioStreamPlaybackPolyphonic
 
 ## SfxManager (for global sfx) Scene References
 # ex: @onready var near_end_clock_sfx: AudioStreamPlayer2D = $NearEndClockSfx
+@onready var lever_grab_sfx: AudioStreamPlayer = $LeverGrabSfx
+@onready var lever_pull_1_sfx: AudioStreamPlayer = $LeverPull1Sfx
+@onready var lever_pull_2_sfx: AudioStreamPlayer = $LeverPull2Sfx
 
 ## Volume constants
 # ex: const IMPACT_VOLUME: float = -11.0
@@ -71,9 +74,22 @@ func _physics_process(_delta: float) -> void:
 		poly_playback.play_stream(r.stream, 0.0, r.volume, r.pitch, AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
 	_poly_requests.clear()
 
-## Generic gameobject sfx functions (called by gameobject)
-#  func play_explosion() -> void:
+## Generic gameobject sfx function example (called by gameobject)
+# unc play_explosion() -> void:
 	#_explosion_playback.play_stream(EXPLOSION_SFX, 0.0, EXPLOSION_VOLUME, randf_range(0.9, 1.1), AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
+
+## Lever sfx (called by SlotLever)
+func play_lever_grab() -> void:
+	lever_grab_sfx.play()
+
+func play_lever_pull_1() -> void:
+	lever_pull_1_sfx.play()
+
+func play_lever_pull_2() -> void:
+	# second half takes over from the first so a fast pull doesn't stack sfx
+	lever_pull_1_sfx.stop()
+	lever_pull_2_sfx.play()
+
 ## Poly example
 # func impact_request(stream: AudioStream, speed: float) -> void:
 	#poly_request(_impact_playback, stream, speed, IMPACT_VOLUME, randf_range(0.8, 1.1))
