@@ -43,12 +43,6 @@ func _ready() -> void:
 		print(CurrencyManager.money)
 		print(upgrade_data.properties())
 	
-	signals_received = reels.size()
-	_init_reel_position()
-	_set_rerolls_visible(_rerolls_left > 0)
-	
-	for col in reels.size():
-		reels[col].reroll_requested.connect(reroll_column.bind(col))
 	
 	lever.lever_flipped.connect(spin)
 	
@@ -57,6 +51,9 @@ func _ready() -> void:
 	_set_bet_buttons()
 	_get_autoslot_payout()
 	_init_weights()
+	
+	# Set reroll properties after spawning reels
+	_init_reroll_buttons()
 	
 	clock.start()
 
@@ -78,6 +75,13 @@ func _init_reels() -> void:
 	
 	for reel in reels:
 		reel.apply_scale(reel_scale)
+
+func _init_reroll_buttons() -> void:
+	_set_rerolls_visible(_rerolls_left > 0)
+	signals_received = reels.size()
+	
+	for col in reels.size():
+		reels[col].reroll_requested.connect(reroll_column.bind(col))
 
 func _init_weights() -> void:
 	for symbol in symbol_data.SYMBOLS:
@@ -189,11 +193,6 @@ func _get_symbol_outcome() -> Array[Array]:
 func _set_rerolls_visible(available : bool) -> void:
 	for reel in reels:
 		reel.set_reroll_available(available)
-
-## Initializes position of slot reels
-func _init_reel_position() -> void:
-	for i in reels.size():
-		reels[i].position.x = (i) * reels[i].TILE_SIZE
 
 ## Sets the current bet
 func _on_bet_button_pressed(bet_button : BetButton) -> void:

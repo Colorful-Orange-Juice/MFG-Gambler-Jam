@@ -33,6 +33,13 @@ offset_right = 1911.0
 offset_bottom = 1162.0
 texture = ExtResource("3_cod6h")
 
+[node name="SlotMachineForeground" type="TextureRect" parent="CanvasLayer" unique_id=106823387]
+offset_left = -9.0
+offset_top = 82.0
+offset_right = 1911.0
+offset_bottom = 1162.0
+texture = ExtResource("14_trrce")
+
 [node name="ReelCollection" type="HBoxContainer" parent="CanvasLayer" unique_id=1858446783]
 anchors_preset = -1
 anchor_left = 0.15
@@ -46,13 +53,6 @@ offset_bottom = -23.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
-
-[node name="SlotMachineForeground" type="TextureRect" parent="CanvasLayer" unique_id=106823387]
-offset_left = -9.0
-offset_top = 82.0
-offset_right = 1911.0
-offset_bottom = 1162.0
-texture = ExtResource("14_trrce")
 
 [node name="SlotLever" parent="CanvasLayer" unique_id=858807450 instance=ExtResource("3_trrce")]
 position = Vector2(1741, 319)
@@ -125,3 +125,4 @@ grow_vertical = 1
 offset_top = 1.0
 offset_bottom = 1.0
 scale = Vector2(0.8, 0.8)
+TIMER_LENGTH = 10

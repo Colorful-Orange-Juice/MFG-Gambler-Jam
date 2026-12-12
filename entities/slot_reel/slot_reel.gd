@@ -25,7 +25,7 @@ var _steps_completed : int = 0
 ## Last pixel that was scrolled to by tween
 var _last_scroll_px : float = 0.0
 
-@onready var reroll_button : Button = $RerollButton
+@onready var reroll_button : Button = $Layout/RerollButton
 
 func _ready() -> void:
 	# Dynamic creation of _symbols array to allow for expanding size
@@ -56,6 +56,8 @@ func _init_random_symbols() -> void:
 func _init_symbol_positions() -> void:
 	for i in _symbols.size():
 		_symbols[i].position.y = (i - 1) * TILE_SIZE
+	
+	#reroll_button.position.y = (_symbols.size() - 1) * TILE_SIZE + 50
 
 func _init_scale_lines() -> void:
 	left_line.size.y = upgrade_data.rows * TILE_SIZE
