@@ -10,6 +10,7 @@ var upgrade_menu_node : Node
 var slot_node : Node
 var game_over_node : Node
 var clock : Node
+var lever : SlotLever
 
 var days : int = 0
 
@@ -19,11 +20,15 @@ func _ready() -> void:
 	game_over_node = game_over.instantiate()
 	add_child(slot_node)
 	clock = slot_node.find_child("GameTimer")
+	lever = slot_node.find_child("SlotLever")
 	if clock:
 		clock.timeout.connect(switch_to_upgrade)
 
 func switch_to_upgrade() -> void:
 	clock.timeout.disconnect(switch_to_upgrade)
+	while lever._is_spinning:
+		await get_tree().process_frame
+	await get_tree().process_frame
 	remove_child(slot_node)
 	if _day_complete():
 		add_child(upgrade_menu_node)
@@ -34,6 +39,7 @@ func switch_to_slot() -> void:
 	slot_node = slot.instantiate()
 	add_child(slot_node)
 	clock = slot_node.find_child("GameTimer")
+	lever = slot_node.find_child("SlotLever")
 	if clock:
 		clock.timeout.connect(switch_to_upgrade)
 
