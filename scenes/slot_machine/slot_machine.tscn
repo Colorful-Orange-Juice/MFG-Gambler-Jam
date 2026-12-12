@@ -15,7 +15,6 @@
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_rjhxo")
 upgrade_data = ExtResource("2_7r4ao")
-DEBUG_SLOTS = true
 
 [node name="Scoring" parent="." unique_id=1750490014 instance=ExtResource("3_uxnkr")]
 

@@ -43,7 +43,6 @@ func _ready() -> void:
 		print(CurrencyManager.money)
 		print(upgrade_data.properties())
 	
-	
 	lever.lever_flipped.connect(spin)
 	
 	# Dynamically find SlotReels so that slot machine can grow
