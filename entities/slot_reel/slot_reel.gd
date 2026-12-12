@@ -7,8 +7,8 @@ var VISIBLE_ROWS: int
 
 @onready var layout_node : Control = $Layout
 @onready var symbols_root : Control = $Layout/Symbols
-@onready var left_line : TextureRect = $Layout/LeftReelLine
-@onready var right_line : TextureRect = $Layout/RightReelLine
+@onready var left_line : NinePatchRect = $Layout/LeftReelLine
+@onready var right_line : NinePatchRect = $Layout/RightReelLine
 
 const SYMBOL_SCENE = preload("res://entities/symbol/symbol.tscn")
 @export var upgrade_data : UpgradeData

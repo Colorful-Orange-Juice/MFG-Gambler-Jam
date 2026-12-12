@@ -4,8 +4,8 @@ class_name GameTimer extends Control
 @export var TIMER_LENGTH : int = 60
 
 @onready var _timer : Timer = $Timer
-@onready var _clock : TextureProgressBar = $CanvasLayer/Clock
-@onready var clock_hand: Sprite2D = $CanvasLayer/ClockHand
+@onready var _clock : TextureProgressBar = $Clock
+@onready var clock_hand: Sprite2D = $Clock/ClockHand
 
 ## Notifies a level complete
 signal timeout

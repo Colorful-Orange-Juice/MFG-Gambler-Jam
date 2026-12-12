@@ -30,12 +30,14 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LeftReelLine" type="TextureRect" parent="Layout" unique_id=912290554]
+[node name="LeftReelLine" type="NinePatchRect" parent="Layout" unique_id=32032284]
 layout_mode = 0
 offset_right = 93.0
 offset_bottom = 728.0
 texture = SubResource("AtlasTexture_x1t2j")
-expand_mode = 4
+region_rect = Rect2(0, 0, 90, 672)
+patch_margin_top = 120
+patch_margin_bottom = 120
 
 [node name="Symbols" type="Control" parent="Layout" unique_id=237744928]
 custom_minimum_size = Vector2(256, 256)
@@ -45,11 +47,12 @@ offset_left = 97.0
 offset_right = 353.0
 offset_bottom = 728.0
 
-[node name="RightReelLine" type="TextureRect" parent="Layout" unique_id=967595983]
+[node name="RightReelLine" type="NinePatchRect" parent="Layout" unique_id=220291328]
 clip_contents = true
 layout_mode = 0
 offset_left = 357.0
-offset_right = 447.0
+offset_right = 477.0
 offset_bottom = 728.0
 texture = SubResource("AtlasTexture_jioss")
-expand_mode = 4
+patch_margin_top = 120
+patch_margin_right = 120
