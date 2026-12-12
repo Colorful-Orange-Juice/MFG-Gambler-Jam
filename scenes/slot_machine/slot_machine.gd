@@ -45,6 +45,9 @@ func _ready() -> void:
 	
 	_set_bet_buttons()
 	
+	# Music related signals for speed up near end and reseting 
+	clock.near_end.connect(MusicManager._on_near_end)
+	clock.tree_exiting.connect(MusicManager._on_round_ended)
 	clock.start()
 
 

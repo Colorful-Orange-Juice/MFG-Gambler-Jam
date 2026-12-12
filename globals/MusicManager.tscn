@@ -8,4 +8,5 @@ script = ExtResource("1_bn3uo")
 
 [node name="MainLoop" type="AudioStreamPlayer" parent="." unique_id=102142031]
 stream = ExtResource("2_akawi")
+volume_db = -8.0
 bus = &"Music"
