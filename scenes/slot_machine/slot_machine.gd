@@ -110,7 +110,7 @@ func _handle_spin_finshed() -> void:
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
-			var winnings : int = spin_bet * score
+			var winnings : int = upgrade_data.payout_mul * spin_bet * score
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
