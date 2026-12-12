@@ -1,6 +1,5 @@
 extends Node
 @onready var main_loop : AudioStreamPlayer = $MainLoop
-@onready var menu_loop : AudioStreamPlayer = $MenuLoop
 
 func _ready() -> void:
 	if main_loop:
