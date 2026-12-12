@@ -1,9 +1,11 @@
-class_name SlotReel extends Node2D
+class_name SlotReel extends Control
 
 signal spin_finished
 
 const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
+
+@onready var layoutNode : Control = $Layout
 
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
@@ -16,10 +18,12 @@ var _steps_completed : int = 0
 ## Last pixel that was scrolled to by tween
 var _last_scroll_px : float = 0.0
 
+var x_offset : float
+
 func _ready() -> void:
 	# Dynamic creation of _symbols array to allow for expanding size
 	# Required: For a N-row slot machine, N+1 tiles are needed
-	for child in get_children():
+	for child in find_children("*"):
 		if child is Symbol:
 			_symbols.append(child)
 	
@@ -27,6 +31,7 @@ func _ready() -> void:
 	
 	_init_symbol_positions()
 	_init_random_symbols()
+	_determine_x_offset()
 
 ## Randomly initialize symbols
 func _init_random_symbols():
@@ -37,7 +42,13 @@ func _init_random_symbols():
 func _init_symbol_positions() -> void:
 	for i in _symbols.size():
 		_symbols[i].position.y = (i - 1) * TILE_SIZE
-		
+
+## Determines the x-offset that comes from the left and right lines
+func _determine_x_offset() -> void:
+	for child in get_children():
+		if child is TextureRect:
+			x_offset += child.size.x
+	
 ## Snaps tiles to the nearest tile boundary
 func _snap_final_symbol_pos() -> void:
 	for symbol in _symbols:
