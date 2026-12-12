@@ -20,6 +20,7 @@ const INITIAL_MULT = {
 @export var reroll_col : int
 @export var swap : bool
 @export var pattern : UpgradeData.PATTERNS = UpgradeData.PATTERNS.HORIZONTAL
+@export var autoslot : int
 
 func _ready() -> void:
 	for node in next_nodes:
@@ -71,6 +72,8 @@ func _apply_upgrade() -> void:
 			data.pattern_tiers[pattern] = INITIAL_MULT[pattern]
 		else:
 			data.pattern_tiers[pattern] = data.pattern_tiers[pattern] + 1
+	if autoslot:
+		data.autoslot = autoslot
 
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()

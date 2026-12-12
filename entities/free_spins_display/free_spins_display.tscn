@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dwfd3bo82sjsi"]
 
 [ext_resource type="Script" uid="uid://bdct6bvoh145m" path="res://entities/free_spins_display/free_spins_display.gd" id="1_da2gr"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="2_qa351"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_751a5"]
-font_size = 32
+font = ExtResource("2_qa351")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="FreeSpinsDisplay" type="Control" unique_id=465310677]
 layout_mode = 3

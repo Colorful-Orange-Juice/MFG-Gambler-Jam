@@ -45,6 +45,8 @@ func _ready() -> void:
 	
 	_set_bet_buttons()
 	
+	_get_autoslot_payout()
+	
 	clock.start()
 
 
@@ -77,6 +79,9 @@ func _set_bet_buttons() -> void:
 				child.enable()
 			else:
 				child.disable()
+
+func _get_autoslot_payout() -> void:
+	CurrencyManager.add_money(upgrade_data.payout_mul * upgrade_data.autoslot)
 
 ## Sets a targetted outcome
 func _roll_outcome() -> Array[Array]:
