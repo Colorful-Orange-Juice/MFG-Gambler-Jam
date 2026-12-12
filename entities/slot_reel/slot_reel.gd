@@ -5,7 +5,13 @@ signal spin_finished
 const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
 
-@onready var layoutNode : Control = $Layout
+@onready var layout_node : Control = $Layout
+@onready var symbols_root : Control = $Layout/Symbols
+@onready var left_line : TextureRect = $Layout/LeftReelLine
+@onready var right_line : TextureRect = $Layout/RightReelLine
+
+const SYMBOL_SCENE = preload("res://entities/symbol/symbol.tscn")
+@export var upgrade_data : UpgradeData
 
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
@@ -18,23 +24,23 @@ var _steps_completed : int = 0
 ## Last pixel that was scrolled to by tween
 var _last_scroll_px : float = 0.0
 
-var x_offset : float
-
 func _ready() -> void:
 	# Dynamic creation of _symbols array to allow for expanding size
 	# Required: For a N-row slot machine, N+1 tiles are needed
-	for child in find_children("*"):
-		if child is Symbol:
-			_symbols.append(child)
+	for i in range(upgrade_data.rows + 1):
+		var symbol : Symbol = SYMBOL_SCENE.instantiate()
+		_symbols.append(symbol)
+		symbols_root.add_child(symbol)
 	
 	VISIBLE_ROWS = _symbols.size() - 1
+	symbols_root.size.y = upgrade_data.rows * TILE_SIZE
 	
-	_init_symbol_positions()
 	_init_random_symbols()
-	_determine_x_offset()
+	_init_symbol_positions()
+	_init_scale_lines()
 
 ## Randomly initialize symbols
-func _init_random_symbols():
+func _init_random_symbols() -> void:
 	for symbol in _symbols:
 		symbol.randomize()
 
@@ -43,12 +49,10 @@ func _init_symbol_positions() -> void:
 	for i in _symbols.size():
 		_symbols[i].position.y = (i - 1) * TILE_SIZE
 
-## Determines the x-offset that comes from the left and right lines
-func _determine_x_offset() -> void:
-	for child in get_children():
-		if child is TextureRect:
-			x_offset += child.size.x
-	
+func _init_scale_lines() -> void:
+	left_line.size.y = upgrade_data.rows * TILE_SIZE
+	right_line.size.y = upgrade_data.rows * TILE_SIZE
+
 ## Snaps tiles to the nearest tile boundary
 func _snap_final_symbol_pos() -> void:
 	for symbol in _symbols:
@@ -100,3 +104,11 @@ func _set_next_symbol(sym : Symbol) -> void:
 	
 	# Every other wrap, pick a random symbol
 	sym.randomize()
+
+func get_natural_size() -> Vector2:
+	return Vector2(right_line.position.x + right_line.size.x, 
+					upgrade_data.rows * TILE_SIZE)
+
+func apply_scale(s: float) -> void:
+	layout_node.scale = Vector2(s, s)
+	custom_minimum_size = get_natural_size() * s

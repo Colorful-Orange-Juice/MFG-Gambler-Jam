@@ -6,6 +6,9 @@ var symbol_data : SymbolData
 @onready var scoring = $Scoring
 @onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
 @onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
+@export var max_reel_scale : float = 0.5
+const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
+
 @onready var bets: HBoxContainer = $Bets/ButtonContainer
 @onready var lever : SlotLever = $CanvasLayer/SlotLever
 @onready var clock: GameTimer = $GameTimer
@@ -35,13 +38,7 @@ func _ready() -> void:
 		print(upgrade_data.properties())
 	
 	# Dynamically find SlotReels so that slot machine can grow
-	for child in find_children("*"):
-		if child is SlotReel and child.visible:
-			child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			reels.append(child)
-			child.spin_finished.connect(_handle_spin_finshed)
-	
-	_scale_reel_size()
+	_init_reels()
 	
 	lever.lever_flipped.connect(spin)
 	
@@ -51,6 +48,24 @@ func _ready() -> void:
 	
 	clock.start()
 
+func _init_reels() -> void:
+	# Create reels and add to scene
+	for i in range(upgrade_data.columns):
+		var reel : SlotReel = SLOT_REEL.instantiate()
+		reel.upgrade_data = upgrade_data
+		reel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		reel.spin_finished.connect(_handle_spin_finshed)
+		reels.append(reel)
+		reel_collection.add_child(reel)
+	
+	# Scale the reels
+	var natural : Vector2 = reels[0].get_natural_size()
+	var available : Vector2 = reel_collection.size
+	var reel_scale : float = minf(available.x / (natural.x * upgrade_data.columns), available.y / natural.y)
+	
+	for reel in reels:
+		reel.apply_scale(reel_scale)
 
 ## Spins the slot machine
 func spin() -> void:
@@ -63,6 +78,7 @@ func spin() -> void:
 	_target_grid = _roll_outcome()
 
 	if (DEBUG_SLOTS):
+		print("Transposed Matrix:")
 		print(_transpose_matrix(_target_grid))
 	
 	# Spin each reel
@@ -107,6 +123,7 @@ func _handle_spin_finshed() -> void:
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
 		if (DEBUG_SLOTS):
+			print("Symbol Outcomes")
 			print(symbol_outcome)
 		
 		var score : int = scoring.get_score(symbol_outcome)
@@ -133,14 +150,6 @@ func _get_symbol_outcome() -> Array[Array]:
 	
 	return _transpose_matrix(symbols)
 
-## Scale reel size to fit in HBoxContainer
-func _scale_reel_size() -> void:
-	var x_factor = min(1.0, 3.0 / reels.size())
-	var y_factor = min(1.0, 3.0 / 3.0)
-	
-	for reel in reels:
-		reel.layoutNode.scale = Vector2(x_factor, y_factor)
-
 ## Sets the current bet
 func _on_bet_button_pressed(bet_button : BetButton) -> void:
 	current_bet = bet_button.value
@@ -148,11 +157,14 @@ func _on_bet_button_pressed(bet_button : BetButton) -> void:
 		print(current_bet)
 
 ## Transposes a given matrix
-func _transpose_matrix(matrix) -> Array[Array]:
+func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 	var transposed : Array[Array] = []
-	for c in matrix[0].size():
+	var rows = matrix.size()
+	var cols = matrix[0].size()
+	
+	for c in range(cols):
 		transposed.append([])
-		for r in matrix.size():
+		for r in range(rows):
 			transposed[c].append(matrix[r][c])
 	
 	return transposed

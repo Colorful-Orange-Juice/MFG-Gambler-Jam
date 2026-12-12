@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
 [ext_resource type="Texture2D" uid="uid://ccp6s0wxkn0jv" path="res://assets/slot_machine/left_line.png" id="2_esl2c"]
-[ext_resource type="PackedScene" uid="uid://dep6kudeoqsok" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
+[ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_rol4m"]
 [ext_resource type="Texture2D" uid="uid://7g8u20ggex0g" path="res://assets/slot_machine/right_line.png" id="4_rol4m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1t2j"]
@@ -20,10 +20,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5, 0.5)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_esl2c")
+upgrade_data = ExtResource("2_rol4m")
 
 [node name="Layout" type="Control" parent="." unique_id=2043536757]
 anchors_preset = 0
@@ -35,28 +35,21 @@ layout_mode = 0
 offset_right = 93.0
 offset_bottom = 728.0
 texture = SubResource("AtlasTexture_x1t2j")
+expand_mode = 4
 
 [node name="Symbols" type="Control" parent="Layout" unique_id=237744928]
 custom_minimum_size = Vector2(256, 256)
+clip_contents = true
 anchors_preset = 0
 offset_left = 97.0
 offset_right = 353.0
 offset_bottom = 728.0
 
-[node name="Symbol" parent="Layout/Symbols" unique_id=879093182 instance=ExtResource("2_yjaky")]
-position = Vector2(0, -256)
-
-[node name="Symbol2" parent="Layout/Symbols" unique_id=318979439 instance=ExtResource("2_yjaky")]
-
-[node name="Symbol3" parent="Layout/Symbols" unique_id=433415793 instance=ExtResource("2_yjaky")]
-position = Vector2(0, 256)
-
-[node name="Symbol4" parent="Layout/Symbols" unique_id=2130317868 instance=ExtResource("2_yjaky")]
-position = Vector2(0, 512)
-
 [node name="RightReelLine" type="TextureRect" parent="Layout" unique_id=967595983]
+clip_contents = true
 layout_mode = 0
 offset_left = 357.0
 offset_right = 447.0
 offset_bottom = 728.0
 texture = SubResource("AtlasTexture_jioss")
+expand_mode = 4

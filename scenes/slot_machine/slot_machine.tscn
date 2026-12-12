@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c2y6r0u3dp2pg" path="res://entities/scoring/scoring.tscn" id="3_cod6h"]
 [ext_resource type="PackedScene" uid="uid://olkvf708f2lh" path="res://entities/slot_lever/slot_lever.tscn" id="3_trrce"]
 [ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="4_cod6h"]
+[ext_resource type="Texture2D" uid="uid://ep7nh6fd7uq1" path="res://assets/slot_machine/slot_machine_background.png" id="3_cod6h"]
 [ext_resource type="PackedScene" uid="uid://e5cpxdj0lqex" path="res://entities/bet_button/bet_button.tscn" id="5_c7vpv"]
 [ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="12_80ynb"]
 [ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="13_k600i"]
@@ -45,19 +46,10 @@ anchor_bottom = 0.85
 offset_left = -4.0
 offset_top = 8.199997
 offset_right = 4.0
-offset_bottom = 8.200012
+offset_bottom = -109.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="SlotReel" parent="CanvasLayer/ReelCollection" unique_id=149180973 instance=ExtResource("4_cod6h")]
-layout_mode = 2
-
-[node name="SlotReel2" parent="CanvasLayer/ReelCollection" unique_id=1789030457 instance=ExtResource("4_cod6h")]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-
-[node name="SlotReel3" parent="CanvasLayer/ReelCollection" unique_id=858466413 instance=ExtResource("4_cod6h")]
-layout_mode = 2
+alignment = 1
 
 [node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=695343270]
 offset_right = 1920.0
