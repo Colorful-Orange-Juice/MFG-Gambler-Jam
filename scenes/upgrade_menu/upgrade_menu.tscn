@@ -1,8 +1,9 @@
-[gd_scene format=3 uid="uid://bh8q1sjp1jc02"]
+[gd_scene format=3 uid="uid://dyoyuc4povgsa"]
 
 [ext_resource type="Script" uid="uid://cbcfbov0cle6l" path="res://scenes/upgrade_menu/upgrade_menu.gd" id="1_vkj85"]
 [ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
-[ext_resource type="Texture2D" uid="uid://uepe7qfehrbn" path="res://assets/tree_icons/background_tree.png" id="3_qmlff"]
+[ext_resource type="Texture2D" uid="uid://jxq4xwcbnuu8" path="res://assets/tree_icons/background_tree.png" id="3_qmlff"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_svxmu"]
 [ext_resource type="Texture2D" uid="uid://fb2p2m45pwu2" path="res://assets/resources/upgrades/icons/spin_speed.tres" id="4_as4o6"]
 [ext_resource type="PackedScene" uid="uid://diwr0qcu3jf4r" path="res://entities/upgrade_button/upgrade_button.tscn" id="4_qmlff"]
 [ext_resource type="Texture2D" uid="uid://b5gf5h2nj7bal" path="res://assets/resources/upgrades/icons/column.tres" id="5_svxmu"]
@@ -43,10 +44,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -14688.5
-offset_top = -8894.0
-offset_right = 14688.5
-offset_bottom = 8894.0
+offset_left = -14663.0
+offset_top = -8896.0
+offset_right = 14714.0
+offset_bottom = 8892.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 6
@@ -54,12 +55,19 @@ mouse_default_cursor_shape = 6
 [node name="CanvasLayer" type="CanvasLayer" parent="MouseFilter" unique_id=1467023025]
 
 [node name="NextDay" type="Button" parent="MouseFilter/CanvasLayer" unique_id=1834508924]
-offset_left = 48.0
-offset_top = 48.0
-offset_right = 276.0
-offset_bottom = 125.0
+offset_left = 73.0
+offset_top = 53.0
+offset_right = 337.0
+offset_bottom = 134.0
 theme = SubResource("Theme_ps246")
+theme_override_colors/font_hover_color = Color(0.20844477, 0.67421025, 0.99999994, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.086113684, 0, 0.77845234, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("3_svxmu")
+theme_override_font_sizes/font_size = 72
 text = "Next Day"
+flat = true
 
 [node name="Buttons" type="Control" parent="." unique_id=624531947]
 anchors_preset = 0
