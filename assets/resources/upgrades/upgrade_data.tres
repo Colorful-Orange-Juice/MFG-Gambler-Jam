@@ -9,3 +9,10 @@ columns = 3
 rows = 3
 max_bet = 1
 payout_mul = 1.0
+pattern_tiers = Dictionary[int, int]({
+1: 2,
+2: 2,
+3: 3,
+4: 0,
+5: 0
+})

@@ -115,7 +115,7 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Diagonal1"
 flat = true
 next_nodes = [NodePath("../Diag2")]
-pattern = "diagonal"
+pattern = 3
 
 [node name="Diag2" parent="Buttons" unique_id=1631281287 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -133,7 +133,7 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Diagonal2"
 flat = true
 next_nodes = [NodePath("../Diag3")]
-pattern = "diagonal"
+pattern = 3
 
 [node name="Diag3" parent="Buttons" unique_id=568794322 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -152,7 +152,7 @@ text = "Diagonal3"
 flat = true
 next_nodes = [NodePath("../AllMult3")]
 free_spin = 1
-pattern = "diagonal"
+pattern = 3
 
 [node name="Vert1" parent="Buttons" unique_id=277177369 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -169,7 +169,7 @@ text = "Vert1
 "
 flat = true
 next_nodes = [NodePath("../Vert2")]
-pattern = "vertical"
+pattern = 2
 
 [node name="Vert2" parent="Buttons" unique_id=1097457632 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -185,7 +185,7 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Vert2"
 flat = true
 next_nodes = [NodePath("../Vert3")]
-pattern = "vertical"
+pattern = 2
 
 [node name="Vert3" parent="Buttons" unique_id=130851587 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -202,7 +202,7 @@ text = "Vert3"
 flat = true
 next_nodes = [NodePath("../AllMult6")]
 free_spin = 1
-pattern = "vertical"
+pattern = 2
 
 [node name="Hori1" parent="Buttons" unique_id=1004215277 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -218,7 +218,6 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Horizontal1"
 flat = true
 next_nodes = [NodePath("../Hori2")]
-pattern = "horizontal"
 
 [node name="Hori2" parent="Buttons" unique_id=429761716 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -234,7 +233,6 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Horizontal2"
 flat = true
 next_nodes = [NodePath("../Hori3")]
-pattern = "horizontal"
 
 [node name="Hori3" parent="Buttons" unique_id=448077733 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -251,7 +249,6 @@ text = "Horizontal3"
 flat = true
 next_nodes = [NodePath("../AllMult4")]
 free_spin = 1
-pattern = "horizontal"
 
 [node name="Row1" parent="Buttons" unique_id=260592932 instance=ExtResource("4_qmlff")]
 visible = false
@@ -658,7 +655,7 @@ icon = ExtResource("7_wkm5d")
 flat = true
 next_nodes = [NodePath("../PatternW"), NodePath("../PatternV2")]
 free_spin = 1
-pattern = "v"
+pattern = 4
 
 [node name="PatternV2" parent="Buttons" unique_id=1529635142 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -678,7 +675,7 @@ text = "V2
 icon = ExtResource("7_wkm5d")
 flat = true
 next_nodes = [NodePath("../PatternV3")]
-pattern = "v"
+pattern = 4
 
 [node name="PatternV3" parent="Buttons" unique_id=1918646744 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -697,7 +694,7 @@ text = "V3"
 icon = ExtResource("7_wkm5d")
 flat = true
 next_nodes = [NodePath("../AllMult2")]
-pattern = "v"
+pattern = 4
 
 [node name="PatternW" parent="Buttons" unique_id=1941908857 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -717,7 +714,7 @@ icon = ExtResource("8_gymdi")
 flat = true
 next_nodes = [NodePath("../PatternW2")]
 free_spin = 1
-pattern = "w"
+pattern = 5
 
 [node name="PatternW2" parent="Buttons" unique_id=1204992109 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -736,7 +733,7 @@ text = "W2"
 icon = ExtResource("8_gymdi")
 flat = true
 next_nodes = [NodePath("../PatternW3")]
-pattern = "w"
+pattern = 5
 
 [node name="PatternW3" parent="Buttons" unique_id=2061879474 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -755,7 +752,7 @@ text = "W3"
 icon = ExtResource("8_gymdi")
 flat = true
 next_nodes = [NodePath("../AllMult2")]
-pattern = "w"
+pattern = 5
 
 [node name="PatternM" parent="Buttons" unique_id=814884945 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -775,7 +772,7 @@ icon = ExtResource("9_ctlxy")
 flat = true
 next_nodes = [NodePath("../PatternM2")]
 free_spin = 1
-pattern = "m"
+pattern = 5
 
 [node name="PatternM2" parent="Buttons" unique_id=1631552477 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -794,7 +791,7 @@ text = "M2"
 icon = ExtResource("9_ctlxy")
 flat = true
 next_nodes = [NodePath("../PatternM3")]
-pattern = "m"
+pattern = 5
 
 [node name="PatternM3" parent="Buttons" unique_id=504546198 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -813,7 +810,7 @@ text = "M2"
 icon = ExtResource("9_ctlxy")
 flat = true
 next_nodes = [NodePath("../AllMult1")]
-pattern = "m"
+pattern = 5
 
 [node name="PatternɅ" parent="Buttons" unique_id=923508461 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -833,7 +830,7 @@ icon = ExtResource("10_56iq1")
 flat = true
 next_nodes = [NodePath("../PatternɅ2"), NodePath("../PatternM")]
 free_spin = 1
-pattern = "wedge"
+pattern = 4
 
 [node name="PatternɅ2" parent="Buttons" unique_id=170757683 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -852,7 +849,7 @@ text = "Ʌ"
 icon = ExtResource("10_56iq1")
 flat = true
 next_nodes = [NodePath("../PatternɅ3")]
-pattern = "wedge"
+pattern = 4
 
 [node name="PatternɅ3" parent="Buttons" unique_id=915028993 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -871,7 +868,7 @@ text = "Ʌ"
 icon = ExtResource("10_56iq1")
 flat = true
 next_nodes = [NodePath("../AllMult1")]
-pattern = "wedge"
+pattern = 4
 
 [node name="AllMult1" parent="Buttons" unique_id=657951775 node_paths=PackedStringArray("requirements") instance=ExtResource("4_qmlff")]
 visible = false
