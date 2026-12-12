@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo51b1mio843a"
-path="res://.godot/imported/slot_lever_up.png-d605e7f993ab1269dd9304e5c20c3cdd.ctex"
+uid="uid://cspwklryh6abc"
+path="res://.godot/imported/upgradebutton.png-59b6e4b23bbd1ff5d96a98e91c30013c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/slot_lever/slot_lever_up.png"
-dest_files=["res://.godot/imported/slot_lever_up.png-d605e7f993ab1269dd9304e5c20c3cdd.ctex"]
+source_file="res://assets/buttons/upgradebutton.png"
+dest_files=["res://.godot/imported/upgradebutton.png-59b6e4b23bbd1ff5d96a98e91c30013c.ctex"]
 
 [params]
 

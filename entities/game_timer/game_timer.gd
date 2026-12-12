@@ -6,8 +6,8 @@ class_name GameTimer extends Control
 @export var NEAR_END_PERCENT : float = 0.2
 
 @onready var _timer : Timer = $Timer
-@onready var _clock : TextureProgressBar = $CanvasLayer/Clock
-@onready var clock_hand: Sprite2D = $CanvasLayer/ClockHand
+@onready var _clock : TextureProgressBar = $Clock
+@onready var clock_hand: Sprite2D = $Clock/ClockHand
 
 ## Fires once per round based on near end percentage
 signal near_end

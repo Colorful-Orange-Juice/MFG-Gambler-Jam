@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4ott5mufkhv3"
-path="res://.godot/imported/timer_circle_tmp.png-eab5455573c4030d4d7380b8529fbf67.ctex"
+uid="uid://gulqhqxtk5sa"
+path="res://.godot/imported/nextdaybutton.png-3867618500112662ea91cdbeeb809efc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/game_timer/timer_circle_tmp.png"
-dest_files=["res://.godot/imported/timer_circle_tmp.png-eab5455573c4030d4d7380b8529fbf67.ctex"]
+source_file="res://assets/buttons/nextdaybutton.png"
+dest_files=["res://.godot/imported/nextdaybutton.png-3867618500112662ea91cdbeeb809efc.ctex"]
 
 [params]
 

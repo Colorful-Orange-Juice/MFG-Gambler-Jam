@@ -1,9 +1,18 @@
-class_name SlotReel extends Node2D
+class_name SlotReel extends Control
 
 signal spin_finished
+signal reroll_requested
 
 const TILE_SIZE : float = 256
 var VISIBLE_ROWS: int
+
+@onready var layout_node : Control = $Layout
+@onready var symbols_root : Control = $Layout/Symbols
+@onready var left_line : NinePatchRect = $Layout/LeftReelLine
+@onready var right_line : NinePatchRect = $Layout/RightReelLine
+
+const SYMBOL_SCENE = preload("res://entities/symbol/symbol.tscn")
+@export var upgrade_data : UpgradeData
 
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
@@ -16,20 +25,30 @@ var _steps_completed : int = 0
 ## Last pixel that was scrolled to by tween
 var _last_scroll_px : float = 0.0
 
+@onready var reroll_button : Button = $Layout/RerollButton
+
 func _ready() -> void:
 	# Dynamic creation of _symbols array to allow for expanding size
 	# Required: For a N-row slot machine, N+1 tiles are needed
-	for child in get_children():
-		if child is Symbol:
-			_symbols.append(child)
+	for i in range(upgrade_data.rows + 1):
+		var symbol : Symbol = SYMBOL_SCENE.instantiate()
+		_symbols.append(symbol)
+		symbols_root.add_child(symbol)
 	
 	VISIBLE_ROWS = _symbols.size() - 1
+	symbols_root.size.y = upgrade_data.rows * TILE_SIZE
 	
-	_init_symbol_positions()
 	_init_random_symbols()
+	_init_symbol_positions()
+	_init_scale_lines()
+	reroll_button.pressed.connect(_on_reroll_pressed)
+
+## Shows or hides this reel's reroll button
+func set_reroll_available(available : bool) -> void:
+	reroll_button.visible = available
 
 ## Randomly initialize symbols
-func _init_random_symbols():
+func _init_random_symbols() -> void:
 	for symbol in _symbols:
 		symbol.randomize()
 
@@ -37,7 +56,13 @@ func _init_random_symbols():
 func _init_symbol_positions() -> void:
 	for i in _symbols.size():
 		_symbols[i].position.y = (i - 1) * TILE_SIZE
-		
+	
+	#reroll_button.position.y = (_symbols.size() - 1) * TILE_SIZE + 50
+
+func _init_scale_lines() -> void:
+	left_line.size.y = upgrade_data.rows * TILE_SIZE
+	right_line.size.y = upgrade_data.rows * TILE_SIZE
+
 ## Snaps tiles to the nearest tile boundary
 func _snap_final_symbol_pos() -> void:
 	for symbol in _symbols:
@@ -89,3 +114,14 @@ func _set_next_symbol(sym : Symbol) -> void:
 	
 	# Every other wrap, pick a random symbol
 	sym.randomize()
+
+func _on_reroll_pressed() -> void:
+	reroll_requested.emit()
+
+func get_natural_size() -> Vector2:
+	return Vector2(right_line.position.x + right_line.size.x, 
+					upgrade_data.rows * TILE_SIZE)
+
+func apply_scale(s: float) -> void:
+	layout_node.scale = Vector2(s, s)
+	custom_minimum_size = get_natural_size() * s
