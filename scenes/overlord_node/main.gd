@@ -2,14 +2,21 @@ extends Node2D
 
 @export var upgrade_menu : PackedScene
 @export var slot : PackedScene
+@export var game_over : PackedScene
+@export var debt : int = 10000
+@export_range(1.00, 1.1) var interest : float = 1.02
 
 var upgrade_menu_node : Node
 var slot_node : Node
+var game_over_node : Node
 var clock : Node
+
+var days : int = 0
 
 func _ready() -> void:
 	upgrade_menu_node = upgrade_menu.instantiate()
 	slot_node = slot.instantiate()
+	game_over_node = game_over.instantiate()
 	add_child(slot_node)
 	clock = slot_node.get_node("GameTimer")
 	if clock:
@@ -18,7 +25,9 @@ func _ready() -> void:
 func switch_to_upgrade() -> void:
 	clock.timeout.disconnect(switch_to_upgrade)
 	remove_child(slot_node)
-	add_child(upgrade_menu_node)
+	if _day_complete():
+		add_child(upgrade_menu_node)
+		upgrade_menu_node.set_debt(debt)
 
 func switch_to_slot() -> void:
 	remove_child(upgrade_menu_node)
@@ -27,3 +36,15 @@ func switch_to_slot() -> void:
 	clock = slot_node.get_node("GameTimer")
 	if clock:
 		clock.timeout.connect(switch_to_upgrade)
+
+func _day_complete() -> bool:
+	days += 1
+	if CurrencyManager.money >= debt:
+		_game_over()
+		return false
+	debt = int(debt * interest)
+	return true
+
+func _game_over() -> void:
+	add_child(game_over_node)
+	game_over_node.set_stats(debt, days)

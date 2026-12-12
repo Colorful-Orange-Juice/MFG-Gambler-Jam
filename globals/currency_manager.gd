@@ -50,3 +50,7 @@ func pay_for_spin(cost : int) -> bool:
 		free_spins_updated.emit(free_spins)
 		return true
 	return spend_money(cost)
+
+func reset() -> void:
+	money = STARTING_MONEY
+	free_spins = DEFAULT_FREE_SPINS

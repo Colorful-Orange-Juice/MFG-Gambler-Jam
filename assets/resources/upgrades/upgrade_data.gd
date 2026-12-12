@@ -16,6 +16,8 @@ enum PATTERNS {
 @export var symbol_swap : bool
 @export var payout_mul : float
 @export var pattern_tiers : Dictionary[PATTERNS, int]
+## represents daily payout for autoslot
+@export var autoslot : int
 
 func properties() -> Dictionary:
 	return {

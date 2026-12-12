@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
 [ext_resource type="Texture2D" uid="uid://jxq4xwcbnuu8" path="res://assets/tree_icons/background_tree.png" id="3_qmlff"]
 [ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_svxmu"]
+[ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="3_r76p8"]
 [ext_resource type="Texture2D" uid="uid://fb2p2m45pwu2" path="res://assets/resources/upgrades/icons/spin_speed.tres" id="4_as4o6"]
 [ext_resource type="PackedScene" uid="uid://diwr0qcu3jf4r" path="res://entities/upgrade_button/upgrade_button.tscn" id="4_qmlff"]
+[ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="4_wkm5d"]
 [ext_resource type="Texture2D" uid="uid://b5gf5h2nj7bal" path="res://assets/resources/upgrades/icons/column.tres" id="5_svxmu"]
 [ext_resource type="Texture2D" uid="uid://d0g6bj2jug6ao" path="res://assets/resources/upgrades/icons/reroll.tres" id="6_r76p8"]
 [ext_resource type="Texture2D" uid="uid://gahchi3funwh" path="res://assets/resources/upgrades/icons/v_pattern.tres" id="7_wkm5d"]
@@ -17,6 +19,12 @@
 
 [sub_resource type="Theme" id="Theme_ps246"]
 default_font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_gymdi"]
+font = ExtResource("3_svxmu")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeMenu" type="Control" unique_id=365608588]
 layout_mode = 3
@@ -69,6 +77,32 @@ theme_override_font_sizes/font_size = 72
 text = "Next Day"
 flat = true
 
+[node name="Debt" type="Label" parent="MouseFilter/CanvasLayer" unique_id=1423833576]
+anchors_preset = -1
+anchor_left = 0.022916667
+anchor_top = 0.13425925
+anchor_right = 0.20989583
+anchor_bottom = 0.20092593
+offset_left = 6.0
+offset_top = -8.0
+offset_right = 6.0
+offset_bottom = -8.0
+text = "Debt: 100"
+label_settings = SubResource("LabelSettings_gymdi")
+metadata/_edit_use_anchors_ = true
+
+[node name="MoneyDisplay" parent="MouseFilter/CanvasLayer" unique_id=1778548141 instance=ExtResource("3_r76p8")]
+offset_left = 1522.0
+offset_top = 32.0
+offset_right = 1522.0
+offset_bottom = 32.0
+
+[node name="FreeSpinsDisplay" parent="MouseFilter/CanvasLayer" unique_id=465310677 instance=ExtResource("4_wkm5d")]
+offset_left = 1535.0
+offset_top = 100.0
+offset_right = -143.0
+offset_bottom = -935.0
+
 [node name="Buttons" type="Control" parent="." unique_id=624531947]
 anchors_preset = 0
 offset_left = 871.0
@@ -88,24 +122,83 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = false
 text = "Upgradable Machine"
 flat = true
-next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1")]
+next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1"), NodePath("../AutoSlots1")]
 free_spin = 1
 
-[node name="AutoSlots" parent="Buttons" unique_id=1445951365 instance=ExtResource("4_qmlff")]
+[node name="AutoSlots1" parent="Buttons" unique_id=1445951365 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
-offset_left = -11.0
-offset_top = -2680.0
-offset_right = 125.0
-offset_bottom = -2498.0
+offset_left = 150.0
+offset_top = -500.0
+offset_right = 286.0
+offset_bottom = -298.0
 theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "AutoSlot"
+disabled = false
+text = "AutoSlot1"
 flat = true
+next_nodes = [NodePath("../AutoSlots2")]
+autoslot = 10
+
+[node name="AutoSlots2" parent="Buttons" unique_id=1934679870 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1000.0
+offset_right = 286.0
+offset_bottom = -798.0
+theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = false
+text = "AutoSlot2"
+flat = true
+next_nodes = [NodePath("../AutoSlots3")]
+autoslot = 25
+
+[node name="AutoSlots3" parent="Buttons" unique_id=88710046 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1500.0
+offset_right = 286.0
+offset_bottom = -1298.0
+theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = false
+text = "AutoSlot3"
+flat = true
+next_nodes = [NodePath("../AutoSlots4")]
+autoslot = 50
+
+[node name="AutoSlots4" parent="Buttons" unique_id=2101510238 instance=ExtResource("4_qmlff")]
+visible = false
+layout_mode = 0
+offset_left = 150.0
+offset_top = -1990.0
+offset_right = 286.0
+offset_bottom = -1788.0
+theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
+disabled = false
+text = "AutoSlot4"
+flat = true
+autoslot = 100
 
 [node name="Diag1" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -165,8 +258,10 @@ pattern = 3
 [node name="Vert1" parent="Buttons" unique_id=277177369 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
+offset_left = -89.0
 offset_top = -500.0
-offset_bottom = -318.0
+offset_right = 47.0
+offset_bottom = -298.0
 theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -182,8 +277,10 @@ pattern = 2
 [node name="Vert2" parent="Buttons" unique_id=1097457632 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
+offset_left = -89.0
 offset_top = -1000.0
-offset_bottom = -818.0
+offset_right = 47.0
+offset_bottom = -798.0
 theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -198,8 +295,10 @@ pattern = 2
 [node name="Vert3" parent="Buttons" unique_id=130851587 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
+offset_left = -89.0
 offset_top = -1500.0
-offset_bottom = -1318.0
+offset_right = 47.0
+offset_bottom = -1298.0
 theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -979,8 +1078,10 @@ free_spin = 3
 [node name="AllMult6" parent="Buttons" unique_id=1489712183 instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
+offset_left = -89.0
 offset_top = -2000.0
-offset_bottom = -1818.0
+offset_right = 108.0
+offset_bottom = -1736.0
 theme_override_colors/icon_normal_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)

@@ -45,6 +45,8 @@ func _ready() -> void:
 	
 	_set_bet_buttons()
 	
+	_get_autoslot_payout()
+	
 	clock.start()
 
 
@@ -78,6 +80,9 @@ func _set_bet_buttons() -> void:
 			else:
 				child.disable()
 
+func _get_autoslot_payout() -> void:
+	CurrencyManager.add_money(upgrade_data.payout_mul * upgrade_data.autoslot)
+
 ## Sets a targetted outcome
 func _roll_outcome() -> Array[Array]:
 	# Modify this method to create weighted outcomes
@@ -105,10 +110,14 @@ func _handle_spin_finshed() -> void:
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
-			var winnings : int = spin_bet * score
+			var winnings : int = upgrade_data.payout_mul * spin_bet * score
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+	
+	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
+		await get_tree().create_timer(1.0).timeout
+		clock.timeout.emit()
 
 ## Converts _target_grid into an array of symbols
 func _get_symbol_outcome() -> Array[Array]:
