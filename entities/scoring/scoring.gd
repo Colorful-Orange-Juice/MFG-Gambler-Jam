@@ -77,10 +77,10 @@ func score_static_pattern(pattern : Array[Array], pattern_type : int) -> int:
 	var num_symbols = len(pattern)
 	
 	if pattern_found(pattern):
-		score += symbol.value * num_symbols * mult
+		score += round(symbol.value * num_symbols * mult)
 		set_pattern_scored(pattern, pattern_type)
 	if pattern_found(inverted):
-		score += symbol.value * num_symbols * mult
+		score += round(symbol.value * num_symbols * mult)
 		set_pattern_scored(inverted, pattern_type)
 	
 	return score
@@ -119,7 +119,7 @@ func score_dynamic_pattern(dr : int, dc : int, pattern_type : int) -> int:
 	
 	if len(scoring_symbols) >= MIN_SYMBOLS:
 		set_pattern_scored(scoring_symbols, pattern_type)
-		return symbol.value * len(scoring_symbols) * mult
+		return round(symbol.value * len(scoring_symbols) * mult)
 	return 0
 
 func score_horizontal() -> int:

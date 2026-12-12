@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bn2dneyhewk66"]
+
+[ext_resource type="Script" uid="uid://c3uvtvly6feff" path="res://scenes/game_over/game_over.gd" id="1_anb0t"]
+[ext_resource type="PackedScene" uid="uid://cc5mleg3wmfv8" path="res://scenes/main_menu/main_menu.tscn" id="2_iqjl0"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_p1tbv"]
+[ext_resource type="Texture2D" uid="uid://dimoxx0pdp1ka" path="res://assets/resources/bet_button/normal.tres" id="4_p1tbv"]
+[ext_resource type="Texture2D" uid="uid://c2ngc00dxl0ey" path="res://assets/resources/bet_button/pressed.tres" id="5_iqjl0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p1tbv"]
+load_path = "res://.godot/imported/background.png-69e10ffbc7d0c056c79f62179ec9d298.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_sqcbo"]
+font = ExtResource("3_p1tbv")
+font_size = 48
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="GameOver" type="Control" unique_id=89135045]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anb0t")
+next_scene = ExtResource("2_iqjl0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1992441074]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=710114847]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = SubResource("CompressedTexture2D_p1tbv")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer" unique_id=671098488]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_fonts/normal_font = ExtResource("3_p1tbv")
+theme_override_fonts/bold_font = ExtResource("3_p1tbv")
+theme_override_fonts/bold_italics_font = ExtResource("3_p1tbv")
+theme_override_font_sizes/normal_font_size = 200
+theme_override_font_sizes/bold_font_size = 150
+theme_override_font_sizes/bold_italics_font_size = 150
+bbcode_enabled = true
+text = "Normal
+[b]Bold[/b]
+[b][i]Bold Italic[/i][/b]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="TextureButton" parent="CanvasLayer" unique_id=1692613078]
+anchors_preset = -1
+anchor_left = 0.43958333
+anchor_top = 0.7814815
+anchor_right = 0.56041664
+anchor_bottom = 0.8888889
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("4_p1tbv")
+texture_pressed = ExtResource("5_iqjl0")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer/ContinueButton" unique_id=917827629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continue"
+label_settings = SubResource("LabelSettings_sqcbo")
+horizontal_alignment = 1
+vertical_alignment = 1

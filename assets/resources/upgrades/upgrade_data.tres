@@ -16,3 +16,4 @@ pattern_tiers = Dictionary[int, int]({
 4: 0,
 5: 0
 })
+autoslot = 3
