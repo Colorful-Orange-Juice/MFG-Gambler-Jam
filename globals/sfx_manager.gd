@@ -90,7 +90,7 @@ func _on_node_added(node: Node) -> void:
 	var click: StringName = DEFAULT_CLICK
 	# ex: hover
 	# node.mouse_entered.connect(_play_hover)
-	node.pressed.connect(_play_clicked.bind(click))
+	(node as BaseButton).pressed.connect(_play_clicked.bind(click))
 
 ## Global UI play sfx function
 func _play_clicked(sfx_name: StringName) -> void:

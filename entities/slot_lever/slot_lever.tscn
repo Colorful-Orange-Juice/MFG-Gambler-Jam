@@ -28,6 +28,7 @@ position = Vector2(0, 220)
 texture = SubResource("AtlasTexture_sn0t7")
 
 [node name="Handle" type="Sprite2D" parent="." unique_id=1256175041]
+visible = false
 position = Vector2(798.5, 466.5)
 texture = SubResource("AtlasTexture_riqys")
 

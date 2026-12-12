@@ -6,9 +6,9 @@ var scoring = Scoring.new()
 @export var upgrade_data : UpgradeData
 var symbol_data : SymbolData
 
-@onready var reel_collection : CanvasLayer = $ReelCollection
-@onready var bets: CanvasLayer = $Bets
-@onready var lever : SlotLever = $SlotLever
+@onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
+@onready var bets: HBoxContainer = $Bets/ButtonContainer
+@onready var lever : SlotLever = $CanvasLayer/SlotLever
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -38,12 +38,13 @@ func _ready() -> void:
 		print(upgrade_data.properties())
 	
 	# Dynamically find SlotReels so that slot machine can grow
-	for child in reel_collection.get_children():
+	for child in find_children("*"):
 		if child is SlotReel and child.visible:
+			child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			reels.append(child)
 			child.spin_finished.connect(_handle_spin_finshed)
 	
-	_init_reel_position()
+	_scale_reel_size()
 	
 	lever.lever_flipped.connect(spin)
 	
@@ -71,7 +72,6 @@ func spin() -> void:
 		var col_targets : Array[int] = []
 		for row in reels[0].VISIBLE_ROWS:
 			col_targets.append(_target_grid[col][row])
-			
 		reels[col].spin_to(col_targets, 10 + (col * 5), BASE_SPIN_TIME + (col * COL_SPIN_MULT))
 
 
@@ -120,10 +120,13 @@ func _get_symbol_outcome() -> Array[Array]:
 	
 	return _transpose_matrix(symbols)
 
-## Initializes position of slot reels
-func _init_reel_position() -> void:
-	for i in reels.size():
-		reels[i].position.x = (i) * reels[i].TILE_SIZE
+## Scale reel size to fit in HBoxContainer
+func _scale_reel_size() -> void:
+	var x_factor = min(1.0, 3.0 / reels.size())
+	var y_factor = min(1.0, 3.0 / 3.0)
+	
+	for reel in reels:
+		reel.layoutNode.scale = Vector2(x_factor, y_factor)
 
 ## Sets the current bet
 func _on_bet_button_pressed(bet_button : BetButton) -> void:

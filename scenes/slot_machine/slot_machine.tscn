@@ -2,76 +2,105 @@
 
 [ext_resource type="Script" uid="uid://bn2v3u3821pnr" path="res://scenes/slot_machine/slot_machine.gd" id="1_rjhxo"]
 [ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_7r4ao"]
+[ext_resource type="Texture2D" uid="uid://ep7nh6fd7uq1" path="res://assets/slot_machine/slot_machine_background.png" id="3_cod6h"]
 [ext_resource type="PackedScene" uid="uid://byaxhnimpj3ir" path="res://entities/slot_lever/slot_lever.tscn" id="3_trrce"]
 [ext_resource type="PackedScene" uid="uid://dah6abwyhib5r" path="res://entities/slot_reel/slot_reel.tscn" id="4_cod6h"]
 [ext_resource type="PackedScene" uid="uid://e5cpxdj0lqex" path="res://entities/bet_button/bet_button.tscn" id="5_c7vpv"]
+[ext_resource type="Texture2D" uid="uid://cwbrhmuvanmwq" path="res://assets/slot_machine/background_2.png" id="5_lpx8c"]
 [ext_resource type="Texture2D" uid="uid://8qedhx3auhae" path="res://assets/bet_amount_icons/one_tmp.png" id="6_lpx8c"]
 [ext_resource type="Texture2D" uid="uid://85ba7rlmsgbo" path="res://assets/resources/symbols/icons/cat.tres" id="7_uxnkr"]
 [ext_resource type="Texture2D" uid="uid://0drgu3jkx5kt" path="res://assets/bet_amount_icons/two_tmp.png" id="8_ewjix"]
 [ext_resource type="Texture2D" uid="uid://cu1cuinlvily7" path="res://assets/resources/symbols/icons/bear.tres" id="9_5mijd"]
 [ext_resource type="Texture2D" uid="uid://eioniurnq3y0" path="res://assets/bet_amount_icons/three_tmp.png" id="10_gsge8"]
-[ext_resource type="Texture2D" uid="uid://buq5btk05cgsj" path="res://assets/resources/symbols/icons/crown.tres" id="11_rjhxo"]
+[ext_resource type="Texture2D" uid="uid://d2ge37oisundl" path="res://assets/resources/symbols/icons/dog.tres" id="12_7r4ao"]
 [ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="12_80ynb"]
 [ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="13_k600i"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjhxo"]
-atlas = ExtResource("7_uxnkr")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5mijd"]
-atlas = ExtResource("9_5mijd")
+[ext_resource type="Texture2D" uid="uid://b8pyp3xe8cvqk" path="res://assets/slot_machine/slot_machine_foreground.png" id="14_trrce"]
 
 [node name="SlotMachine" type="Node2D" unique_id=1830310096]
 script = ExtResource("1_rjhxo")
 upgrade_data = ExtResource("2_7r4ao")
 DEBUG_SLOTS = true
 
-[node name="SlotLever" parent="." unique_id=858807450 instance=ExtResource("3_trrce")]
-position = Vector2(1463, 312)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1579469803]
+
+[node name="SlotMachineBackground" type="TextureRect" parent="CanvasLayer" unique_id=1981513264]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_cod6h")
+
+[node name="ReelCollection" type="HBoxContainer" parent="CanvasLayer" unique_id=1858446783]
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.085
+anchor_right = 0.85
+anchor_bottom = 0.85
+offset_left = -4.0
+offset_top = 8.199997
+offset_right = 4.0
+offset_bottom = 8.200012
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SlotReel" parent="CanvasLayer/ReelCollection" unique_id=149180973 instance=ExtResource("4_cod6h")]
+layout_mode = 2
+
+[node name="SlotReel2" parent="CanvasLayer/ReelCollection" unique_id=1789030457 instance=ExtResource("4_cod6h")]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="SlotReel3" parent="CanvasLayer/ReelCollection" unique_id=858466413 instance=ExtResource("4_cod6h")]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=695343270]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_lpx8c")
+
+[node name="SlotMachineForeground" type="TextureRect" parent="CanvasLayer" unique_id=106823387]
+offset_top = 8.0
+offset_right = 1920.0
+offset_bottom = 1088.0
+texture = ExtResource("14_trrce")
+
+[node name="SlotLever" parent="CanvasLayer" unique_id=858807450 instance=ExtResource("3_trrce")]
+position = Vector2(1751, 268)
 return_speed = 1000
 flip_threshold = 0.7
 
-[node name="ReelCollection" type="CanvasLayer" parent="." unique_id=1572181035]
-
-[node name="SlotReel" parent="ReelCollection" unique_id=149180973 instance=ExtResource("4_cod6h")]
-
-[node name="SlotReel2" parent="ReelCollection" unique_id=1789030457 instance=ExtResource("4_cod6h")]
-position = Vector2(128, 0)
-
-[node name="SlotReel3" parent="ReelCollection" unique_id=858466413 instance=ExtResource("4_cod6h")]
-position = Vector2(256, 0)
-
 [node name="Bets" type="CanvasLayer" parent="." unique_id=252971166]
 
-[node name="BetButton" parent="Bets" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
+[node name="ButtonContainer" type="HBoxContainer" parent="Bets" unique_id=373942931]
 anchors_preset = -1
-anchor_left = 0.057291668
-anchor_top = 0.72962964
-anchor_right = 0.057291668
-anchor_bottom = 0.72962964
-normal = ExtResource("6_lpx8c")
-pressed = SubResource("AtlasTexture_rjhxo")
+anchor_left = 0.125
+anchor_top = 0.9
+anchor_right = 0.875
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="BetButton" parent="Bets/ButtonContainer" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+_normal = ExtResource("6_lpx8c")
+_pressed = ExtResource("7_uxnkr")
 metadata/_edit_use_anchors_ = true
 
-[node name="BetButton2" parent="Bets" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
-anchors_preset = -1
-anchor_left = 0.21354167
-anchor_top = 0.72962964
-anchor_right = 0.21354167
-anchor_bottom = 0.72962964
+[node name="BetButton2" parent="Bets/ButtonContainer" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
 value = 2
-normal = ExtResource("8_ewjix")
-pressed = SubResource("AtlasTexture_5mijd")
+_normal = ExtResource("8_ewjix")
+_pressed = ExtResource("12_7r4ao")
 metadata/_edit_use_anchors_ = true
 
-[node name="BetButton3" parent="Bets" unique_id=216888748 instance=ExtResource("5_c7vpv")]
-anchors_preset = -1
-anchor_left = 0.36979166
-anchor_top = 0.72962964
-anchor_right = 0.36979166
-anchor_bottom = 0.72962964
+[node name="BetButton3" parent="Bets/ButtonContainer" unique_id=216888748 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
 value = 3
-normal = ExtResource("10_gsge8")
-pressed = ExtResource("11_rjhxo")
+_normal = ExtResource("10_gsge8")
+_pressed = ExtResource("9_5mijd")
 metadata/_edit_use_anchors_ = true
 
 [node name="Currency" type="CanvasLayer" parent="." unique_id=2105990887]

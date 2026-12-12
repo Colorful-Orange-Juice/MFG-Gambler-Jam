@@ -5,15 +5,14 @@
 [sub_resource type="ButtonGroup" id="ButtonGroup_sqcbo"]
 resource_local_to_scene = false
 
-[node name="BetButton" type="Control" unique_id=1725218437]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_q12r4")
-
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1445368646]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TextureButton" type="TextureButton" unique_id=1445368646]
+offset_right = 256.0
+offset_bottom = 256.0
+size_flags_horizontal = 6
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
 toggle_mode = true
 action_mode = 0
 button_group = SubResource("ButtonGroup_sqcbo")
+stretch_mode = 0
+script = ExtResource("1_q12r4")

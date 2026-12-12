@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dep6kudeoqsok"]
 
 [ext_resource type="Script" uid="uid://dhpenxbjolcjq" path="res://entities/symbol/symbol.gd" id="1_mlcjr"]
+[ext_resource type="Texture2D" uid="uid://85ba7rlmsgbo" path="res://assets/resources/symbols/icons/cat.tres" id="2_e1ixu"]
 
 [node name="Symbol" type="Node2D" unique_id=879093182]
 script = ExtResource("1_mlcjr")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1531545045]
+texture = ExtResource("2_e1ixu")
 centered = false

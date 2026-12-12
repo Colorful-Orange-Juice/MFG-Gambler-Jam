@@ -1,15 +1,62 @@
 [gd_scene format=3 uid="uid://dah6abwyhib5r"]
 
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
+[ext_resource type="Texture2D" uid="uid://ccp6s0wxkn0jv" path="res://assets/slot_machine/left_line.png" id="2_esl2c"]
 [ext_resource type="PackedScene" uid="uid://dep6kudeoqsok" path="res://entities/symbol/symbol.tscn" id="2_yjaky"]
+[ext_resource type="Texture2D" uid="uid://7g8u20ggex0g" path="res://assets/slot_machine/right_line.png" id="4_rol4m"]
 
-[node name="SlotReel" type="Node2D" unique_id=1340954683]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1t2j"]
+atlas = ExtResource("2_esl2c")
+region = Rect2(732.569, 182.825, 90, 672)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jioss"]
+atlas = ExtResource("4_rol4m")
+region = Rect2(1155, 180.807, 90, 672)
+
+[node name="SlotReel" type="Control" unique_id=417063659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("1_esl2c")
 
-[node name="Symbol" parent="." unique_id=879093182 instance=ExtResource("2_yjaky")]
+[node name="Layout" type="Control" parent="." unique_id=2043536757]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Symbol2" parent="." unique_id=318979439 instance=ExtResource("2_yjaky")]
+[node name="LeftReelLine" type="TextureRect" parent="Layout" unique_id=912290554]
+layout_mode = 0
+offset_right = 93.0
+offset_bottom = 728.0
+texture = SubResource("AtlasTexture_x1t2j")
 
-[node name="Symbol3" parent="." unique_id=433415793 instance=ExtResource("2_yjaky")]
+[node name="Symbols" type="Control" parent="Layout" unique_id=237744928]
+custom_minimum_size = Vector2(256, 256)
+anchors_preset = 0
+offset_left = 97.0
+offset_right = 353.0
+offset_bottom = 728.0
 
-[node name="Symbol4" parent="." unique_id=2130317868 instance=ExtResource("2_yjaky")]
+[node name="Symbol" parent="Layout/Symbols" unique_id=879093182 instance=ExtResource("2_yjaky")]
+position = Vector2(0, -256)
+
+[node name="Symbol2" parent="Layout/Symbols" unique_id=318979439 instance=ExtResource("2_yjaky")]
+
+[node name="Symbol3" parent="Layout/Symbols" unique_id=433415793 instance=ExtResource("2_yjaky")]
+position = Vector2(0, 256)
+
+[node name="Symbol4" parent="Layout/Symbols" unique_id=2130317868 instance=ExtResource("2_yjaky")]
+position = Vector2(0, 512)
+
+[node name="RightReelLine" type="TextureRect" parent="Layout" unique_id=967595983]
+layout_mode = 0
+offset_left = 357.0
+offset_right = 447.0
+offset_bottom = 728.0
+texture = SubResource("AtlasTexture_jioss")
