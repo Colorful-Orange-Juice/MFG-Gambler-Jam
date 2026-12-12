@@ -156,7 +156,7 @@ flat = true
 next_nodes = [NodePath("../AutoSlots3")]
 autoslot = 25
 
-[node name="AutoSlots3" parent="Buttons" unique_id=88710046 instance=ExtResource("4_qmlff")]
+[node name="AutoSlots3" parent="Buttons" unique_id=88710046 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
 offset_left = 150.0
@@ -172,9 +172,10 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = false
 text = "AutoSlot3"
 flat = true
+next_nodes = [NodePath("../AutoSlots4")]
 autoslot = 50
 
-[node name="AutoSlots4" parent="Buttons" unique_id=2101510238 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="AutoSlots4" parent="Buttons" unique_id=2101510238 instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
 offset_left = 150.0
@@ -190,7 +191,6 @@ theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = false
 text = "AutoSlot4"
 flat = true
-next_nodes = [NodePath(".")]
 autoslot = 100
 
 [node name="Diag1" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
