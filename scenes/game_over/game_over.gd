@@ -1,16 +1,18 @@
 extends Node
 
-@export var next_scene : PackedScene
+const STATS = "Game Over!\n[b]You paid off %d in debt over %d days"
 
-var days : int
-var debt : int
+@export var next_scene : PackedScene
 @onready var label: RichTextLabel = $CanvasLayer/Label
 @onready var continue_button: TextureButton = $CanvasLayer/ContinueButton
 
 func _ready() -> void:
+	label.text = ""
 	continue_button.pressed.connect(_on_continue)
-	var text = "Game Over!\n[b]You paid off %d in debt over %d days" % [debt, days]
-	label.text = text
 
 func _on_continue() -> void:
 	get_tree().change_scene_to_packed(next_scene)
+
+func set_stats(debt, days) -> void:
+	var text = STATS % [debt, days]
+	label.text = text

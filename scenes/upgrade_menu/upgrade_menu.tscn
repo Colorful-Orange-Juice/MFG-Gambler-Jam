@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dnmo5jchpk76c" path="res://scenes/upgrade_menu/upgrade_cam.gd" id="3_credd"]
 [ext_resource type="Texture2D" uid="uid://jxq4xwcbnuu8" path="res://assets/tree_icons/background_tree.png" id="3_qmlff"]
 [ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="3_r76p8"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_wkm5d"]
 [ext_resource type="Texture2D" uid="uid://fb2p2m45pwu2" path="res://assets/resources/upgrades/icons/spin_speed.tres" id="4_as4o6"]
 [ext_resource type="PackedScene" uid="uid://diwr0qcu3jf4r" path="res://entities/upgrade_button/upgrade_button.tscn" id="4_qmlff"]
 [ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="4_wkm5d"]
@@ -18,6 +19,12 @@
 
 [sub_resource type="Theme" id="Theme_ps246"]
 default_font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_gymdi"]
+font = ExtResource("3_wkm5d")
+font_size = 64
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="UpgradeMenu" type="Control" unique_id=365608588]
 layout_mode = 3
@@ -62,6 +69,20 @@ offset_right = 276.0
 offset_bottom = 125.0
 theme = SubResource("Theme_ps246")
 text = "Next Day"
+
+[node name="Debt" type="Label" parent="MouseFilter/CanvasLayer" unique_id=1423833576]
+anchors_preset = -1
+anchor_left = 0.022916667
+anchor_top = 0.13425925
+anchor_right = 0.20989583
+anchor_bottom = 0.20092593
+offset_left = 6.0
+offset_top = -8.0
+offset_right = 6.0
+offset_bottom = -8.0
+text = "Debt: 100"
+label_settings = SubResource("LabelSettings_gymdi")
+metadata/_edit_use_anchors_ = true
 
 [node name="MoneyDisplay" parent="MouseFilter/CanvasLayer" unique_id=1778548141 instance=ExtResource("3_r76p8")]
 offset_left = 1522.0

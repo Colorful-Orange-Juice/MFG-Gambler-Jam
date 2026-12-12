@@ -27,6 +27,7 @@ func switch_to_upgrade() -> void:
 	remove_child(slot_node)
 	if _day_complete():
 		add_child(upgrade_menu_node)
+		upgrade_menu_node.set_debt(debt)
 
 func switch_to_slot() -> void:
 	remove_child(upgrade_menu_node)
@@ -45,6 +46,5 @@ func _day_complete() -> bool:
 	return true
 
 func _game_over() -> void:
-	game_over_node.debt = debt
-	game_over.days = days
 	add_child(game_over_node)
+	game_over_node.set_stats(debt, days)

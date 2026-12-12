@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c3uvtvly6feff" path="res://scenes/game_over/game_over.gd" id="1_anb0t"]
 [ext_resource type="PackedScene" uid="uid://cc5mleg3wmfv8" path="res://scenes/main_menu/main_menu.tscn" id="2_iqjl0"]
-[ext_resource type="Texture2D" uid="uid://jxq4xwcbnuu8" path="res://assets/tree_icons/background_tree.png" id="2_vtso4"]
 [ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_p1tbv"]
 [ext_resource type="Texture2D" uid="uid://dimoxx0pdp1ka" path="res://assets/resources/bet_button/normal.tres" id="4_p1tbv"]
 [ext_resource type="Texture2D" uid="uid://c2ngc00dxl0ey" path="res://assets/resources/bet_button/pressed.tres" id="5_iqjl0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p1tbv"]
+load_path = "res://.godot/imported/background.png-69e10ffbc7d0c056c79f62179ec9d298.ctex"
 
 [sub_resource type="LabelSettings" id="LabelSettings_sqcbo"]
 font = ExtResource("3_p1tbv")
@@ -29,7 +31,7 @@ layer = -1
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=710114847]
 offset_right = 1920.0
 offset_bottom = 1080.0
-texture = ExtResource("2_vtso4")
+texture = SubResource("CompressedTexture2D_p1tbv")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="RichTextLabel" parent="CanvasLayer" unique_id=671098488]
