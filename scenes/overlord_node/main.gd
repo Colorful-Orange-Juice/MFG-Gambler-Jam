@@ -33,7 +33,7 @@ func switch_to_slot() -> void:
 	remove_child(upgrade_menu_node)
 	slot_node = slot.instantiate()
 	add_child(slot_node)
-	clock = slot_node.get_node("GameTimer")
+	clock = slot_node.find_child("GameTimer")
 	if clock:
 		clock.timeout.connect(switch_to_upgrade)
 

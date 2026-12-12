@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bo3ilx83xxxdl" path="res://entities/slot_reel/slot_reel.gd" id="1_esl2c"]
 [ext_resource type="Texture2D" uid="uid://ccp6s0wxkn0jv" path="res://assets/slot_machine/left_line.png" id="2_esl2c"]
 [ext_resource type="Resource" uid="uid://bjkaq3byvgw6d" path="res://assets/resources/upgrades/upgrade_data.tres" id="2_rol4m"]
+[ext_resource type="PackedScene" uid="uid://krsyd2k6xwmj" path="res://entities/reroll_button/reroll_button.tscn" id="3_sclar"]
 [ext_resource type="Texture2D" uid="uid://7g8u20ggex0g" path="res://assets/slot_machine/right_line.png" id="4_rol4m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1t2j"]
@@ -29,6 +30,13 @@ upgrade_data = ExtResource("2_rol4m")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="RerollButton" parent="Layout" unique_id=758839998 instance=ExtResource("3_sclar")]
+layout_mode = 0
+offset_left = 97.0
+offset_top = -111.0
+offset_right = 353.0
+offset_bottom = -15.0
 
 [node name="LeftReelLine" type="NinePatchRect" parent="Layout" unique_id=32032284]
 layout_mode = 0
