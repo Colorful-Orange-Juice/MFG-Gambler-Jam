@@ -4,10 +4,13 @@ class_name slot_machine extends Node2D
 var symbol_data : SymbolData
 
 @onready var scoring = $Scoring
-@onready var reel_collection : CanvasLayer = $ReelCollection
-@onready var bets: CanvasLayer = $Bets
-@onready var lever : SlotLever = $SlotLever
-@onready var clock: GameTimer = $GameTimer
+@onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
+@export var max_reel_scale : float = 0.5
+const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
+
+@onready var bets: HBoxContainer = $Bets/ButtonContainer
+@onready var lever : SlotLever = $CanvasLayer/SlotLever
+@onready var clock: GameTimer = $Timer/GameTimer
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -24,6 +27,9 @@ var BASE_SPIN_TIME : float
 var current_bet : int = 0
 var spin_bet : int = 0
 
+var rng = RandomNumberGenerator.new()
+var weights : Array[int]
+
 func _ready() -> void:
 	BASE_SPIN_TIME = upgrade_data.spin_speed
 	DEBUG_SLOTS = (OS.is_debug_build() and DEBUG_SLOTS)
@@ -33,23 +39,39 @@ func _ready() -> void:
 		print(CurrencyManager.money)
 		print(upgrade_data.properties())
 	
-	# Dynamically find SlotReels so that slot machine can grow
-	for child in reel_collection.get_children():
-		if child is SlotReel and child.visible:
-			reels.append(child)
-			child.spin_finished.connect(_handle_spin_finshed)
-	
-	_init_reel_position()
-	
 	lever.lever_flipped.connect(spin)
 	
+	# Dynamically find SlotReels so that slot machine can grow
+	_init_reels()
 	_set_bet_buttons()
-	
 	_get_autoslot_payout()
+	_init_weights()
 	
 	clock.start()
 
+func _init_reels() -> void:
+	# Create reels and add to scene
+	for i in range(upgrade_data.columns):
+		var reel : SlotReel = SLOT_REEL.instantiate()
+		reel.upgrade_data = upgrade_data
+		reel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		reel.spin_finished.connect(_handle_spin_finshed)
+		reels.append(reel)
+		reel_collection.add_child(reel)
+	
+	# Scale the reels
+	var natural : Vector2 = reels[0].get_natural_size()
+	var available : Vector2 = reel_collection.size
+	var reel_scale : float = minf(available.x / (natural.x * upgrade_data.columns), available.y / natural.y)
+	
+	for reel in reels:
+		reel.apply_scale(reel_scale)
 
+func _init_weights() -> void:
+	for symbol in symbol_data.SYMBOLS:
+		weights.append(symbol.weight)
+		
 ## Spins the slot machine
 func spin() -> void:
 	if current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
@@ -61,6 +83,7 @@ func spin() -> void:
 	_target_grid = _roll_outcome()
 
 	if (DEBUG_SLOTS):
+		print("Transposed Matrix:")
 		print(_transpose_matrix(_target_grid))
 	
 	# Spin each reel
@@ -68,8 +91,7 @@ func spin() -> void:
 		var col_targets : Array[int] = []
 		for row in reels[0].VISIBLE_ROWS:
 			col_targets.append(_target_grid[col][row])
-			
-		reels[col].spin_to(col_targets, 10 + (col * 5), BASE_SPIN_TIME + (col * COL_SPIN_MULT))
+		reels[col].spin_to(col_targets, 10 + (col * 5), BASE_SPIN_TIME + (COL_SPIN_MULT))
 
 func _set_bet_buttons() -> void:
 	for child in bets.get_children():
@@ -81,7 +103,7 @@ func _set_bet_buttons() -> void:
 				child.disable()
 
 func _get_autoslot_payout() -> void:
-	CurrencyManager.add_money(upgrade_data.payout_mul * upgrade_data.autoslot)
+	CurrencyManager.add_money(round(upgrade_data.payout_mul * upgrade_data.autoslot))
 
 ## Sets a targetted outcome
 func _roll_outcome() -> Array[Array]:
@@ -91,7 +113,8 @@ func _roll_outcome() -> Array[Array]:
 	for col in reels.size():
 		var col_ids : Array[int] = []
 		for row in reels[0].VISIBLE_ROWS:
-			col_ids.append(randi_range(0, symbol_data.NUM_SYMBOLS-1))
+			col_ids.append(rng.rand_weighted(weights))
+			pass
 		result.append(col_ids)
 	return result
 
@@ -106,11 +129,12 @@ func _handle_spin_finshed() -> void:
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
 		if (DEBUG_SLOTS):
+			print("Symbol Outcomes")
 			print(symbol_outcome)
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
-			var winnings : int = upgrade_data.payout_mul * spin_bet * score
+			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
@@ -132,11 +156,6 @@ func _get_symbol_outcome() -> Array[Array]:
 	
 	return _transpose_matrix(symbols)
 
-## Initializes position of slot reels
-func _init_reel_position() -> void:
-	for i in reels.size():
-		reels[i].position.x = (i) * reels[i].TILE_SIZE
-
 ## Sets the current bet
 func _on_bet_button_pressed(bet_button : BetButton) -> void:
 	current_bet = bet_button.value
@@ -144,11 +163,14 @@ func _on_bet_button_pressed(bet_button : BetButton) -> void:
 		print(current_bet)
 
 ## Transposes a given matrix
-func _transpose_matrix(matrix) -> Array[Array]:
+func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 	var transposed : Array[Array] = []
-	for c in matrix[0].size():
+	var rows = matrix.size()
+	var cols = matrix[0].size()
+	
+	for c in range(cols):
 		transposed.append([])
-		for r in matrix.size():
+		for r in range(rows):
 			transposed[c].append(matrix[r][c])
 	
 	return transposed

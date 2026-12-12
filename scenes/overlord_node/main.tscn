@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://y7uldpc3an8t"]
 
 [ext_resource type="Script" uid="uid://bkp3xr4yr2nm7" path="res://scenes/overlord_node/main.gd" id="1_icv71"]
-[ext_resource type="PackedScene" uid="uid://bh8q1sjp1jc02" path="res://scenes/upgrade_menu/upgrade_menu.tscn" id="2_s8g6p"]
+[ext_resource type="PackedScene" uid="uid://dyoyuc4povgsa" path="res://scenes/upgrade_menu/upgrade_menu.tscn" id="2_s8g6p"]
 [ext_resource type="PackedScene" uid="uid://dxpte0vin80nm" path="res://scenes/slot_machine/slot_machine.tscn" id="3_nax27"]
 [ext_resource type="PackedScene" uid="uid://bn2dneyhewk66" path="res://scenes/game_over/game_over.tscn" id="4_ln82a"]
 
