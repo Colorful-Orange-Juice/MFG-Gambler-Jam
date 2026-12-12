@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cai21nm1mbpdo" path="res://scenes/main_menu/main_menu.gd" id="1_ob46e"]
 [ext_resource type="Texture2D" uid="uid://nrum4qq47huj" path="res://assets/main_menu/button_animation_main_menu.png" id="2_0ebjn"]
 [ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_uqeha"]
+[ext_resource type="Texture2D" uid="uid://c2qbetbw8m5p7" path="res://assets/main_menu/title.png" id="5_wem23"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ob46e"]
 atlas = ExtResource("2_0ebjn")
@@ -90,6 +91,42 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn3lk"]
+atlas = ExtResource("5_wem23")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ujhu"]
+atlas = ExtResource("5_wem23")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnpsp"]
+atlas = ExtResource("5_wem23")
+region = Rect2(0, 1080, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1gy5"]
+atlas = ExtResource("5_wem23")
+region = Rect2(1920, 1080, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_782x4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn3lk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ujhu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnpsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1gy5")
+}],
+"loop": 1,
+"name": &"title",
+"speed": 5.0
+}]
+
 [node name="MainMenu" type="Node2D" unique_id=1158207947]
 script = ExtResource("1_ob46e")
 
@@ -108,9 +145,9 @@ texture = ExtResource("1_fsom3")
 
 [node name="Play" type="Button" parent="." unique_id=1355065393]
 offset_left = 637.0
-offset_top = 486.0
+offset_top = 554.0
 offset_right = 1312.0
-offset_bottom = 661.0
+offset_bottom = 729.0
 flat = true
 
 [node name="Label" type="Label" parent="Play" unique_id=1563112953]
@@ -118,9 +155,9 @@ modulate = Color(0, 0, 0, 1)
 top_level = true
 layout_mode = 1
 offset_left = 892.0
-offset_top = 536.0
+offset_top = 604.0
 offset_right = 1046.0
-offset_bottom = 624.0
+offset_bottom = 692.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_uqeha")
 theme_override_font_sizes/font_size = 70
@@ -161,3 +198,12 @@ theme_override_font_sizes/font_size = 70
 text = "CREDITS"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=328983282]
+position = Vector2(964, 542)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=813078962]
+position = Vector2(964, 533)
+sprite_frames = SubResource("SpriteFrames_782x4")
+animation = &"title"
+frame_progress = 0.030548768
