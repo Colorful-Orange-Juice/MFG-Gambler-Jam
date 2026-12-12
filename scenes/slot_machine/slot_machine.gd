@@ -114,6 +114,10 @@ func _handle_spin_finshed() -> void:
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+	
+	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
+		await get_tree().create_timer(1.0).timeout
+		clock.timeout.emit()
 
 ## Converts _target_grid into an array of symbols
 func _get_symbol_outcome() -> Array[Array]:
