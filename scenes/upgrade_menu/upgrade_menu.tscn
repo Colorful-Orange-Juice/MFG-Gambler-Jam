@@ -390,6 +390,9 @@ offset_left = -345.0
 offset_bottom = 134.0
 grow_horizontal = 0
 
+[node name="Margin" type="Control" parent="MouseFilter/CanvasLayer/VBoxContainer" unique_id=886378381]
+layout_mode = 2
+
 [node name="MoneyDisplay" parent="MouseFilter/CanvasLayer/VBoxContainer" unique_id=1778548141 instance=ExtResource("3_r76p8")]
 layout_mode = 2
 
