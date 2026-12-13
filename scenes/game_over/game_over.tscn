@@ -29,10 +29,12 @@ next_scene = ExtResource("2_p1tbv")
 layer = -1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=710114847]
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("CompressedTexture2D_p1tbv")
-metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="RichTextLabel" parent="CanvasLayer" unique_id=671098488]
 anchors_preset = 15
