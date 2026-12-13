@@ -22,9 +22,12 @@ const INITIAL_MULT = {
 @export var pattern : UpgradeData.PATTERNS = UpgradeData.PATTERNS.HORIZONTAL
 @export var autoslot : int
 
+var x_center : float
+var y_center : float
+
 func _ready() -> void:
-	for node in next_nodes:
-		_draw_line_to(node)
+	if not x_center and not y_center:
+		call_deferred("_set_center")
 
 func _on_pressed() -> void:
 	if CurrencyManager.spend_money(cost):
@@ -75,14 +78,26 @@ func _apply_upgrade() -> void:
 	if autoslot:
 		data.autoslot = autoslot
 
+func _draw_lines() -> void:
+	for node in next_nodes:
+		_draw_line_to(node)
+
 func _draw_line_to(node : Node) -> void:
 	var line : Line2D = Line2D.new()
-	line.add_point(Vector2.ZERO + size/2)
-	line.add_point((node.global_position-global_position)+node.size/2)
+	line.add_point(_get_icon_center())
+	line.add_point((node.global_position-global_position)+node._get_icon_center())
 	line.z_as_relative = false
 	add_child(line)
 	line.hide()
 	line.default_color = Color.BLACK
+
+func _get_icon_center() -> Vector2:
+	return Vector2(x_center,y_center)
+
+func _set_center() -> void:
+	x_center = size.x/2
+	y_center = icon.get_size().y/2
+	print(name, " ", Vector2(x_center, y_center))
 
 func _increase_max_bet() -> void:
 	match data.max_bet:
