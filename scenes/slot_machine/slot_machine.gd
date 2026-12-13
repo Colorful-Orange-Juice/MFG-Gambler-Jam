@@ -59,9 +59,11 @@ func _ready() -> void:
 	#_init_reroll_buttons()
 	signals_received = reels.size()
 	
-	# Music related signals for speed up near end and reseting 
+	# Music and sfx related signals for speed up near end and reseting 
 	clock.near_end.connect(MusicManager._on_near_end)
 	clock.tree_exiting.connect(MusicManager._on_round_ended)
+	clock.near_end.connect(SfxManager.play_near_end)
+	clock.tree_exiting.connect(SfxManager.play_round_end)
 	clock.start()
 	
 	next_day.pressed.connect(func(): clock.timeout.emit())
@@ -212,6 +214,7 @@ func _handle_spin_finshed() -> void:
 	if (signals_received < reels.size()):
 		return
 		
+
 	SfxManager.stop_spin_loop()
 	
 	var symbol_outcome : Array[Array] = _get_symbol_outcome()
@@ -222,6 +225,7 @@ func _handle_spin_finshed() -> void:
 	
 	var score : int = scoring.get_score(symbol_outcome)
 	if score > 0:
+		SfxManager.play_payout()
 		await _flash_winnings(symbol_outcome)
 		var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 		CurrencyManager.add_money(winnings)
