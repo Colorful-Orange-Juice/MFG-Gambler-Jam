@@ -16,7 +16,6 @@ func run_all(tasks : Array[Callable]) -> void:
 		)
 	
 	await all_tasks_finished
-	return
 
 func _run_and_track_task(task: Callable, on_complete: Callable) -> void:
 	await task.call()
