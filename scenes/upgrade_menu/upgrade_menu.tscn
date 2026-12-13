@@ -427,6 +427,7 @@ flat = true
 cost = 0
 next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1"), NodePath("../AutoSlots1")]
 free_spin = 1
+autoslot = 3
 
 [node name="AutoSlots1" parent="Buttons" unique_id=1445951365 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false

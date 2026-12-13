@@ -24,36 +24,37 @@ const INITIAL_MULT = {
 
 var x_center : float
 var y_center : float
+var reqs_met : bool = false
+var already_bought : bool = false
 
 signal bought
 
 func _ready() -> void:
 	if not x_center and not y_center:
 		call_deferred("_set_center")
-	call_deferred("_update_background")
 	CurrencyManager.money_updated.connect(_update_background)
+	reqs_met = _check_reqs()
+	_update_background()
 
 func _on_pressed() -> void:
-	if CurrencyManager.spend_money(cost):
-		_apply_upgrade()
-		_reveal_next()
+	if CurrencyManager.money >= cost:
 		bought.emit()
+		already_bought = true
+		_apply_upgrade()
+		CurrencyManager.spend_money(cost)
+		_reveal_next()
 
 func _reveal_next() -> void:
 	disabled = true
 	add_theme_color_override("icon_disabled_color",Color.WHITE)
 	for node in next_nodes:
 		node.show()
-		var req_count : int = 0
-		if node.requirements:
-			for req in node.requirements:
-				if req.disabled == true and req.visible:
-					req_count+=1
-		if req_count == len(node.requirements):
-			node.disabled = false
-		else:
+		node.reqs_met = node._check_reqs()
+		node.disabled = not node.reqs_met
+		if not node.reqs_met:
 			node.add_theme_color_override("icon_disabled_color",Color(0.49, 0.49, 0.49))
-	
+		node._update_background()
+		
 	for child in get_children():
 		child.show()
 
@@ -104,12 +105,16 @@ func _set_center() -> void:
 	y_center = icon.get_size().y/2
 
 func _update_background(_money : int = 0) -> void:
-	if CurrencyManager.money >= cost:
-		print(name, " can buy")
-		icon.region.position.y = 193
+	if (CurrencyManager.money >= cost and reqs_met) or already_bought:
+		icon.region.position.y = 193 # blue
 		return
-	icon.region.position.y = 0
-	print(name, " cant buy", CurrencyManager.money, " cost:", cost)
+	icon.region.position.y = 0	#red
+
+func _check_reqs() -> bool:
+	for req in requirements:
+		if not req.already_bought:
+			return false
+	return true
 
 func _increase_max_bet() -> void:
 	match data.max_bet:
