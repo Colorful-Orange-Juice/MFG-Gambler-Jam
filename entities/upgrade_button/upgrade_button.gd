@@ -97,7 +97,6 @@ func _get_icon_center() -> Vector2:
 func _set_center() -> void:
 	x_center = size.x/2
 	y_center = icon.get_size().y/2
-	print(name, " ", Vector2(x_center, y_center))
 
 func _increase_max_bet() -> void:
 	match data.max_bet:
