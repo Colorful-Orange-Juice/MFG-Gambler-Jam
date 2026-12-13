@@ -7,6 +7,7 @@ var playback:AudioStreamPlaybackPolyphonic
 @onready var lever_pull_1_sfx: AudioStreamPlayer = $LeverPull1Sfx
 @onready var lever_pull_2_sfx: AudioStreamPlayer = $LeverPull2Sfx
 @onready var spin_loop_sfx: AudioStreamPlayer = $SpinLoopSfx
+@onready var lever_full_sfx: AudioStreamPlayer = $LeverFullSfx
 
 ## Volume constants
 # ex: const IMPACT_VOLUME: float = -11.0
@@ -95,6 +96,10 @@ func play_lever_pull_1() -> void:
 
 func play_lever_pull_2() -> void:
 	lever_pull_2_sfx.play()
+
+# Spacebar specific (grab + pull)
+func play_lever_full() -> void:
+	lever_full_sfx.play()
 
 ## Slot spin loop (called by SlotMachine)
 func play_spin_loop() -> void:
