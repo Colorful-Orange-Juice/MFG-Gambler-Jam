@@ -11,15 +11,17 @@ script = ExtResource("1_vmu13")
 
 [node name="LeverGrabSfx" type="AudioStreamPlayer" parent="." unique_id=951700535]
 stream = ExtResource("2_oko6k")
-volume_db = 3.0
+volume_db = 1.0
 bus = &"Sfx"
 
 [node name="LeverPull1Sfx" type="AudioStreamPlayer" parent="." unique_id=1680108428]
 stream = ExtResource("3_7xywy")
+volume_db = -1.0
 bus = &"Sfx"
 
 [node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]
 stream = ExtResource("4_u1jee")
+volume_db = -2.0
 bus = &"Sfx"
 
 [node name="SpinLoopSfx" type="AudioStreamPlayer" parent="." unique_id=642992902]

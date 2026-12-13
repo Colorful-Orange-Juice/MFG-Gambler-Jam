@@ -129,7 +129,7 @@ func _on_node_added(node: Node) -> void:
 func _play_clicked(sfx_name: StringName) -> void:
 	var sfx: Array = SFX.get(sfx_name)
 	if sfx:
-		playback.play_stream(sfx[0], 0, sfx[1], sfx[2], AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
+		playback.play_stream(sfx[0], 0, sfx[1], sfx[2], AudioServer.PLAYBACK_TYPE_STREAM, SFX_BUS)
 
 ## Checks specific button groups and returns click sfx StringName to overwrite default
 ## StringName used for SFX dict lookup, else default
