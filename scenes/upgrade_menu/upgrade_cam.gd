@@ -1,6 +1,6 @@
 extends Camera2D
 
-const ZOOM_MIN : float = 0.2
+const ZOOM_MIN : float = 0.4
 const ZOOM_MAX : float = 1
 const ZOOM_BUCKETS : int = 16
 var ZOOM_SCALE : float

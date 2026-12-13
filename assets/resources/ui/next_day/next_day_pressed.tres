@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dyf0xopf3alry"]
+
+[ext_resource type="Texture2D" uid="uid://gulqhqxtk5sa" path="res://assets/buttons/nextdaybutton.png" id="1_m518f"]
+
+[resource]
+atlas = ExtResource("1_m518f")
+region = Rect2(29, 37, 517, 169)
