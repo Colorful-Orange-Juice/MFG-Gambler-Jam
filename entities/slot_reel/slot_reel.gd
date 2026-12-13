@@ -13,6 +13,11 @@ var VISIBLE_ROWS: int
 
 const SYMBOL_SCENE = preload("res://entities/symbol/symbol.tscn")
 @export var upgrade_data : UpgradeData
+# Moves symbols right without moving the dividers
+@export var symbol_nudge_x : float = 20.0
+# Screen pixels between the top of the reel window and the bottom of the reroll button.
+@export var reroll_gap : float = 2.0
+@export var reroll_scale : float = 1.5
 
 ## List of symbols in the scene (1 non-visible + 3 visible)
 var _symbols: Array[Symbol] = []
@@ -122,6 +127,54 @@ func get_natural_size() -> Vector2:
 	return Vector2(right_line.position.x + right_line.size.x, 
 					upgrade_data.rows * TILE_SIZE)
 
-func apply_scale(s: float) -> void:
+# fits real inside the column of 'slot' screen pixels
+func layout_column(slot : Vector2, s : float, left : bool, right : bool, half_gap : float) -> void:
+	custom_minimum_size = slot
+	_layout_contents(slot, s)
+	
+	# Edges of the column, converted into Layout's unscaled coordinates
+	var column := Rect2(-layout_node.position / s, slot / s)
+	
+	_layout_dividers(column, left, right, half_gap)
+	_layout_reroll_button(column.position.y, s)
+
+# scales the reel and centers symbols in the column
+func _layout_contents(slot : Vector2, s : float) -> void:
+	var center_x : float = (right_line.position.x + right_line.size.x) / 2.0
+	var symbols_center := Vector2(center_x - symbol_nudge_x, upgrade_data.rows * TILE_SIZE / 2.0)
+	
 	layout_node.scale = Vector2(s, s)
-	custom_minimum_size = get_natural_size() * s
+	layout_node.position = slot / 2.0 - symbols_center * s
+
+# puts dividers on the column edges
+func _layout_dividers(column : Rect2, left : bool, right : bool, half_gap : float) -> void:
+	left_line.visible = left
+	right_line.visible = right
+	
+	for line in [left_line, right_line]:
+		line.position.y = column.position.y
+		line.size.y = column.size.y
+	
+	left_line.position.x = column.position.x - half_gap - left_line.size.x / 2.0
+	right_line.position.x = column.end.x + half_gap - right_line.size.x / 2.0
+	
+# Scales the button from its bottom center and places it above the window
+func _layout_reroll_button(window_top : float, s : float) -> void:
+	reroll_button.pivot_offset = Vector2(reroll_button.size.x / 2.0, reroll_button.size.y)
+	reroll_button.scale = Vector2(reroll_scale, reroll_scale)
+	reroll_button.position.y = window_top - reroll_button.size.y - reroll_gap / s
+	
+func set_dividers(left : bool, right : bool, half_gap : float) -> void:
+	var width : float = get_natural_size().x  # read before moving right_line
+	left_line.visible = left
+	right_line.visible = right
+	
+	if left:
+		left_line.position.x = -half_gap - left_line.size.x / 2.0
+	if right:
+		right_line.position.x = width + half_gap - right_line.size.x / 2.0
+
+func get_symbols() -> Array[Symbol]:
+	var res = _symbols.duplicate()
+	res.sort_custom(func(a, b): return a.position.y < b.position.y)
+	return res.slice(1, res.size())

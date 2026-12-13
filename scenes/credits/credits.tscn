@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://c75r5qky356t8"]
+
+[ext_resource type="Script" uid="uid://rjrn0w65ufko" path="res://scenes/credits/credits.gd" id="1_dr3ri"]
+[ext_resource type="Texture2D" uid="uid://cpcomtf1divbe" path="res://assets/slot_machine/background.png" id="2_8n0nl"]
+[ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_c8xcy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8n0nl"]
+font = ExtResource("3_c8xcy")
+font_size = 48
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Credits" type="Control" unique_id=1508177915]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dr3ri")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2068755565]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_8n0nl")
+
+[node name="CreditText" type="RichTextLabel" parent="." unique_id=918900640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 1283.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 15
+theme_override_fonts/normal_font = ExtResource("3_c8xcy")
+theme_override_fonts/bold_font = ExtResource("3_c8xcy")
+theme_override_font_sizes/normal_font_size = 48
+theme_override_font_sizes/bold_font_size = 72
+bbcode_enabled = true
+text = "
+
+
+
+
+
+
+
+Thanks for playing our game, Lever Up! Please consider leaving some feedback on our Itch page and check out some of our other games.
+
+
+
+
+
+
+
+
+
+
+
+[b]Programmers[/b]
+Ozcar Cayetano
+Jonathan Dees
+Connor Villanueva
+Jesus Ramirez
+
+[b]Art[/b]
+Abeyah Calpatura
+
+[b]Shader[/b]
+2D Shine Highlight by u/CowThing
+
+[b]Audio Engineering & Music[/b]
+Elijah Villanueva
+
+[b]Sound Effects & Music Assets[/b]
+Pixabay Sound Library under Free Use
+16-Bit Game Station Soundfont
+Essential UI SFX by Willosuna
+
+[b]Font[/b]
+n Ndahneyo by wepfont"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitLabel" type="Label" parent="." unique_id=1550527625]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.009375
+anchor_top = 0.9398148
+anchor_right = 0.38958332
+anchor_bottom = 0.9851852
+offset_right = -190.0
+text = "Press Esc or Enter to continue"
+label_settings = SubResource("LabelSettings_8n0nl")
+metadata/_edit_use_anchors_ = true
