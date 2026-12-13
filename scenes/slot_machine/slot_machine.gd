@@ -94,11 +94,14 @@ func spin() -> void:
 	if signals_received < reels.size() or current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
 		lever.handle_spins_finished()
 		return
-	SfxManager.play_lever_pull_2()
 	spin_bet = current_bet
 	
 	signals_received = 0
 	_target_grid = _roll_outcome()
+	
+	# play related sfx
+	SfxManager.play_lever_pull_2()
+	SfxManager.play_spin_loop()
 
 	if (DEBUG_SLOTS):
 		print("Transposed Matrix:")
@@ -136,6 +139,7 @@ func reroll_column(col : int) -> void:
 	_target_grid[col] = col_targets
 	
 	signals_received = reels.size() - 1
+	SfxManager.play_spin_loop()
 	reels[col].spin_to(col_targets, 10, BASE_SPIN_TIME)
 
 func _get_autoslot_payout() -> void:
@@ -161,6 +165,7 @@ func _handle_spin_finshed() -> void:
 	
 	if (signals_received >= reels.size()):
 		lever.handle_spins_finished()
+		SfxManager.stop_spin_loop()
 		
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
@@ -215,3 +220,7 @@ func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 			transposed[c].append(matrix[r][c])
 	
 	return transposed
+
+func _exit_tree() -> void:
+	## Stops the loop if the round ends while a reel is still spinning
+	SfxManager.stop_spin_loop()
