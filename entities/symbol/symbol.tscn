@@ -3,9 +3,32 @@
 [ext_resource type="Script" uid="uid://dhpenxbjolcjq" path="res://entities/symbol/symbol.gd" id="1_mlcjr"]
 [ext_resource type="Texture2D" uid="uid://85ba7rlmsgbo" path="res://assets/resources/symbols/icons/cat.tres" id="2_e1ixu"]
 
+[sub_resource type="Shader" id="Shader_e1ixu"]
+code = "shader_type canvas_item;
+
+uniform vec4 shine_color : source_color = vec4(255, 242, 166, 200);
+uniform float shine_speed : hint_range(0.0, 10.0, 0.1) = 1.0;
+uniform float shine_size : hint_range(0.01, 1.0, 0.01) = 0.01;
+uniform float progress : hint_range(0.01, 1.0, 0.05) = 0.0;
+
+void fragment() {
+	COLOR = texture(TEXTURE, UV);
+	float shine = step(1.0 - shine_size * 0.5, 0.5 + 0.5 * sin(UV.x - UV.y + progress * shine_speed));
+	COLOR.rgb = mix(COLOR.rgb, shine_color.rgb, shine * shine_color.a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4od70"]
+resource_local_to_scene = true
+shader = SubResource("Shader_e1ixu")
+shader_parameter/shine_color = Color(1, 0.9490196, 0.6509804, 0.78431374)
+shader_parameter/shine_speed = 2.500000037253
+shader_parameter/shine_size = 0.01
+shader_parameter/progress = 0.16000000201166
+
 [node name="Symbol" type="Node2D" unique_id=879093182]
 script = ExtResource("1_mlcjr")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1531545045]
+material = SubResource("ShaderMaterial_4od70")
 texture = ExtResource("2_e1ixu")
 centered = false
