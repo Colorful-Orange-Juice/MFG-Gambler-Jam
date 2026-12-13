@@ -15,7 +15,6 @@ bus = &"Sfx"
 
 [node name="LeverPull1Sfx" type="AudioStreamPlayer" parent="." unique_id=1680108428]
 stream = ExtResource("3_7xywy")
-volume_db = 1.0
 bus = &"Sfx"
 
 [node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]

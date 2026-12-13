@@ -86,8 +86,6 @@ func play_lever_pull_1() -> void:
 	lever_pull_1_sfx.play()
 
 func play_lever_pull_2() -> void:
-	# second half takes over from the first so a fast pull doesn't stack sfx
-	lever_pull_1_sfx.stop()
 	lever_pull_2_sfx.play()
 
 ## Poly example

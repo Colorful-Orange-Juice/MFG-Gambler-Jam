@@ -5,7 +5,7 @@ class_name SlotLever extends Node2D
 @export var return_speed : int = 500
 @export_range(0.0, 1.0, 0.01) var flip_threshold : float = 0.9
 ## How far of pull for sfx
-@export_range(0.0, 1.0, 0.01) var pull_sfx_start : float = 0.20
+@export_range(0.0, 1.0, 0.01) var pull_sfx_start : float = 0.5
 
 var y_min : float
 var y_max : float
