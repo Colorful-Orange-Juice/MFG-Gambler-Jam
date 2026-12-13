@@ -14,11 +14,14 @@ var lever : SlotLever
 
 var days : int = 0
 
+var init_upgrade_data : Dictionary
+
 func _ready() -> void:
 	upgrade_menu_node = upgrade_menu.instantiate()
 	slot_node = slot.instantiate()
 	game_over_node = game_over.instantiate()
 	add_child(slot_node)
+	init_upgrade_data = (slot_node as SlotMachine).upgrade_data.properties()
 	clock = slot_node.find_child("GameTimer")
 	lever = slot_node.find_child("SlotLever")
 	if clock:
@@ -52,5 +55,6 @@ func _day_complete() -> bool:
 	return true
 
 func _game_over() -> void:
+	slot_node.upgrade_data.replace_upgrades(init_upgrade_data)
 	add_child(game_over_node)
 	game_over_node.set_stats(debt, days)

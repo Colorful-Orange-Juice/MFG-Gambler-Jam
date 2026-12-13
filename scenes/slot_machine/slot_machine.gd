@@ -1,4 +1,4 @@
-class_name slot_machine extends Node2D
+class_name SlotMachine extends Node2D
 
 @export var upgrade_data : UpgradeData
 var symbol_data : SymbolData

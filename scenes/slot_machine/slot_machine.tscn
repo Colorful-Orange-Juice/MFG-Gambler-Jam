@@ -124,4 +124,3 @@ grow_vertical = 1
 offset_top = 1.0
 offset_bottom = 1.0
 scale = Vector2(0.8, 0.8)
-TIMER_LENGTH = 10
