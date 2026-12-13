@@ -198,8 +198,6 @@ func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
-		lever.handle_spins_finished()
-		
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
 		if (DEBUG_SLOTS):
@@ -208,10 +206,14 @@ func _handle_spin_finshed() -> void:
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
+			await _flash_winnings(symbol_outcome)
 			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+		
+		# Give functinality back to lever
+		lever.handle_spins_finished()
 	
 	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
 		await get_tree().create_timer(1.0).timeout
@@ -221,13 +223,9 @@ func _handle_spin_finshed() -> void:
 func _get_symbol_outcome() -> Array[Array]:
 	var symbols : Array[Array] = []
 	
-	for col in _target_grid.size():
-		symbols.append([])
-		for row in _target_grid[0].size():
-			var sym : Symbol = Symbol.new()
-			sym.set_to(_target_grid[col][row], false)
-			symbols[col].append(sym)
-	
+	for reel in reels:
+		symbols.append(reel.get_symbols())
+
 	return _transpose_matrix(symbols)
 
 ## Shows a reroll button under every reel, or hides them all
@@ -253,3 +251,12 @@ func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 			transposed[c].append(matrix[r][c])
 	
 	return transposed
+
+func _flash_winnings(symbols: Array[Array]) -> void:
+	var tasks : Array[Callable] = []
+	
+	for r in symbols:
+		for symbol in r:
+			tasks.append(symbol.flash)
+			
+	await RunTasks.run_all(tasks)

@@ -173,3 +173,8 @@ func set_dividers(left : bool, right : bool, half_gap : float) -> void:
 		left_line.position.x = -half_gap - left_line.size.x / 2.0
 	if right:
 		right_line.position.x = width + half_gap - right_line.size.x / 2.0
+
+func get_symbols() -> Array[Symbol]:
+	var res = _symbols.duplicate()
+	res.sort_custom(func(a, b): return a.position.y < b.position.y)
+	return res.slice(1, res.size())
