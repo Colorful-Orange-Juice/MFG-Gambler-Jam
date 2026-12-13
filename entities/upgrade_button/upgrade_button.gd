@@ -5,6 +5,9 @@ const INITIAL_MULT = {
 	UpgradeData.PATTERNS.W: 5
 }
 
+# name, cost, desc
+const F_STR : String = "[b][u]%s[/u]\n\nCosts: [color=green]$%d[/color][/b]\n\n%s"
+
 @export var data : Resource
 @export var cost : int
 @export var next_nodes : Array[UpgradeButton]
@@ -19,13 +22,15 @@ const INITIAL_MULT = {
 @export var free_spin : int
 @export var reroll_col : int
 @export var swap : bool
-@export var pattern : UpgradeData.PATTERNS = UpgradeData.PATTERNS.HORIZONTAL
+@export var pattern : UpgradeData.PATTERNS = UpgradeData.PATTERNS.NONE
 @export var autoslot : int
 
 var x_center : float
 var y_center : float
 var reqs_met : bool = false
 var already_bought : bool = false
+
+var tooltip_desc : String = ''
 
 signal bought
 
@@ -35,6 +40,7 @@ func _ready() -> void:
 	CurrencyManager.money_updated.connect(_update_background)
 	reqs_met = _check_reqs()
 	_update_background()
+	_set_tooltip()
 
 func _on_pressed() -> void:
 	if CurrencyManager.money >= cost:
@@ -71,10 +77,6 @@ func _apply_upgrade() -> void:
 		_increase_max_bet()
 	if free_spin:
 		CurrencyManager.add_free_spins(free_spin)
-	if reroll_col:
-		data.reroll_level += reroll_col
-	if swap:
-		data.symbol_swap = true
 	if pattern:
 		if INITIAL_MULT.has(pattern) and \
 		   data.pattern_tiers[pattern] == 0:
@@ -130,3 +132,27 @@ func _increase_max_bet() -> void:
 			data.max_bet = 11
 		_: 
 			push_warning("Max Bet Already 11")
+
+func _set_tooltip() -> void:
+	if spin_speed:
+		tooltip_desc += "Increases Reel Spin Speed\n"
+	if col_inc:
+		tooltip_desc += "Increases the Number of Rows and Columns by %d\n" % col_inc
+	if payout_inc:
+		tooltip_desc += "Increases Base Mutliplier by %0.2f\n" % payout_inc
+	if bet_unlock:
+		tooltip_desc += tooltip_text + "\n"
+	if pattern:
+		tooltip_desc += tooltip_text + "\n"
+	if autoslot:
+		tooltip_desc += "Upgrades Your Auto Slot Payout to %d\n" % autoslot
+	if free_spin:
+		tooltip_desc += "\n[color=gold]Awards 1 Free Spin[/color]\n"
+
+func _make_custom_tooltip(for_text: String) -> Object:
+	var tt = preload("res://entities/tooltip/tooltip.tscn").instantiate()
+	const STYLEBOX = preload("res://assets/resources/ui/tooltip/tooltip_panel_stylebox.tres")
+	var tt_str = F_STR % [text, cost, tooltip_desc]
+	tt.get_node("RichTextLabel").text = tt_str
+	theme.set_stylebox("panel","TooltipPanel",STYLEBOX)
+	return tt

@@ -406,8 +406,8 @@ offset_top = -3.0
 offset_right = 222.0
 offset_bottom = 337.0
 tooltip_text = "This One is on the House!
-Upgrades Your Auto Slot Payout to 3
-Awards 1 Free Spin"
+
+Upgrades Your Auto Slot Payout to 3"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -596,8 +596,7 @@ offset_left = 1006.0
 offset_top = 915.0
 offset_right = 1353.0
 offset_bottom = 1255.0
-tooltip_text = "Upgrades Diagonal Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Diagonal Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -638,8 +637,7 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Vertical +
-"
+text = "Vertical +"
 icon = SubResource("AtlasTexture_6ii24")
 flat = true
 next_nodes = [NodePath("../Vert2")]
@@ -679,8 +677,7 @@ offset_left = -69.0
 offset_top = -1324.0
 offset_right = 261.0
 offset_bottom = -984.0
-tooltip_text = "Upgrades Vertical Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Vertical Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -724,6 +721,7 @@ text = "Horizontal +"
 icon = SubResource("AtlasTexture_rh688")
 flat = true
 next_nodes = [NodePath("../Hori2")]
+pattern = 1
 
 [node name="Hori2" parent="Buttons" unique_id=429761716 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -749,6 +747,7 @@ icon = SubResource("AtlasTexture_yjni7")
 flat = true
 cost = 22
 next_nodes = [NodePath("../Hori3")]
+pattern = 1
 
 [node name="Hori3" parent="Buttons" unique_id=448077733 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -756,8 +755,7 @@ layout_mode = 0
 offset_left = 1628.0
 offset_right = 2021.0
 offset_bottom = 339.0
-tooltip_text = "Upgrades Horizontal Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Horizontal Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -776,6 +774,7 @@ flat = true
 cost = 44
 next_nodes = [NodePath("../AllMult4")]
 free_spin = 1
+pattern = 1
 
 [node name="Speed1" parent="Buttons" unique_id=1881857799 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -784,8 +783,7 @@ offset_left = -400.0
 offset_top = -293.0
 offset_right = -185.0
 offset_bottom = 47.0
-tooltip_text = "Increases Reel Spin Speed
-Awards 1 Free Spin"
+tooltip_text = "Increases Reel Spin Speed"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1055,8 +1053,7 @@ offset_left = -3400.0
 offset_top = -3293.0
 offset_right = -2851.0
 offset_bottom = -2953.0
-tooltip_text = "Increases Reel Spin Speed
-Awards 11 Free Spins"
+tooltip_text = "Increases Reel Spin Speed"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1385,8 +1382,7 @@ offset_left = -1272.0
 offset_top = 1636.0
 offset_right = -838.0
 offset_bottom = 1976.0
-tooltip_text = "Unlocks the M / W Patterns for Scoring with a Base Multiplier of 5
-Awards 1 Free Spin"
+tooltip_text = "Unlocks the M / W Patterns for Scoring with a Base Multiplier of 5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1549,8 +1545,7 @@ offset_left = -620.0
 offset_top = 1259.0
 offset_right = -202.0
 offset_bottom = 1623.0
-tooltip_text = "Unlocks the V / Ʌ Patterns for Scoring with a Base Multiplier of 4
-Awards 1 Free Spin"
+tooltip_text = "Unlocks the V / Ʌ Patterns for Scoring with a Base Multiplier of 4"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1591,7 +1586,7 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Ʌ  / V Pattern ++"
+text = "Ʌ / V Pattern ++"
 icon = SubResource("AtlasTexture_6j2yn")
 flat = true
 cost = 66
@@ -1713,8 +1708,7 @@ offset_left = -1821.0
 offset_top = 3957.0
 offset_right = -1481.0
 offset_bottom = 4297.0
-tooltip_text = "Increases Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increases Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1742,8 +1736,7 @@ offset_left = -1469.0
 offset_top = 4573.0
 offset_right = -1129.0
 offset_bottom = 4913.0
-tooltip_text = "Increases Base Mutliplier by 1.75
-Awards 3 Free Spins"
+tooltip_text = "Increases Base Mutliplier by 1.75"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1771,8 +1764,7 @@ offset_left = -1125.0
 offset_top = 3957.0
 offset_right = -785.0
 offset_bottom = 4297.0
-tooltip_text = "Increase Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increase Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1854,8 +1846,7 @@ offset_left = 1947.0
 offset_top = 712.0
 offset_right = 2168.0
 offset_bottom = 1052.0
-tooltip_text = "Increase Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increase Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1974,8 +1965,7 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Payout x1.75
-"
+text = "Payout x1.75"
 icon = SubResource("AtlasTexture_o5isx")
 flat = true
 cost = 4444
@@ -2122,8 +2112,7 @@ offset_left = 1713.0
 offset_top = -1621.0
 offset_right = 1910.0
 offset_bottom = -1281.0
-tooltip_text = "Unlocks the Ability to Bet with 11 Money
-Awards 5 Free Spins"
+tooltip_text = "Unlocks the Ability to Bet with 11 Money"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)

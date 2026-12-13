@@ -1,6 +1,7 @@
 class_name UpgradeData extends Resource
 
 enum PATTERNS {
+	NONE = 0,
 	HORIZONTAL = 1,
 	VERTICAL = 2,
 	DIAGONAL = 3,
