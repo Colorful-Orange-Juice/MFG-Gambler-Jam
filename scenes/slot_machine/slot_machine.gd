@@ -94,6 +94,7 @@ func spin() -> void:
 	if signals_received < reels.size() or current_bet == 0 or not CurrencyManager.pay_for_spin(current_bet):
 		lever.handle_spins_finished()
 		return
+	SfxManager.play_lever_pull_2()
 	spin_bet = current_bet
 	
 	signals_received = 0

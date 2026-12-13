@@ -4,12 +4,17 @@ class_name SlotLever extends Node2D
 @onready var base: Sprite2D = $Base
 @export var return_speed : int = 500
 @export_range(0.0, 1.0, 0.01) var flip_threshold : float = 0.9
+## How far of pull for sfx
+@export_range(0.0, 1.0, 0.01) var pull_sfx_start : float = 0.20
 
 var y_min : float
 var y_max : float
 var is_held : bool = false
 
 var _is_spinning : bool = false
+
+## Pull sound state this grab: 0 not played, 1 pull played
+var _pull_stage : int = 0
 
 signal lever_flipped
 
@@ -31,12 +36,16 @@ func _input(event: InputEvent) -> void:
 		is_held = event.pressed
 		if not is_held:
 			_on_lever_button_down()
+		else:
+			_pull_stage = 0
+			SfxManager.play_lever_grab()
 	elif event is InputEventMouseMotion:
 		if not is_held:
 			return
 		if event.global_position.y < y_min or event.global_position.y > y_max:
 			return
 		knob.global_position.y = event.global_position.y
+		_update_pull_sfx()
 
 func _mouse_in_knob(mouse_pos : Vector2) -> bool:
 	var x_offset : float = knob.texture.region.size.x / 2
@@ -62,3 +71,10 @@ func _on_lever_button_down() -> void:
 
 func handle_spins_finished() -> void:
 	_is_spinning = false
+
+## Plays the pull sound once per grab as the knob starts moving
+func _update_pull_sfx() -> void:
+	var progress : float = (knob.global_position.y - y_min) / (y_max - y_min)
+	if _pull_stage < 1 and progress >= pull_sfx_start:
+		_pull_stage = 1
+		SfxManager.play_lever_pull_1()

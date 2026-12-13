@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://dqs84r24xqowh"]
 
 [ext_resource type="Script" uid="uid://cjb0utre2j374" path="res://globals/sfx_manager.gd" id="1_vmu13"]
+[ext_resource type="AudioStream" uid="uid://mmvo7xpjs6rx" path="res://assets/audio/sfx/lever_grab.ogg" id="2_oko6k"]
+[ext_resource type="AudioStream" uid="uid://x6gheqc7lcqq" path="res://assets/audio/sfx/lever_pull_1.ogg" id="3_7xywy"]
+[ext_resource type="AudioStream" uid="uid://dgn5oflvawelp" path="res://assets/audio/sfx/lever_pull_2.ogg" id="4_u1jee"]
 
 [node name="SfxManager" type="Node2D" unique_id=232083395]
 script = ExtResource("1_vmu13")
 
 [node name="LeverGrabSfx" type="AudioStreamPlayer" parent="." unique_id=951700535]
+stream = ExtResource("2_oko6k")
+volume_db = 3.0
+bus = &"Sfx"
 
 [node name="LeverPull1Sfx" type="AudioStreamPlayer" parent="." unique_id=1680108428]
+stream = ExtResource("3_7xywy")
+volume_db = 1.0
+bus = &"Sfx"
 
 [node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]
+stream = ExtResource("4_u1jee")
+bus = &"Sfx"
