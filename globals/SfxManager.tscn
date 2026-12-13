@@ -6,13 +6,15 @@
 [ext_resource type="AudioStream" uid="uid://dgn5oflvawelp" path="res://assets/audio/sfx/lever_pull_2.ogg" id="4_u1jee"]
 [ext_resource type="AudioStream" uid="uid://gq1y77107yu7" path="res://assets/audio/sfx/slot_roll.ogg" id="5_7xywy"]
 [ext_resource type="AudioStream" uid="uid://cpj710x0ct1ti" path="res://assets/audio/sfx/lever_full.ogg" id="5_u1jee"]
+[ext_resource type="AudioStream" uid="uid://cya88w54y4mxr" path="res://assets/audio/sfx/pitch_transition.ogg" id="7_gxiqx"]
+[ext_resource type="AudioStream" uid="uid://djno5ieyqultj" path="res://assets/audio/sfx/round_end.ogg" id="8_x20va"]
+[ext_resource type="AudioStream" uid="uid://bsjh8t4xo3fvh" path="res://assets/audio/sfx/payout.ogg" id="9_x20va"]
 
 [node name="SfxManager" type="Node2D" unique_id=232083395]
 script = ExtResource("1_vmu13")
 
 [node name="LeverGrabSfx" type="AudioStreamPlayer" parent="." unique_id=951700535]
 stream = ExtResource("2_oko6k")
-volume_db = 1.0
 bus = &"Sfx"
 
 [node name="LeverPull1Sfx" type="AudioStreamPlayer" parent="." unique_id=1680108428]
@@ -22,15 +24,30 @@ bus = &"Sfx"
 
 [node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]
 stream = ExtResource("4_u1jee")
-volume_db = -2.0
+volume_db = -2.5
 bus = &"Sfx"
 
 [node name="LeverFullSfx" type="AudioStreamPlayer" parent="." unique_id=143179095]
 stream = ExtResource("5_u1jee")
-volume_db = -5.474
+volume_db = -4.5
 bus = &"Sfx"
 
 [node name="SpinLoopSfx" type="AudioStreamPlayer" parent="." unique_id=642992902]
 stream = ExtResource("5_7xywy")
-volume_db = 1.0
+volume_db = 0.4
+bus = &"Sfx"
+
+[node name="NearEndSfx" type="AudioStreamPlayer" parent="." unique_id=92266189]
+stream = ExtResource("7_gxiqx")
+volume_db = -4.2
+bus = &"Sfx"
+
+[node name="RoundEndSfx" type="AudioStreamPlayer" parent="." unique_id=2008211477]
+stream = ExtResource("8_x20va")
+volume_db = -6.0
+bus = &"Sfx"
+
+[node name="PayoutSfx" type="AudioStreamPlayer" parent="." unique_id=915865253]
+stream = ExtResource("9_x20va")
+volume_db = -1.0
 bus = &"Sfx"

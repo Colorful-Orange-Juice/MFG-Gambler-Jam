@@ -11,6 +11,7 @@ var symbol_data : SymbolData
 const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 
 @onready var bets: HBoxContainer = $Bets/ButtonContainer
+@onready var next_day = $Timer/NextDay
 @onready var lever : SlotLever = $CanvasLayer/SlotLever
 @onready var clock: GameTimer = $Timer/GameTimer
 
@@ -55,12 +56,17 @@ func _ready() -> void:
 	_init_weights()
 	
 	# Set reroll properties after spawning reels
-	_init_reroll_buttons()
+	#_init_reroll_buttons()
+	signals_received = reels.size()
 	
-	# Music related signals for speed up near end and reseting 
+	# Music and sfx related signals for speed up near end and reseting 
 	clock.near_end.connect(MusicManager._on_near_end)
 	clock.tree_exiting.connect(MusicManager._on_round_ended)
+	clock.near_end.connect(SfxManager.play_near_end)
+	clock.tree_exiting.connect(SfxManager.play_round_end)
 	clock.start()
+	
+	next_day.pressed.connect(func(): clock.timeout.emit())
 
 func _input(event : InputEvent) -> void:
 	if not event is InputEventKey or event.is_echo():
@@ -205,26 +211,30 @@ func _roll_outcome() -> Array[Array]:
 func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
-	if (signals_received >= reels.size()):
-		SfxManager.stop_spin_loop()
-		var symbol_outcome : Array[Array] = _get_symbol_outcome()
+	if (signals_received < reels.size()):
+		return
 		
-		if (DEBUG_SLOTS):
-			print("Symbol Outcomes")
-			print(symbol_outcome)
-		
-		var score : int = scoring.get_score(symbol_outcome)
-		if score > 0:
-			await _flash_winnings(symbol_outcome)
-			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
-			CurrencyManager.add_money(winnings)
-			if (DEBUG_SLOTS):
-				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
-		
-		# Give functinality back to lever
-		lever.handle_spins_finished()
+
+	SfxManager.stop_spin_loop()
 	
-	await get_tree().process_frame
+	var symbol_outcome : Array[Array] = _get_symbol_outcome()
+	
+	if (DEBUG_SLOTS):
+		print("Symbol Outcomes")
+		print(symbol_outcome)
+	
+	var score : int = scoring.get_score(symbol_outcome)
+	if score > 0:
+		SfxManager.play_payout()
+		await _flash_winnings(symbol_outcome)
+		var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
+		CurrencyManager.add_money(winnings)
+		if (DEBUG_SLOTS):
+			print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+	
+	# Give functinality back to lever
+	lever.handle_spins_finished()
+
 	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
 		await get_tree().create_timer(1.0).timeout
 		clock.timeout.emit()

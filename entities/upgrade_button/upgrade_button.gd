@@ -52,6 +52,11 @@ func _on_pressed() -> void:
 		_reveal_next()
 		_set_tooltip()
 
+## Handle disabled clicks
+func _gui_input(event: InputEvent) -> void:
+	if disabled and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		SfxManager.play_error()
+
 func _reveal_next() -> void:
 	disabled = true
 	add_theme_color_override("icon_disabled_color",Color.WHITE)
