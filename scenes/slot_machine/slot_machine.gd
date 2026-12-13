@@ -11,6 +11,7 @@ var symbol_data : SymbolData
 const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 
 @onready var bets: HBoxContainer = $Bets/ButtonContainer
+@onready var next_day = $Timer/NextDay
 @onready var lever : SlotLever = $CanvasLayer/SlotLever
 @onready var clock: GameTimer = $Timer/GameTimer
 
@@ -61,6 +62,8 @@ func _ready() -> void:
 	clock.near_end.connect(MusicManager._on_near_end)
 	clock.tree_exiting.connect(MusicManager._on_round_ended)
 	clock.start()
+	
+	next_day.pressed.connect(func(): clock.timeout.emit())
 
 func _input(event : InputEvent) -> void:
 	if not event is InputEventKey or event.is_echo():
