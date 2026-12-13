@@ -56,9 +56,7 @@ func _input(event: InputEvent) -> void:
 	elif Input.is_key_pressed(KEY_SPACE):
 		if not is_held and not (_is_pulling_down or _is_spinning):
 			_is_pulling_down = true
-			# Prevent space holds repeating sfx
-			if knob.global_position.y <= y_min:
-				SfxManager.play_lever_full()
+			SfxManager.play_lever_full()
 
 func _mouse_in_knob(mouse_pos : Vector2) -> bool:
 	var x_offset : float = knob.texture.region.size.x / 2
