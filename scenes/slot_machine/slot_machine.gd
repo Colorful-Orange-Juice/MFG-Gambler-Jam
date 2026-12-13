@@ -55,7 +55,8 @@ func _ready() -> void:
 	_init_weights()
 	
 	# Set reroll properties after spawning reels
-	_init_reroll_buttons()
+	#_init_reroll_buttons()
+	signals_received = reels.size()
 	
 	# Music related signals for speed up near end and reseting 
 	clock.near_end.connect(MusicManager._on_near_end)
