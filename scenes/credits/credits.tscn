@@ -30,7 +30,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 988.0
+offset_bottom = 1283.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 15
@@ -68,10 +68,16 @@ Jesus Ramirez
 [b]Art[/b]
 Abeyah Calpatura
 
+[b]Shader[/b]
+2D Shine Highlight by u/CowThing
+
 [b]Audio Engineering & Music[/b]
 Elijah Villanueva
 
-[b]Sound Effects[/b]
+[b]Sound Effects & Music Assets[/b]
+Pixabay Sound Library under Free Use
+16-Bit Game Station Soundfont
+Essential UI SFX by Willosuna
 
 [b]Font[/b]
 n Ndahneyo by wepfont"
