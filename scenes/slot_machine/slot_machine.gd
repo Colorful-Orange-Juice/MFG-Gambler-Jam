@@ -14,6 +14,7 @@ const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 @onready var next_day = $Timer/NextDay
 @onready var lever : SlotLever = $CanvasLayer/SlotLever
 @onready var clock: GameTimer = $Timer/GameTimer
+@onready var money_display: Control = $Currency/MoneyDisplay
 
 @export var DEBUG_SLOTS : bool = false
 
@@ -226,6 +227,7 @@ func _handle_spin_finshed() -> void:
 	var score : int = scoring.get_score(symbol_outcome)
 	if score > 0:
 		SfxManager.play_payout()
+		money_display.prepend_winnings(score, upgrade_data.payout_mul, spin_bet)
 		await _flash_winnings(symbol_outcome)
 		var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 		CurrencyManager.add_money(winnings)
