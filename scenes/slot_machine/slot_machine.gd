@@ -56,6 +56,14 @@ func _ready() -> void:
 	
 	clock.start()
 
+func _input(event : InputEvent) -> void:
+	if not event is InputEventKey or event.is_echo():
+		return
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		_change_bet_button(-1)
+	elif Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		_change_bet_button(1)
+
 func _init_reels() -> void:
 	# Create reels and add to scene
 	for i in range(upgrade_data.columns):
@@ -116,6 +124,26 @@ func _set_bet_buttons() -> void:
 			else:
 				child.disable()
 
+func _change_bet_button(dir : int) -> void:
+	var active_buttons : Array = []
+	var new_button : BetButton
+	for button in bets.find_children("BetButton*"):
+		if not (button as BetButton).disabled:
+			active_buttons.append(button)
+	var active : int = -1
+	for i in range(len(active_buttons)):
+		if (active_buttons[i] as BetButton).button_pressed:
+			active = i
+	if active == -1 or (active + dir) < 0:
+		new_button = active_buttons[0]
+	elif (active + dir) > len(active_buttons) - 1:
+		new_button = active_buttons[-1]
+	else:
+		new_button = active_buttons[active + dir]
+	new_button.toggle_mode = true
+	new_button.button_pressed = true
+	new_button.pressed.emit()
+
 func reroll_column(col : int) -> void:
 	if _target_grid.is_empty() or signals_received < reels.size():
 		return
@@ -123,7 +151,8 @@ func reroll_column(col : int) -> void:
 		return
 	
 	_rerolls_left -= 1
-	print("Rerolls left: %d" % _rerolls_left)
+	if DEBUG_SLOTS:
+		print("Rerolls left: %d" % _rerolls_left)
 	_set_rerolls_visible(_rerolls_left > 0)
 	
 	var col_targets : Array[int] = []
