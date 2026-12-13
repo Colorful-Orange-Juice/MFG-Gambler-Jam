@@ -46,7 +46,7 @@ func _ready() -> void:
 	_init_random_symbols()
 	_init_symbol_positions()
 	_init_scale_lines()
-	reroll_button.pressed.connect(_on_reroll_pressed)
+	#reroll_button.pressed.connect(_on_reroll_pressed)
 
 ## Shows or hides this reel's reroll button
 func set_reroll_available(available : bool) -> void:
