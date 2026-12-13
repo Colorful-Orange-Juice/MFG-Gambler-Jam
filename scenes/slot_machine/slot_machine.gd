@@ -200,6 +200,7 @@ func _handle_spin_finshed() -> void:
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
 	
+	await get_tree().process_frame
 	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
 		await get_tree().create_timer(1.0).timeout
 		clock.timeout.emit()

@@ -41,7 +41,8 @@ func _input(event: InputEvent) -> void:
 		if event.global_position.y < y_min or event.global_position.y > y_max:
 			return
 		knob.global_position.y = event.global_position.y
-	elif Input.is_key_pressed(KEY_SPACE):
+	elif event is InputEventKey and not event.is_echo() and \
+		 Input.is_key_pressed(KEY_SPACE):
 		if not is_held and not (_is_pulling_down or _is_spinning):
 			_is_pulling_down = true
 
