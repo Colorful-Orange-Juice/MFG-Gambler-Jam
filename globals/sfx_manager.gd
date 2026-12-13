@@ -3,6 +3,11 @@ var playback:AudioStreamPlaybackPolyphonic
 
 ## SfxManager (for global sfx) Scene References
 # ex: @onready var near_end_clock_sfx: AudioStreamPlayer2D = $NearEndClockSfx
+@onready var lever_grab_sfx: AudioStreamPlayer = $LeverGrabSfx
+@onready var lever_pull_1_sfx: AudioStreamPlayer = $LeverPull1Sfx
+@onready var lever_pull_2_sfx: AudioStreamPlayer = $LeverPull2Sfx
+@onready var spin_loop_sfx: AudioStreamPlayer = $SpinLoopSfx
+@onready var lever_full_sfx: AudioStreamPlayer = $LeverFullSfx
 
 ## Volume constants
 # ex: const IMPACT_VOLUME: float = -11.0
@@ -14,8 +19,15 @@ const MAX_NEW_PER_STEP: int = 2
 const MIN_PRIORITY: float = 0.0
 
 ## Values are for playback play_stream params: stream, volume, scale
+## Best used for UI Sfx
 const SFX : Dictionary = {
 	&"click": [preload("res://assets/audio/ui_sfx/confirm_03.ogg"), -9.0, 1.0],
+	&"bet_1": [preload("res://assets/audio/sfx/bet1.ogg"), 0.0, 1.0],
+	&"bet_2": [preload("res://assets/audio/sfx/bet2.ogg"), 0.0, 1.0],
+	&"bet_3": [preload("res://assets/audio/sfx/bet3.ogg"), 0.0, 1.0],
+	&"bet_5": [preload("res://assets/audio/sfx/bet4.ogg"), 0.0, 1.0],
+	&"bet_7": [preload("res://assets/audio/sfx/bet5.ogg"), 0.0, 1.0],
+	&"bet_11": [preload("res://assets/audio/sfx/bet6.ogg"), 0.0, 1.0],
 }
 
 ## Specified default click incase we need other UI click sound groups
@@ -71,9 +83,31 @@ func _physics_process(_delta: float) -> void:
 		poly_playback.play_stream(r.stream, 0.0, r.volume, r.pitch, AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
 	_poly_requests.clear()
 
-## Generic gameobject sfx functions (called by gameobject)
-#  func play_explosion() -> void:
+## Generic gameobject sfx function example (called by gameobject)
+# unc play_explosion() -> void:
 	#_explosion_playback.play_stream(EXPLOSION_SFX, 0.0, EXPLOSION_VOLUME, randf_range(0.9, 1.1), AudioServer.PLAYBACK_TYPE_DEFAULT, SFX_BUS)
+
+## Lever sfx (called by SlotLever)
+func play_lever_grab() -> void:
+	lever_grab_sfx.play()
+
+func play_lever_pull_1() -> void:
+	lever_pull_1_sfx.play()
+
+func play_lever_pull_2() -> void:
+	lever_pull_2_sfx.play()
+
+# Spacebar specific (grab + pull)
+func play_lever_full() -> void:
+	lever_full_sfx.play()
+
+## Slot spin loop (called by SlotMachine)
+func play_spin_loop() -> void:
+	spin_loop_sfx.play()
+
+func stop_spin_loop() -> void:
+	spin_loop_sfx.stop()
+
 ## Poly example
 # func impact_request(stream: AudioStream, speed: float) -> void:
 	#poly_request(_impact_playback, stream, speed, IMPACT_VOLUME, randf_range(0.8, 1.1))
@@ -87,7 +121,7 @@ func _enter_tree() -> void:
 func _on_node_added(node: Node) -> void:
 	if node is not BaseButton:
 		return
-	var click: StringName = DEFAULT_CLICK
+	var click: StringName = _get_click_sfx(node)
 	# ex: hover
 	# if not node.mouse_entered.is_connected(_play_hover):
 	# 	node.mouse_entered.connect(_play_hover)
@@ -100,4 +134,14 @@ func _on_node_added(node: Node) -> void:
 func _play_clicked(sfx_name: StringName) -> void:
 	var sfx: Array = SFX.get(sfx_name)
 	if sfx:
-		playback.play_stream(sfx[0], 0, sfx[1], sfx[2])
+		playback.play_stream(sfx[0], 0, sfx[1], sfx[2], AudioServer.PLAYBACK_TYPE_STREAM, SFX_BUS)
+
+## Checks specific button groups and returns click sfx StringName to overwrite default
+## StringName used for SFX dict lookup, else default
+func _get_click_sfx(node: Node) -> StringName:
+	# class name BetButton
+	if node is BetButton:
+		var bet_sfx: StringName = "bet_%d" % node.value
+		if SFX.get(bet_sfx):
+			return bet_sfx
+	return DEFAULT_CLICK

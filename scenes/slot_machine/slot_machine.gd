@@ -57,6 +57,9 @@ func _ready() -> void:
 	# Set reroll properties after spawning reels
 	_init_reroll_buttons()
 	
+	# Music related signals for speed up near end and reseting 
+	clock.near_end.connect(MusicManager._on_near_end)
+	clock.tree_exiting.connect(MusicManager._on_round_ended)
 	clock.start()
 
 func _input(event : InputEvent) -> void:
@@ -116,6 +119,10 @@ func spin() -> void:
 	
 	signals_received = 0
 	_target_grid = _roll_outcome()
+	
+	# play related sfx
+	SfxManager.play_lever_pull_2()
+	SfxManager.play_spin_loop()
 
 	if (DEBUG_SLOTS):
 		print("Transposed Matrix:")
@@ -174,6 +181,7 @@ func reroll_column(col : int) -> void:
 	_target_grid[col] = col_targets
 	
 	signals_received = reels.size() - 1
+	SfxManager.play_spin_loop()
 	reels[col].spin_to(col_targets, 10, BASE_SPIN_TIME)
 
 func _get_autoslot_payout() -> void:
@@ -198,6 +206,7 @@ func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
+		SfxManager.stop_spin_loop()
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
 		if (DEBUG_SLOTS):
@@ -251,6 +260,10 @@ func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 			transposed[c].append(matrix[r][c])
 	
 	return transposed
+
+func _exit_tree() -> void:
+	## Stops the loop if the round ends while a reel is still spinning
+	SfxManager.stop_spin_loop()
 
 func _flash_winnings(symbols: Array[Array]) -> void:
 	var tasks : Array[Callable] = []
