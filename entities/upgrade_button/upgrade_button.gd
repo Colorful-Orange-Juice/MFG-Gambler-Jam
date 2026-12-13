@@ -138,18 +138,21 @@ func _set_tooltip() -> void:
 		tooltip_desc += "Increases Reel Spin Speed\n"
 	if col_inc:
 		tooltip_desc += "Increases the Number of Rows and Columns by %d\n" % col_inc
+		tooltip_desc += "%d -> %d\n" % [data.columns, data.columns + col_inc]
 	if payout_inc:
 		tooltip_desc += "Increases Base Mutliplier by %0.2f\n" % payout_inc
+		tooltip_desc += "%0.2f -> %0.2f\n" % [data.payout_mul, data.payout_mul*payout_inc]
 	if bet_unlock:
 		tooltip_desc += tooltip_text + "\n"
 	if pattern:
 		tooltip_desc += tooltip_text + "\n"
 	if autoslot:
 		tooltip_desc += "Upgrades Your Auto Slot Payout to %d\n" % autoslot
+		tooltip_desc += "%d -> %d\n" % [data.autoslot, autoslot]
 	if free_spin:
-		tooltip_desc += "\n[color=gold]Awards 1 Free Spin[/color]\n"
+		tooltip_desc += "\n[color=gold]Awards %d Free Spin[/color]\n" % free_spin
 
-func _make_custom_tooltip(for_text: String) -> Object:
+func _make_custom_tooltip(_for_text: String) -> Object:
 	var tt = preload("res://entities/tooltip/tooltip.tscn").instantiate()
 	const STYLEBOX = preload("res://assets/resources/ui/tooltip/tooltip_panel_stylebox.tres")
 	var tt_str = F_STR % [text, cost, tooltip_desc]
