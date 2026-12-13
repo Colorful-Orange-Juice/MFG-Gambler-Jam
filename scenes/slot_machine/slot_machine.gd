@@ -217,6 +217,8 @@ func _handle_spin_finshed() -> void:
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
+			# play related sfx
+			SfxManager.play_payout()
 			await _flash_winnings(symbol_outcome)
 			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 			CurrencyManager.add_money(winnings)
