@@ -865,6 +865,7 @@ next_nodes = [NodePath("../ColumnUp4"), NodePath("../ColRoll")]
 col_inc = 1
 row_inc = 1
 <<<<<<< HEAD
+row_inc = 1
 
 [node name="ColumnUp4" parent="Buttons" unique_id=1693597464 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
