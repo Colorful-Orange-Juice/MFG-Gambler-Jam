@@ -125,3 +125,8 @@ func get_natural_size() -> Vector2:
 func apply_scale(s: float) -> void:
 	layout_node.scale = Vector2(s, s)
 	custom_minimum_size = get_natural_size() * s
+
+func get_symbols() -> Array[Symbol]:
+	var res = _symbols.duplicate()
+	res.sort_custom(func(a, b): return a.position.y < b.position.y)
+	return res.slice(1, res.size())
