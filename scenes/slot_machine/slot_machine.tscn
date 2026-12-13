@@ -33,123 +33,148 @@ upgrade_data = ExtResource("2_7r4ao")
 
 [node name="Scoring" parent="." unique_id=1750490014 instance=ExtResource("3_uxnkr")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1579469803]
+[node name="SlotMachineLayer" type="CanvasLayer" parent="." unique_id=158969717]
 
-[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=695343270]
-offset_right = 1920.0
-offset_bottom = 1080.0
-texture = ExtResource("4_uxnkr")
-
-[node name="SlotMachineBackground" type="TextureRect" parent="CanvasLayer" unique_id=1981513264]
-offset_left = -9.0
-offset_top = 82.0
-offset_right = 1911.0
-offset_bottom = 1162.0
-texture = ExtResource("3_cod6h")
-
-[node name="ReelCollection" type="HBoxContainer" parent="CanvasLayer" unique_id=1858446783]
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.085
-anchor_right = 0.85
-anchor_bottom = 0.85
-offset_left = -13.0
-offset_top = 90.2
-offset_right = -5.0
-offset_bottom = -23.0
+[node name="Background" type="TextureRect" parent="SlotMachineLayer" unique_id=695343270]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 1
+texture = ExtResource("4_uxnkr")
 
-[node name="SlotMachineForeground" type="TextureRect" parent="CanvasLayer" unique_id=106823387]
-offset_left = -9.0
-offset_top = 82.0
-offset_right = 1911.0
-offset_bottom = 1162.0
-texture = ExtResource("14_trrce")
-
-[node name="SlotLever" parent="CanvasLayer" unique_id=858807450 instance=ExtResource("3_trrce")]
-position = Vector2(1741, 319)
-return_speed = 1000
-flip_threshold = 0.7
-
-[node name="Bets" type="CanvasLayer" parent="." unique_id=252971166]
-
-[node name="ButtonContainer" type="HBoxContainer" parent="Bets" unique_id=373942931]
-anchors_preset = -1
-anchor_left = 0.114583336
-anchor_top = 0.85833335
-anchor_right = 0.8854167
-anchor_bottom = 0.96574074
-offset_left = -3.0
-offset_top = 27.0
-offset_right = -3.0
-offset_bottom = 27.0
+[node name="Indicators" type="Control" parent="SlotMachineLayer" unique_id=316792758]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-metadata/_edit_use_anchors_ = true
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="BetButton" parent="Bets/ButtonContainer" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
+[node name="GameTimer" parent="SlotMachineLayer/Indicators" unique_id=1880408512 instance=ExtResource("3_7r4ao")]
+layout_mode = 1
+scale = Vector2(0.8, 0.8)
 
-[node name="BetButton2" parent="Bets/ButtonContainer" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
-value = 2
-
-[node name="BetButton3" parent="Bets/ButtonContainer" unique_id=216888748 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
-value = 3
-
-[node name="BetButton4" parent="Bets/ButtonContainer" unique_id=1267473273 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
-value = 5
-
-[node name="BetButton5" parent="Bets/ButtonContainer" unique_id=1779887306 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
-value = 7
-
-[node name="BetButton6" parent="Bets/ButtonContainer" unique_id=1299175134 instance=ExtResource("5_c7vpv")]
-layout_mode = 2
-value = 11
-
-[node name="Currency" type="CanvasLayer" parent="." unique_id=2105990887]
-
-[node name="FreeSpinsDisplay" parent="Currency" unique_id=465310677 instance=ExtResource("12_80ynb")]
-offset_left = 1565.0
-offset_top = 64.0
-offset_right = -113.0
-offset_bottom = -971.0
-
-[node name="MoneyDisplay" parent="Currency" unique_id=1778548141 instance=ExtResource("13_k600i")]
+[node name="Displays" type="VBoxContainer" parent="SlotMachineLayer/Indicators" unique_id=812257007]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 0.0
-offset_left = -233.0
-offset_top = 1.0
-offset_right = -233.0
-offset_bottom = 1.0
+offset_left = -345.0
+offset_bottom = 69.0
 grow_horizontal = 0
-grow_vertical = 1
 
-[node name="Timer" type="CanvasLayer" parent="." unique_id=714139314]
+[node name="Margin" type="Control" parent="SlotMachineLayer/Indicators/Displays" unique_id=361206236]
+layout_mode = 2
 
-[node name="GameTimer" parent="Timer" unique_id=1880408512 instance=ExtResource("3_7r4ao")]
-offset_top = 1.0
-offset_bottom = 1.0
-scale = Vector2(0.8, 0.8)
+[node name="MoneyDisplay" parent="SlotMachineLayer/Indicators/Displays" unique_id=1778548141 instance=ExtResource("13_k600i")]
+layout_mode = 2
 
-[node name="NextDay" type="Button" parent="Timer" unique_id=1619600213]
+[node name="FreeSpinsDisplay" parent="SlotMachineLayer/Indicators/Displays" unique_id=465310677 instance=ExtResource("12_80ynb")]
+layout_mode = 2
+
+[node name="MachineLayout" type="Control" parent="SlotMachineLayer" unique_id=1840373262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SlotMachineBackground" type="TextureRect" parent="SlotMachineLayer/MachineLayout" unique_id=1981513264]
+layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.118229166
-anchor_top = -0.0027777778
-anchor_right = 0.2166368
-anchor_bottom = 0.07962963
-offset_left = -218.0
-offset_top = 973.0
-offset_right = -218.00003
-offset_bottom = 973.0
+anchor_top = 0.164
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_cod6h")
+
+[node name="ReelCollection" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout" unique_id=1858446783]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.145
+anchor_top = 0.162
+anchor_right = 0.845
+anchor_bottom = 0.83
+offset_bottom = -6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SlotMachineForeground" type="TextureRect" parent="SlotMachineLayer/MachineLayout" unique_id=106823387]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.165
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_trrce")
+metadata/_edit_use_anchors_ = true
+
+[node name="BetButtonContainer" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout" unique_id=373942931]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -706.0
+offset_top = -116.0
+offset_right = 706.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+alignment = 1
+
+[node name="BetButton" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+
+[node name="BetButton2" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+value = 2
+
+[node name="BetButton3" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=216888748 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+value = 3
+
+[node name="BetButton4" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1267473273 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+value = 5
+
+[node name="BetButton5" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1779887306 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+value = 7
+
+[node name="BetButton6" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1299175134 instance=ExtResource("5_c7vpv")]
+layout_mode = 2
+value = 11
+
+[node name="LeverLayout" type="Control" parent="SlotMachineLayer/MachineLayout" unique_id=256688080]
+layout_mode = 1
+anchor_left = 0.91
+anchor_top = 0.3
+anchor_right = 0.96
+anchor_bottom = 0.5
+
+[node name="SlotLever" parent="SlotMachineLayer/MachineLayout/LeverLayout" unique_id=858807450 instance=ExtResource("3_trrce")]
+return_speed = 1000
+flip_threshold = 0.7
+
+[node name="NextDay" type="Button" parent="SlotMachineLayer" unique_id=1619600213]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -85.0
+offset_right = 200.0
+grow_vertical = 0
 theme = SubResource("Theme_c7vpv")
 theme_override_colors/font_hover_color = Color(0.20844477, 0.67421025, 0.99999994, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.086113684, 0, 0.77845234, 1)
@@ -163,4 +188,3 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_ewjix")
 text = "End Day"
 icon_alignment = 1
 expand_icon = true
-metadata/_edit_use_anchors_ = true

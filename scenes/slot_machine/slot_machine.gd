@@ -4,17 +4,17 @@ class_name SlotMachine extends Node2D
 var symbol_data : SymbolData
 
 @onready var scoring = $Scoring
-@onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
+@onready var reel_collection : HBoxContainer = $SlotMachineLayer/MachineLayout/ReelCollection
 @export var max_reel_scale : float = 0.5
 # Width of one column in unscaled units, lower = bigger symbols
 @export var column_units : float = 370.0
 const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 
-@onready var bets: HBoxContainer = $Bets/ButtonContainer
-@onready var next_day = $Timer/NextDay
-@onready var lever : SlotLever = $CanvasLayer/SlotLever
-@onready var clock: GameTimer = $Timer/GameTimer
-@onready var money_display: Control = $Currency/MoneyDisplay
+@onready var bets: HBoxContainer = $SlotMachineLayer/MachineLayout/BetButtonContainer
+@onready var next_day = $SlotMachineLayer/NextDay
+@onready var lever : SlotLever = $SlotMachineLayer/MachineLayout/LeverLayout/SlotLever
+@onready var clock: GameTimer = $SlotMachineLayer/Indicators/GameTimer
+@onready var money_display: Control = $SlotMachineLayer/Indicators/Displays/MoneyDisplay
 
 @export var DEBUG_SLOTS : bool = false
 

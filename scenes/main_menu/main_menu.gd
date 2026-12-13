@@ -1,8 +1,8 @@
 extends Node
 
-@onready var play_button = $Play
-@onready var credits_button = $Credits
-@onready var title = $AnimatedSprite2D
+@onready var play_button = $MainMenuLayout/VBoxContainer/PlayButton/Play
+@onready var credits_button = $MainMenuLayout/VBoxContainer/CreditsButton/Credits
+@onready var title = $MainMenuLayout/VBoxContainer/Control/GameIcon
 
 # hover animation settings
 @export var hover_distance: float = 6.0
@@ -21,9 +21,9 @@ func _ready():
 	title.play()
 
 # will play animations when hovering or not
-func setup_button(button):
-	var anim = button.get_node("AnimatedSprite2D")
-	var label = button.get_node("Label")
+func setup_button(button : Button):
+	var anim = button.get_parent().find_child("AnimatedSprite2D*")
+	var label = button.get_parent().find_child("Label*")
 
 	var original_position = anim.position
 	var original_label_position = label.position

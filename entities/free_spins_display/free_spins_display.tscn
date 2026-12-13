@@ -9,23 +9,21 @@ font_size = 64
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
-[node name="FreeSpinsDisplay" type="Control" unique_id=465310677]
-layout_mode = 3
+[node name="FreeSpinsDisplay" type="HBoxContainer" unique_id=773300947]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1678.0
-offset_bottom = -1035.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 2
 script = ExtResource("1_da2gr")
 
 [node name="Label" type="Label" parent="." unique_id=1092415744]
-layout_mode = 0
-anchor_right = 0.9504132
-anchor_bottom = 1.0
-offset_right = -190.0
-offset_bottom = -22.0
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+size_flags_vertical = 0
 text = "Free Spins: 100"
 label_settings = SubResource("LabelSettings_751a5")
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
