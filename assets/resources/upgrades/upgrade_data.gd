@@ -13,7 +13,6 @@ enum PATTERNS {
 @export var rows : int
 @export var max_bet : int
 @export var reroll_level : int
-@export var symbol_swap : bool
 @export var payout_mul : float
 @export var pattern_tiers : Dictionary[PATTERNS, int]
 ## represents daily payout for autoslot
@@ -26,6 +25,25 @@ func properties() -> Dictionary:
 		"rows" : rows,
 		"bet" : max_bet,
 		"reroll_level" : reroll_level,
-		"pattern_tiers" : pattern_tiers,
 		"payout_mul" : payout_mul,
+		"pattern_tiers" : pattern_tiers,
+		"autoslot": autoslot
 	}
+
+func replace_upgrades(data : Dictionary) -> void:
+	if data.has("spin_speed"):
+		spin_speed = data["spin_speed"]
+	if data.has("cols"):
+		columns = data["cols"]
+	if data.has("rows"):
+		rows = data["rows"]
+	if data.has("bet"):
+		max_bet = data["bet"]
+	if data.has("reroll_level"):
+		reroll_level = data["reroll_level"]
+	if data.has("payout_mul"):
+		payout_mul = data["payout_mul"]
+	if data.has("pattern_tiers"):
+		pattern_tiers = data["pattern_tiers"]
+	if data.has("autoslot"):
+		autoslot = data["autoslot"]
