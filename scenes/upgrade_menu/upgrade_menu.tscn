@@ -651,6 +651,7 @@ icon = ExtResource("5_svxmu")
 flat = true
 next_nodes = [NodePath("../ColumnUp2")]
 col_inc = 1
+row_inc = 1
 
 [node name="ColumnUp2" parent="Buttons" unique_id=1386724581 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -670,6 +671,7 @@ icon = ExtResource("5_svxmu")
 flat = true
 next_nodes = [NodePath("../ColumnUp3"), NodePath("../PatternɅ"), NodePath("../PatternV")]
 col_inc = 1
+row_inc = 1
 
 [node name="ColumnUp3" parent="Buttons" unique_id=1964374514 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -689,6 +691,7 @@ icon = ExtResource("5_svxmu")
 flat = true
 next_nodes = [NodePath("../ColRoll"), NodePath("../ColRoll2"), NodePath("../ColRoll3")]
 col_inc = 1
+row_inc = 1
 
 [node name="ColRoll" parent="Buttons" unique_id=1573738260 instance=ExtResource("4_qmlff")]
 visible = false
