@@ -205,26 +205,28 @@ func _roll_outcome() -> Array[Array]:
 func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
-	if (signals_received >= reels.size()):
-		SfxManager.stop_spin_loop()
-		var symbol_outcome : Array[Array] = _get_symbol_outcome()
+	if (signals_received < reels.size()):
+		return
 		
-		if (DEBUG_SLOTS):
-			print("Symbol Outcomes")
-			print(symbol_outcome)
-		
-		var score : int = scoring.get_score(symbol_outcome)
-		if score > 0:
-			await _flash_winnings(symbol_outcome)
-			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
-			CurrencyManager.add_money(winnings)
-			if (DEBUG_SLOTS):
-				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
-		
-		# Give functinality back to lever
-		lever.handle_spins_finished()
+	SfxManager.stop_spin_loop()
 	
-	await get_tree().process_frame
+	var symbol_outcome : Array[Array] = _get_symbol_outcome()
+	
+	if (DEBUG_SLOTS):
+		print("Symbol Outcomes")
+		print(symbol_outcome)
+	
+	var score : int = scoring.get_score(symbol_outcome)
+	if score > 0:
+		await _flash_winnings(symbol_outcome)
+		var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
+		CurrencyManager.add_money(winnings)
+		if (DEBUG_SLOTS):
+			print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+	
+	# Give functinality back to lever
+	lever.handle_spins_finished()
+
 	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
 		await get_tree().create_timer(1.0).timeout
 		clock.timeout.emit()
