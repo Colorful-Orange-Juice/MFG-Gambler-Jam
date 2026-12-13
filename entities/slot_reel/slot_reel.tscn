@@ -8,7 +8,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x1t2j"]
 atlas = ExtResource("2_esl2c")
-region = Rect2(732.569, 182.825, 90, 672)
+region = Rect2(707.784, 206.825, 90, 672)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jioss"]
 atlas = ExtResource("4_rol4m")

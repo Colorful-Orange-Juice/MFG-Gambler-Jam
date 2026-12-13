@@ -19,6 +19,7 @@ var scored_horizon : bool = false
 var scored_vert : bool = false
 var scored_v : bool = false
 var scored_w : bool = false
+var is_scored : bool = false
 
 func randomize() -> void:
 	_set_attrs(symbol_data.SYMBOLS.pick_random())
@@ -43,11 +44,40 @@ func scored(pattern_type : int) -> void:
 	match pattern_type:
 		DIAGONAL:
 			scored_diagonal = true
+			is_scored = true
 		HORIZONTAL:
 			scored_horizon = true
+			is_scored = true
 		VERTICAL:
 			scored_vert = true
+			is_scored = true
 		V:
 			scored_v = true
+			is_scored = true
 		W:
 			scored_w = true
+			is_scored = true
+
+func flash() -> void:
+	if (!is_scored):
+		return
+	
+	# Reset is_scored 
+	reset_scoring()
+	
+	var mat : ShaderMaterial = (sprite.material as ShaderMaterial)
+	var start : float = randf_range(0, 0.3)
+	mat.set_shader_parameter("progress", start)
+	
+	var tween : Tween = create_tween()
+	tween.tween_property(mat, "shader_parameter/progress", 1.0, 2.2)
+	await tween.finished
+	mat.set_shader_parameter("progress", 0.0)
+
+func reset_scoring() -> void:
+	scored_diagonal = false
+	scored_horizon = false
+	scored_vert = false
+	scored_v = false
+	scored_w = false
+	is_scored = false

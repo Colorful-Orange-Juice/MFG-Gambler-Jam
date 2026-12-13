@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://c3fnev7joopx1"
 CurrencyManager="*uid://mh8pyrijpfyc"
 MusicManager="*uid://5o0wif3dm8cu"
 SfxManager="*uid://dqs84r24xqowh"
+RunTasks="*uid://bkvocmfuiggcn"
 
 [display]
 

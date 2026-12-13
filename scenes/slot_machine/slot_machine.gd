@@ -6,6 +6,8 @@ var symbol_data : SymbolData
 @onready var scoring = $Scoring
 @onready var reel_collection : HBoxContainer = $CanvasLayer/ReelCollection
 @export var max_reel_scale : float = 0.5
+# Width of one column in unscaled units, lower = bigger symbols
+@export var column_units : float = 370.0
 const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 
 @onready var bets: HBoxContainer = $Bets/ButtonContainer
@@ -13,6 +15,7 @@ const SLOT_REEL = preload("res://entities/slot_reel/slot_reel.tscn")
 @onready var clock: GameTimer = $Timer/GameTimer
 
 @export var DEBUG_SLOTS : bool = false
+
 
 ## List of reels in the scene, built in ready
 var reels : Array[SlotReel] = []
@@ -78,13 +81,23 @@ func _init_reels() -> void:
 		reels.append(reel)
 		reel_collection.add_child(reel)
 	
-	# Scale the reels
-	var natural : Vector2 = reels[0].get_natural_size()
+	# Give every reel an equal slice of the window
+	var count : int = reels.size()
+	var sep : float = reel_collection.get_theme_constant("separation")
 	var available : Vector2 = reel_collection.size
-	var reel_scale : float = minf(available.x / (natural.x * upgrade_data.columns), available.y / natural.y)
+	var slot := Vector2((available.x - sep * (count - 1)) / count, available.y)
+	var reel_scale : float = minf(slot.x / column_units, slot.y / (upgrade_data.rows * SlotReel.TILE_SIZE))
 	
-	for reel in reels:
-		reel.apply_scale(reel_scale)
+	for i in count:
+		# Left half of the machine curves "(", right half curves ")"
+		var show_left : bool = i > 0 and i <= count / 2.0
+		var show_right : bool = i < count - 1 and i + 1 > count / 2.0
+		reels[i].layout_column(slot, reel_scale, show_left, show_right, sep / 2.0 / reel_scale)
+	
+	for i in count:
+		var show_left : bool = i > 0 and i <= count / 2.0
+		var show_right : bool = i < count - 1 and i + 1 > count / 2.0
+		reels[i].layout_column(slot, reel_scale, show_left, show_right, sep / 2.0 / reel_scale)
 
 func _init_reroll_buttons() -> void:
 	_set_rerolls_visible(_rerolls_left > 0)
@@ -193,9 +206,7 @@ func _handle_spin_finshed() -> void:
 	signals_received += 1
 	
 	if (signals_received >= reels.size()):
-		lever.handle_spins_finished()
 		SfxManager.stop_spin_loop()
-		
 		var symbol_outcome : Array[Array] = _get_symbol_outcome()
 		
 		if (DEBUG_SLOTS):
@@ -204,10 +215,14 @@ func _handle_spin_finshed() -> void:
 		
 		var score : int = scoring.get_score(symbol_outcome)
 		if score > 0:
+			await _flash_winnings(symbol_outcome)
 			var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
 			CurrencyManager.add_money(winnings)
 			if (DEBUG_SLOTS):
 				print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
+		
+		# Give functinality back to lever
+		lever.handle_spins_finished()
 	
 	if CurrencyManager.money == 0 and CurrencyManager.free_spins == 0:
 		await get_tree().create_timer(1.0).timeout
@@ -217,13 +232,9 @@ func _handle_spin_finshed() -> void:
 func _get_symbol_outcome() -> Array[Array]:
 	var symbols : Array[Array] = []
 	
-	for col in _target_grid.size():
-		symbols.append([])
-		for row in _target_grid[0].size():
-			var sym : Symbol = Symbol.new()
-			sym.set_to(_target_grid[col][row], false)
-			symbols[col].append(sym)
-	
+	for reel in reels:
+		symbols.append(reel.get_symbols())
+
 	return _transpose_matrix(symbols)
 
 ## Shows a reroll button under every reel, or hides them all
@@ -253,3 +264,12 @@ func _transpose_matrix(matrix: Array[Array]) -> Array[Array]:
 func _exit_tree() -> void:
 	## Stops the loop if the round ends while a reel is still spinning
 	SfxManager.stop_spin_loop()
+
+func _flash_winnings(symbols: Array[Array]) -> void:
+	var tasks : Array[Callable] = []
+	
+	for r in symbols:
+		for symbol in r:
+			tasks.append(symbol.flash)
+			
+	await RunTasks.run_all(tasks)
