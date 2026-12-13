@@ -94,14 +94,13 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_cod6h")
 
-[node name="ReelCollection" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout" unique_id=1858446783]
+[node name="ReelCollection" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout/SlotMachineBackground" unique_id=1858446783]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.145
-anchor_top = 0.162
-anchor_right = 0.845
-anchor_bottom = 0.83
-offset_bottom = -6.1035156e-05
+anchor_left = 0.15
+anchor_top = 0.09
+anchor_right = 0.85
+anchor_bottom = 0.75
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
@@ -116,44 +115,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("14_trrce")
 metadata/_edit_use_anchors_ = true
 
-[node name="BetButtonContainer" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout" unique_id=373942931]
+[node name="BetButtonContainer" type="HBoxContainer" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground" unique_id=373942931]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.863
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -706.0
-offset_top = -116.0
-offset_right = 706.0
+anchor_bottom = 0.914
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 3
 alignment = 1
 
-[node name="BetButton" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
+[node name="BetButton" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=1725218437 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 
-[node name="BetButton2" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
+[node name="BetButton2" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=1129320507 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 value = 2
 
-[node name="BetButton3" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=216888748 instance=ExtResource("5_c7vpv")]
+[node name="BetButton3" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=216888748 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 value = 3
 
-[node name="BetButton4" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1267473273 instance=ExtResource("5_c7vpv")]
+[node name="BetButton4" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=1267473273 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 value = 5
 
-[node name="BetButton5" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1779887306 instance=ExtResource("5_c7vpv")]
+[node name="BetButton5" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=1779887306 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 value = 7
 
-[node name="BetButton6" parent="SlotMachineLayer/MachineLayout/BetButtonContainer" unique_id=1299175134 instance=ExtResource("5_c7vpv")]
+[node name="BetButton6" parent="SlotMachineLayer/MachineLayout/SlotMachineForeground/BetButtonContainer" unique_id=1299175134 instance=ExtResource("5_c7vpv")]
 layout_mode = 2
 value = 11
 
