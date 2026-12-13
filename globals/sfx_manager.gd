@@ -2,7 +2,8 @@ extends Node
 var playback:AudioStreamPlaybackPolyphonic
 
 ## SfxManager (for global sfx) Scene References
-# ex: @onready var near_end_clock_sfx: AudioStreamPlayer2D = $NearEndClockSfx
+@onready var near_end_sfx: AudioStreamPlayer = $NearEndSfx
+@onready var round_end_sfx: AudioStreamPlayer = $RoundEndSfx
 @onready var lever_grab_sfx: AudioStreamPlayer = $LeverGrabSfx
 @onready var lever_pull_1_sfx: AudioStreamPlayer = $LeverPull1Sfx
 @onready var lever_pull_2_sfx: AudioStreamPlayer = $LeverPull2Sfx
@@ -107,6 +108,13 @@ func play_spin_loop() -> void:
 
 func stop_spin_loop() -> void:
 	spin_loop_sfx.stop()
+
+## Round sfx (called by SlotMachine timer)
+func play_near_end() -> void:
+	near_end_sfx.play()
+
+func play_round_end() -> void:
+	round_end_sfx.play()
 
 ## Poly example
 # func impact_request(stream: AudioStream, speed: float) -> void:

@@ -57,9 +57,11 @@ func _ready() -> void:
 	# Set reroll properties after spawning reels
 	_init_reroll_buttons()
 	
-	# Music related signals for speed up near end and reseting 
+	# Music and sfx related signals for speed up near end and reseting 
 	clock.near_end.connect(MusicManager._on_near_end)
 	clock.tree_exiting.connect(MusicManager._on_round_ended)
+	clock.near_end.connect(SfxManager.play_near_end)
+	clock.tree_exiting.connect(SfxManager.play_round_end)
 	clock.start()
 
 func _input(event : InputEvent) -> void:
