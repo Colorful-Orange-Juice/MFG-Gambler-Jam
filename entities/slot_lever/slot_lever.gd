@@ -53,7 +53,8 @@ func _input(event: InputEvent) -> void:
 			return
 		knob.global_position.y = event.global_position.y
 		_update_pull_sfx()
-	elif Input.is_key_pressed(KEY_SPACE):
+	elif event is InputEventKey and not event.is_echo() and \
+		 Input.is_key_pressed(KEY_SPACE):
 		if not is_held and not (_is_pulling_down or _is_spinning):
 			_is_pulling_down = true
 			SfxManager.play_lever_full()
