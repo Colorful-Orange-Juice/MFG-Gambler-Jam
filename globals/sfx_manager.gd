@@ -24,6 +24,7 @@ const MIN_PRIORITY: float = 0.0
 ## Best used for UI Sfx
 const SFX : Dictionary = {
 	&"click": [preload("res://assets/audio/ui_sfx/confirm_03.ogg"), -7.5, 1.0],
+	&"error": [preload("res://assets/audio/ui_sfx/error_02.ogg"), -8.0, 1.0],
 	&"bet_1": [preload("res://assets/audio/sfx/bet1.ogg"), 0.0, 1.0],
 	&"bet_2": [preload("res://assets/audio/sfx/bet2.ogg"), 0.0, 1.0],
 	&"bet_3": [preload("res://assets/audio/sfx/bet3.ogg"), 0.0, 1.0],
@@ -138,9 +139,13 @@ func _on_node_added(node: Node) -> void:
 	# if not node.mouse_entered.is_connected(_play_hover):
 	# 	node.mouse_entered.connect(_play_hover)
 	var on_pressed: Callable = _play_clicked.bind(click)
-	#	Check if button has no connection to signal yet (new button instance)
+	# Check if button has no connection to signal yet (new button instance)
 	if not node.pressed.is_connected(on_pressed):
 		node.pressed.connect(on_pressed)
+
+## Disabled UI click function (called by UpgradeButton)
+func play_error() -> void:
+	_play_clicked(&"error")
 
 ## Global UI play sfx function
 func _play_clicked(sfx_name: StringName) -> void:

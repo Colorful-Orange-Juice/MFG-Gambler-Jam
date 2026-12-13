@@ -24,16 +24,17 @@ bus = &"Sfx"
 
 [node name="LeverPull2Sfx" type="AudioStreamPlayer" parent="." unique_id=514576549]
 stream = ExtResource("4_u1jee")
-volume_db = -3.0
+volume_db = -2.5
 bus = &"Sfx"
 
 [node name="LeverFullSfx" type="AudioStreamPlayer" parent="." unique_id=143179095]
 stream = ExtResource("5_u1jee")
-volume_db = -5.474
+volume_db = -4.5
 bus = &"Sfx"
 
 [node name="SpinLoopSfx" type="AudioStreamPlayer" parent="." unique_id=642992902]
 stream = ExtResource("5_7xywy")
+volume_db = 0.4
 bus = &"Sfx"
 
 [node name="NearEndSfx" type="AudioStreamPlayer" parent="." unique_id=92266189]
@@ -43,7 +44,7 @@ bus = &"Sfx"
 
 [node name="RoundEndSfx" type="AudioStreamPlayer" parent="." unique_id=2008211477]
 stream = ExtResource("8_x20va")
-volume_db = -2.0
+volume_db = -6.0
 bus = &"Sfx"
 
 [node name="PayoutSfx" type="AudioStreamPlayer" parent="." unique_id=915865253]
