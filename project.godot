@@ -35,6 +35,10 @@ window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
+[gui]
+
+timers/tooltip_delay_sec=0.35
+
 [input]
 
 zoom_in={

@@ -5,21 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://jxq4xwcbnuu8" path="res://assets/tree_icons/background_tree.png" id="3_qmlff"]
 [ext_resource type="PackedScene" uid="uid://cu28wtmvsrjrn" path="res://entities/money_display/money_display.tscn" id="3_r76p8"]
 [ext_resource type="FontFile" uid="uid://bqxb40fggdpda" path="res://assets/font/Ndahneyo-Yqyd2.otf" id="3_svxmu"]
-[ext_resource type="Texture2D" uid="uid://fb2p2m45pwu2" path="res://assets/resources/upgrades/icons/spin_speed.tres" id="4_as4o6"]
 [ext_resource type="Texture2D" uid="uid://dyf0xopf3alry" path="res://assets/resources/ui/next_day/next_day_pressed.tres" id="4_ctlxy"]
 [ext_resource type="Texture2D" uid="uid://g8c1hot0kvx0" path="res://assets/resources/ui/next_day/next_day_unpressed.tres" id="4_gymdi"]
 [ext_resource type="PackedScene" uid="uid://diwr0qcu3jf4r" path="res://entities/upgrade_button/upgrade_button.tscn" id="4_qmlff"]
 [ext_resource type="PackedScene" uid="uid://dwfd3bo82sjsi" path="res://entities/free_spins_display/free_spins_display.tscn" id="4_wkm5d"]
-[ext_resource type="Texture2D" uid="uid://b5gf5h2nj7bal" path="res://assets/resources/upgrades/icons/column.tres" id="5_svxmu"]
-[ext_resource type="Texture2D" uid="uid://d0g6bj2jug6ao" path="res://assets/resources/upgrades/icons/reroll.tres" id="6_r76p8"]
-[ext_resource type="Texture2D" uid="uid://bcoh1xpm6hx27" path="res://assets/resources/upgrades/icons/diagonal_pattern.tres" id="9_56iq1"]
-[ext_resource type="Texture2D" uid="uid://btewk2jusic88" path="res://assets/resources/upgrades/icons/m_pattern.tres" id="9_ctlxy"]
-[ext_resource type="Texture2D" uid="uid://o38hc1smdfed" path="res://assets/resources/upgrades/icons/autoslot.tres" id="9_rarux"]
-[ext_resource type="Texture2D" uid="uid://h0hfps1btt74" path="res://assets/resources/upgrades/icons/wedge_pattern.tres" id="10_56iq1"]
-[ext_resource type="Texture2D" uid="uid://c23nkkhxsmwqd" path="res://assets/resources/upgrades/icons/vertical_pattern.tres" id="10_l8wnv"]
-[ext_resource type="Texture2D" uid="uid://c7ayim1m5drto" path="res://assets/resources/upgrades/icons/payout.tres" id="11_l8wnv"]
-[ext_resource type="Texture2D" uid="uid://dwbmecdjhv1s3" path="res://assets/resources/upgrades/icons/horizontal_pattern.tres" id="11_pe33x"]
-[ext_resource type="Texture2D" uid="uid://b83tyoj8bk5xw" path="res://assets/resources/upgrades/icons/bet.tres" id="12_pe33x"]
+[ext_resource type="Texture2D" uid="uid://erbv4qfcqqi2" path="res://assets/tree_icons/reroll.png" id="15_l8wnv"]
 
 [sub_resource type="Theme" id="Theme_ps246"]
 default_font_size = 50
@@ -38,6 +28,288 @@ font = ExtResource("3_svxmu")
 font_size = 64
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_splbf"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gf052"]
+atlas = SubResource("CompressedTexture2D_splbf")
+region = Rect2(194, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggl2a"]
+atlas = SubResource("CompressedTexture2D_splbf")
+region = Rect2(194, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmcnr"]
+atlas = SubResource("CompressedTexture2D_splbf")
+region = Rect2(194, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bkow"]
+atlas = SubResource("CompressedTexture2D_splbf")
+region = Rect2(194, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctlxy"]
+atlas = SubResource("CompressedTexture2D_splbf")
+region = Rect2(194, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_80ld1"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56iq1"]
+atlas = SubResource("CompressedTexture2D_80ld1")
+region = Rect2(578, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8wnv"]
+atlas = SubResource("CompressedTexture2D_80ld1")
+region = Rect2(578, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rarux"]
+atlas = SubResource("CompressedTexture2D_80ld1")
+region = Rect2(578, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pysuj"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ii24"]
+atlas = SubResource("CompressedTexture2D_pysuj")
+region = Rect2(386, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdxcw"]
+atlas = SubResource("CompressedTexture2D_pysuj")
+region = Rect2(386, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gymdi"]
+atlas = SubResource("CompressedTexture2D_pysuj")
+region = Rect2(386, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fa5up"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh688"]
+atlas = SubResource("CompressedTexture2D_fa5up")
+region = Rect2(770, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjni7"]
+atlas = SubResource("CompressedTexture2D_fa5up")
+region = Rect2(770, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkm5d"]
+atlas = SubResource("CompressedTexture2D_fa5up")
+region = Rect2(770, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l10pn"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b4oi"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3b3n"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjwj3"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hmil"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnaa4"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chu60"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cr6r6"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hubw"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y83uo"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfq55"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r76p8"]
+atlas = SubResource("CompressedTexture2D_l10pn")
+region = Rect2(2, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rndia"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvtse"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8fcj"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4j5x"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puac5"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhdtx"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpkvm"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qb488"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svxmu"]
+atlas = SubResource("CompressedTexture2D_rndia")
+region = Rect2(1346, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beuxy"]
+atlas = ExtResource("15_l8wnv")
+region = Rect2(264, 259, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pe33x"]
+atlas = ExtResource("15_l8wnv")
+region = Rect2(264, 259, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_hhi35"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7av2"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ufqo"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sh4jf"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr0mc"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1cji"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_as4o6"]
+atlas = SubResource("CompressedTexture2D_hhi35")
+region = Rect2(1538, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bf613"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odieh"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j2yn"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nrhk"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq7bi"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhnnr"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dq14u"]
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ivem8"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pek51"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w04ra"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foko5"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhren"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rikhh"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8tsy"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aug0s"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yecon"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77uyj"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5isx"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qphsy"]
+atlas = SubResource("CompressedTexture2D_ivem8")
+region = Rect2(1730, 193, 189, 190)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r87sm"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1j7k4"]
+atlas = SubResource("CompressedTexture2D_r87sm")
+region = Rect2(1154, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_go54r"]
+atlas = SubResource("CompressedTexture2D_r87sm")
+region = Rect2(1154, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0egat"]
+atlas = SubResource("CompressedTexture2D_r87sm")
+region = Rect2(1154, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amxkp"]
+atlas = SubResource("CompressedTexture2D_r87sm")
+region = Rect2(1154, 193, 189, 190)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sug5l"]
+atlas = SubResource("CompressedTexture2D_r87sm")
+region = Rect2(1154, 193, 189, 190)
 
 [node name="UpgradeMenu" type="Control" unique_id=365608588]
 layout_mode = 3
@@ -134,8 +406,8 @@ offset_top = -3.0
 offset_right = 222.0
 offset_bottom = 337.0
 tooltip_text = "This One is on the House!
-Upgrades Your Auto Slot Payout to 3
-Awards 1 Free Spin"
+
+Upgrades Your Auto Slot Payout to 3"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -150,8 +422,9 @@ theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 disabled = false
 text = "Auto Slot"
-icon = ExtResource("9_rarux")
+icon = SubResource("AtlasTexture_gf052")
 flat = true
+cost = 0
 next_nodes = [NodePath("../Speed1"), NodePath("../BetUp"), NodePath("../Diag1"), NodePath("../Hori1"), NodePath("../Vert1"), NodePath("../ColumnUp1"), NodePath("../AutoSlots1")]
 free_spin = 1
 autoslot = 3
@@ -177,8 +450,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Auto Slot+"
-icon = ExtResource("9_rarux")
+icon = SubResource("AtlasTexture_ggl2a")
 flat = true
+cost = 30
 next_nodes = [NodePath("../AutoSlots2")]
 autoslot = 10
 
@@ -203,8 +477,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Auto Slot++"
-icon = ExtResource("9_rarux")
+icon = SubResource("AtlasTexture_vmcnr")
 flat = true
+cost = 100
 next_nodes = [NodePath("../AutoSlots3")]
 autoslot = 25
 
@@ -229,8 +504,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Auto Slot+++"
-icon = ExtResource("9_rarux")
+icon = SubResource("AtlasTexture_0bkow")
 flat = true
+cost = 225
 next_nodes = [NodePath("../AutoSlots4")]
 autoslot = 50
 
@@ -255,8 +531,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Auto Slot++++"
-icon = ExtResource("9_rarux")
+icon = SubResource("AtlasTexture_ctlxy")
 flat = true
+cost = 650
 autoslot = 100
 
 [node name="Diag1" parent="Buttons" unique_id=738225994 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
@@ -280,7 +557,7 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Diagonal +"
-icon = ExtResource("9_56iq1")
+icon = SubResource("AtlasTexture_56iq1")
 flat = true
 next_nodes = [NodePath("../Diag2")]
 pattern = 3
@@ -306,8 +583,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Diagonal ++"
-icon = ExtResource("9_56iq1")
+icon = SubResource("AtlasTexture_l8wnv")
 flat = true
+cost = 22
 next_nodes = [NodePath("../Diag3")]
 pattern = 3
 
@@ -318,8 +596,7 @@ offset_left = 1006.0
 offset_top = 915.0
 offset_right = 1353.0
 offset_bottom = 1255.0
-tooltip_text = "Upgrades Diagonal Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Diagonal Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -333,8 +610,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Diagonal +++"
-icon = ExtResource("9_56iq1")
+icon = SubResource("AtlasTexture_rarux")
 flat = true
+cost = 44
 next_nodes = [NodePath("../AllMult3")]
 free_spin = 1
 pattern = 3
@@ -359,9 +637,8 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Vertical +
-"
-icon = ExtResource("10_l8wnv")
+text = "Vertical +"
+icon = SubResource("AtlasTexture_6ii24")
 flat = true
 next_nodes = [NodePath("../Vert2")]
 pattern = 2
@@ -387,8 +664,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Vertical ++"
-icon = ExtResource("10_l8wnv")
+icon = SubResource("AtlasTexture_hdxcw")
 flat = true
+cost = 22
 next_nodes = [NodePath("../Vert3")]
 pattern = 2
 
@@ -399,8 +677,7 @@ offset_left = -69.0
 offset_top = -1324.0
 offset_right = 261.0
 offset_bottom = -984.0
-tooltip_text = "Upgrades Vertical Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Vertical Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -414,8 +691,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Vertical +++"
-icon = ExtResource("10_l8wnv")
+icon = SubResource("AtlasTexture_gymdi")
 flat = true
+cost = 44
 next_nodes = [NodePath("../AllMult6")]
 free_spin = 1
 pattern = 2
@@ -440,9 +718,10 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Horizontal +"
-icon = ExtResource("11_pe33x")
+icon = SubResource("AtlasTexture_rh688")
 flat = true
 next_nodes = [NodePath("../Hori2")]
+pattern = 1
 
 [node name="Hori2" parent="Buttons" unique_id=429761716 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -464,9 +743,11 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Horizontal ++"
-icon = ExtResource("11_pe33x")
+icon = SubResource("AtlasTexture_yjni7")
 flat = true
+cost = 22
 next_nodes = [NodePath("../Hori3")]
+pattern = 1
 
 [node name="Hori3" parent="Buttons" unique_id=448077733 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -474,8 +755,7 @@ layout_mode = 0
 offset_left = 1628.0
 offset_right = 2021.0
 offset_bottom = 339.0
-tooltip_text = "Upgrades Horizontal Pattern Multiplier by 1
-Awards 1 Free Spin"
+tooltip_text = "Upgrades Horizontal Pattern Multiplier by 1"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -489,10 +769,12 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Horizontal +++"
-icon = ExtResource("11_pe33x")
+icon = SubResource("AtlasTexture_wkm5d")
 flat = true
+cost = 44
 next_nodes = [NodePath("../AllMult4")]
 free_spin = 1
+pattern = 1
 
 [node name="Speed1" parent="Buttons" unique_id=1881857799 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -501,8 +783,7 @@ offset_left = -400.0
 offset_top = -293.0
 offset_right = -185.0
 offset_bottom = 47.0
-tooltip_text = "Increases Reel Spin Speed
-Awards 1 Free Spin"
+tooltip_text = "Increases Reel Spin Speed"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -516,7 +797,7 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_0b4oi")
 flat = true
 next_nodes = [NodePath("../Speed2")]
 spin_speed = 0.1
@@ -543,8 +824,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed ++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_e3b3n")
 flat = true
+cost = 55
 next_nodes = [NodePath("../Speed3")]
 spin_speed = 0.1
 
@@ -569,8 +851,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_wjwj3")
 flat = true
+cost = 121
 next_nodes = [NodePath("../Speed4")]
 spin_speed = 0.2
 
@@ -595,8 +878,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed ++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_3hmil")
 flat = true
+cost = 167
 next_nodes = [NodePath("../Speed5")]
 spin_speed = 0.1
 
@@ -621,8 +905,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_nnaa4")
 flat = true
+cost = 242
 next_nodes = [NodePath("../Speed6")]
 spin_speed = 0.1
 
@@ -647,8 +932,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed ++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_chu60")
 flat = true
+cost = 330
 next_nodes = [NodePath("../Speed7")]
 spin_speed = 0.1
 
@@ -673,8 +959,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_cr6r6")
 flat = true
+cost = 484
 next_nodes = [NodePath("../Speed8")]
 spin_speed = 0.1
 
@@ -699,8 +986,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed ++++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_0hubw")
 flat = true
+cost = 638
 next_nodes = [NodePath("../Speed9")]
 spin_speed = 0.1
 
@@ -725,8 +1013,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +++++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_y83uo")
 flat = true
+cost = 759
 next_nodes = [NodePath("../Speed10")]
 spin_speed = 0.1
 
@@ -751,8 +1040,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed ++++++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_pfq55")
 flat = true
+cost = 999
 next_nodes = [NodePath("../Speed11")]
 spin_speed = 0.1
 
@@ -763,8 +1053,7 @@ offset_left = -3400.0
 offset_top = -3293.0
 offset_right = -2851.0
 offset_bottom = -2953.0
-tooltip_text = "Increases Reel Spin Speed
-Awards 11 Free Spins"
+tooltip_text = "Increases Reel Spin Speed"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -778,8 +1067,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Speed +++++++++++"
-icon = ExtResource("4_as4o6")
+icon = SubResource("AtlasTexture_r76p8")
 flat = true
+cost = 1111
 next_nodes = [NodePath("../AllMult7"), NodePath("../AllMult8"), NodePath("../AllMult9")]
 spin_speed = 0.1
 free_spin = 11
@@ -805,8 +1095,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid +"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_bvtse")
 flat = true
+cost = 44
 next_nodes = [NodePath("../ColumnUp2")]
 col_inc = 1
 row_inc = 1
@@ -832,8 +1123,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid ++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_e8fcj")
 flat = true
+cost = 111
 next_nodes = [NodePath("../ColumnUp3"), NodePath("../PatternɅ")]
 col_inc = 1
 row_inc = 1
@@ -859,9 +1151,10 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid +++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_a4j5x")
 flat = true
-next_nodes = [NodePath("../ColumnUp4"), NodePath("../ColRoll")]
+cost = 333
+next_nodes = [NodePath("../ColumnUp4")]
 col_inc = 1
 row_inc = 1
 
@@ -886,8 +1179,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid ++++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_puac5")
 flat = true
+cost = 1111
 next_nodes = [NodePath("../ColumnUp5")]
 col_inc = 1
 row_inc = 1
@@ -913,9 +1207,10 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid +++++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_mhdtx")
 flat = true
-next_nodes = [NodePath("../ColumnUp6"), NodePath("../ColRoll2")]
+cost = 3690
+next_nodes = [NodePath("../ColumnUp6")]
 col_inc = 1
 row_inc = 1
 
@@ -940,8 +1235,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid ++++++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_qpkvm")
 flat = true
+cost = 7890
 next_nodes = [NodePath("../ColumnUp7")]
 col_inc = 1
 row_inc = 1
@@ -967,13 +1263,14 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid +++++++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_qb488")
 flat = true
+cost = 9999
 next_nodes = [NodePath("../ColumnUp8")]
 col_inc = 1
 row_inc = 1
 
-[node name="ColumnUp8" parent="Buttons" unique_id=1792580795 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
+[node name="ColumnUp8" parent="Buttons" unique_id=1792580795 instance=ExtResource("4_qmlff")]
 visible = false
 layout_mode = 0
 offset_left = -102.0
@@ -994,9 +1291,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Grid ++++++++"
-icon = ExtResource("5_svxmu")
+icon = SubResource("AtlasTexture_svxmu")
 flat = true
-next_nodes = [NodePath("../ColRoll3")]
+cost = 11111
 col_inc = 1
 row_inc = 1
 
@@ -1021,8 +1318,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Reroll +"
-icon = ExtResource("6_r76p8")
+icon = SubResource("AtlasTexture_beuxy")
 flat = true
+cost = 121
 reroll_col = 1
 
 [node name="ColRoll2" parent="Buttons" unique_id=2055172031 instance=ExtResource("4_qmlff")]
@@ -1046,8 +1344,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Reroll +"
-icon = ExtResource("6_r76p8")
+icon = SubResource("AtlasTexture_pe33x")
 flat = true
+cost = 1111
 reroll_col = 1
 
 [node name="ColRoll3" parent="Buttons" unique_id=30143293 instance=ExtResource("4_qmlff")]
@@ -1071,8 +1370,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Reroll +"
-icon = ExtResource("6_r76p8")
+icon = SubResource("AtlasTexture_pe33x")
 flat = true
+cost = 6767
 reroll_col = 1
 
 [node name="PatternM" parent="Buttons" unique_id=814884945 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
@@ -1082,8 +1382,7 @@ offset_left = -1272.0
 offset_top = 1636.0
 offset_right = -838.0
 offset_bottom = 1976.0
-tooltip_text = "Unlocks the M / W Patterns for Scoring with a Base Multiplier of 5
-Awards 1 Free Spin"
+tooltip_text = "Unlocks the M / W Patterns for Scoring with a Base Multiplier of 5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1097,8 +1396,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern +"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_c7av2")
 flat = true
+cost = 66
 next_nodes = [NodePath("../PatternM2")]
 free_spin = 1
 pattern = 5
@@ -1124,8 +1424,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern ++"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_4ufqo")
 flat = true
+cost = 222
 next_nodes = [NodePath("../PatternM3")]
 pattern = 5
 
@@ -1150,8 +1451,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern +++"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_sh4jf")
 flat = true
+cost = 555
 next_nodes = [NodePath("../PatternM4")]
 pattern = 5
 
@@ -1176,8 +1478,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern ++++"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_jr0mc")
 flat = true
+cost = 1111
 next_nodes = [NodePath("../PatternM5")]
 pattern = 5
 
@@ -1202,8 +1505,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern +++++"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_o1cji")
 flat = true
+cost = 2222
 next_nodes = [NodePath("../PatternM6")]
 pattern = 5
 
@@ -1228,8 +1532,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "M / W Pattern ++++++"
-icon = ExtResource("9_ctlxy")
+icon = SubResource("AtlasTexture_as4o6")
 flat = true
+cost = 3333
 next_nodes = [NodePath("../AllMult1")]
 pattern = 5
 
@@ -1240,8 +1545,7 @@ offset_left = -620.0
 offset_top = 1259.0
 offset_right = -202.0
 offset_bottom = 1623.0
-tooltip_text = "Unlocks the V / Ʌ Patterns for Scoring with a Base Multiplier of 4
-Awards 1 Free Spin"
+tooltip_text = "Unlocks the V / Ʌ Patterns for Scoring with a Base Multiplier of 4"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1255,8 +1559,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Ʌ / V Pattern +"
-icon = ExtResource("10_56iq1")
+icon = SubResource("AtlasTexture_odieh")
 flat = true
+cost = 33
 next_nodes = [NodePath("../PatternɅ2"), NodePath("../PatternM")]
 free_spin = 1
 pattern = 4
@@ -1281,9 +1586,10 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Ʌ  / V Pattern ++"
-icon = ExtResource("10_56iq1")
+text = "Ʌ / V Pattern ++"
+icon = SubResource("AtlasTexture_6j2yn")
 flat = true
+cost = 66
 next_nodes = [NodePath("../PatternɅ3")]
 pattern = 4
 
@@ -1308,8 +1614,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Ʌ / V Pattern +++"
-icon = ExtResource("10_56iq1")
+icon = SubResource("AtlasTexture_1nrhk")
 flat = true
+cost = 121
 next_nodes = [NodePath("../PatternɅ4")]
 pattern = 4
 
@@ -1334,8 +1641,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Ʌ / V Pattern ++++"
-icon = ExtResource("10_56iq1")
+icon = SubResource("AtlasTexture_jq7bi")
 flat = true
+cost = 222
 next_nodes = [NodePath("../PatternɅ5")]
 pattern = 4
 
@@ -1360,8 +1668,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Ʌ / V Pattern +++++"
-icon = ExtResource("10_56iq1")
+icon = SubResource("AtlasTexture_fhnnr")
 flat = true
+cost = 444
 next_nodes = [NodePath("../PatternɅ6")]
 pattern = 4
 
@@ -1386,8 +1695,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Ʌ / V Pattern +++++"
-icon = ExtResource("10_56iq1")
+icon = SubResource("AtlasTexture_dq14u")
 flat = true
+cost = 888
 next_nodes = [NodePath("../AllMult2")]
 pattern = 4
 
@@ -1398,8 +1708,7 @@ offset_left = -1821.0
 offset_top = 3957.0
 offset_right = -1481.0
 offset_bottom = 4297.0
-tooltip_text = "Increases Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increases Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1413,8 +1722,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_pek51")
 flat = true
+cost = 4444
 next_nodes = [NodePath("../AllMult11")]
 payout_inc = 1.5
 free_spin = 3
@@ -1426,8 +1736,7 @@ offset_left = -1469.0
 offset_top = 4573.0
 offset_right = -1129.0
 offset_bottom = 4913.0
-tooltip_text = "Increases Base Mutliplier by 1.75
-Awards 3 Free Spins"
+tooltip_text = "Increases Base Mutliplier by 1.75"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1441,8 +1750,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.75"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_w04ra")
 flat = true
+cost = 6767
 requirements = [NodePath("../AllMult1"), NodePath("../AllMult2")]
 payout_inc = 1.75
 free_spin = 3
@@ -1454,8 +1764,7 @@ offset_left = -1125.0
 offset_top = 3957.0
 offset_right = -785.0
 offset_bottom = 4297.0
-tooltip_text = "Increase Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increase Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1469,8 +1778,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_foko5")
 flat = true
+cost = 1111
 next_nodes = [NodePath("../AllMult11")]
 payout_inc = 1.5
 free_spin = 3
@@ -1496,8 +1806,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.25"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_nhren")
 flat = true
+cost = 333
 next_nodes = [NodePath("../AllMult5")]
 payout_inc = 1.25
 
@@ -1522,8 +1833,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.25"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_rikhh")
 flat = true
+cost = 333
 next_nodes = [NodePath("../AllMult5")]
 payout_inc = 1.25
 
@@ -1534,8 +1846,7 @@ offset_left = 1947.0
 offset_top = 712.0
 offset_right = 2168.0
 offset_bottom = 1052.0
-tooltip_text = "Increase Base Multiplier by 1.5
-Awards 3 Free Spins"
+tooltip_text = "Increase Base Multiplier by 1.5"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1549,8 +1860,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_j8tsy")
 flat = true
+cost = 777
 requirements = [NodePath("../AllMult3"), NodePath("../AllMult4")]
 payout_inc = 1.5
 free_spin = 3
@@ -1576,8 +1888,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_aug0s")
 flat = true
+cost = 333
 payout_inc = 1.5
 
 [node name="AllMult7" parent="Buttons" unique_id=1491480015 instance=ExtResource("4_qmlff")]
@@ -1601,8 +1914,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_yecon")
 flat = true
+cost = 3333
 payout_inc = 1.5
 
 [node name="AllMult8" parent="Buttons" unique_id=112878603 instance=ExtResource("4_qmlff")]
@@ -1626,8 +1940,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5"
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_77uyj")
 flat = true
+cost = 2222
 payout_inc = 1.5
 
 [node name="AllMult9" parent="Buttons" unique_id=1892002009 instance=ExtResource("4_qmlff")]
@@ -1650,10 +1965,10 @@ theme_override_colors/icon_pressed_color = Color(0.49019608, 0.49019608, 0.49019
 theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
-text = "Payout x1.75
-"
-icon = ExtResource("11_l8wnv")
+text = "Payout x1.75"
+icon = SubResource("AtlasTexture_o5isx")
 flat = true
+cost = 4444
 payout_inc = 1.75
 
 [node name="AllMult10" parent="Buttons" unique_id=1092239734 instance=ExtResource("4_qmlff")]
@@ -1678,8 +1993,9 @@ theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Payout x1.5
 "
-icon = ExtResource("11_l8wnv")
+icon = SubResource("AtlasTexture_qphsy")
 flat = true
+cost = 333
 payout_inc = 1.5
 
 [node name="BetUp" parent="Buttons" unique_id=1916831395 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
@@ -1703,7 +2019,7 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Bet Up"
-icon = ExtResource("12_pe33x")
+icon = SubResource("AtlasTexture_1j7k4")
 flat = true
 next_nodes = [NodePath("../BetUp2")]
 bet_unlock = true
@@ -1729,8 +2045,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Bet Up"
-icon = ExtResource("12_pe33x")
+icon = SubResource("AtlasTexture_go54r")
 flat = true
+cost = 33
 next_nodes = [NodePath("../BetUp3")]
 bet_unlock = true
 
@@ -1755,8 +2072,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Bet Up"
-icon = ExtResource("12_pe33x")
+icon = SubResource("AtlasTexture_0egat")
 flat = true
+cost = 55
 next_nodes = [NodePath("../BetUp4")]
 bet_unlock = true
 
@@ -1781,8 +2099,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Bet Up"
-icon = ExtResource("12_pe33x")
+icon = SubResource("AtlasTexture_amxkp")
 flat = true
+cost = 77
 next_nodes = [NodePath("../BetUp5")]
 bet_unlock = true
 
@@ -1793,8 +2112,7 @@ offset_left = 1713.0
 offset_top = -1621.0
 offset_right = 1910.0
 offset_bottom = -1281.0
-tooltip_text = "Unlocks the Ability to Bet with 11 Money
-Awards 5 Free Spins"
+tooltip_text = "Unlocks the Ability to Bet with 11 Money"
 theme_override_colors/font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_focus_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 theme_override_colors/font_pressed_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
@@ -1808,8 +2126,9 @@ theme_override_colors/icon_hover_color = Color(0.49019608, 0.49019608, 0.4901960
 theme_override_colors/icon_hover_pressed_color = Color(0.49, 0.49, 0.49, 1)
 theme_override_colors/icon_disabled_color = Color(1, 1, 1, 1)
 text = "Bet Up"
-icon = ExtResource("12_pe33x")
+icon = SubResource("AtlasTexture_sug5l")
 flat = true
+cost = 111
 next_nodes = [NodePath("../AllMult10")]
 bet_unlock = true
 free_spin = 5

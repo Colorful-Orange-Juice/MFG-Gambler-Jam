@@ -1,7 +1,8 @@
 [gd_resource type="AtlasTexture" format=3 uid="uid://h0hfps1btt74"]
 
-[ext_resource type="Texture2D" uid="uid://ddnnlclkx85a7" path="res://assets/tree_icons/^_pattern.png" id="1_8pxxo"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bf613"]
+load_path = "res://.godot/imported/icon_sheet.png-25e6fa6e215943c89d4dc94515881ca2.ctex"
 
 [resource]
-atlas = ExtResource("1_8pxxo")
-region = Rect2(1532, 263, 189, 190)
+atlas = SubResource("CompressedTexture2D_bf613")
+region = Rect2(962, 193, 189, 190)
