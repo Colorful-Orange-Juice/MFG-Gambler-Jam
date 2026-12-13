@@ -864,6 +864,7 @@ flat = true
 next_nodes = [NodePath("../ColumnUp4"), NodePath("../ColRoll")]
 col_inc = 1
 row_inc = 1
+<<<<<<< HEAD
 
 [node name="ColumnUp4" parent="Buttons" unique_id=1693597464 node_paths=PackedStringArray("next_nodes") instance=ExtResource("4_qmlff")]
 visible = false
@@ -999,6 +1000,8 @@ flat = true
 next_nodes = [NodePath("../ColRoll3")]
 col_inc = 1
 row_inc = 1
+=======
+>>>>>>> cacfe9f (initial weights and values)
 
 [node name="ColRoll" parent="Buttons" unique_id=1573738260 instance=ExtResource("4_qmlff")]
 visible = false
