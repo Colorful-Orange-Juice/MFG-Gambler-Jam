@@ -21,5 +21,6 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 script = ExtResource("2_asbca")
 data = ExtResource("3_kmlqg")
+cost = 11
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

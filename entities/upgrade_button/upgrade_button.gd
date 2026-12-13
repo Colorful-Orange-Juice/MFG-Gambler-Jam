@@ -25,14 +25,19 @@ const INITIAL_MULT = {
 var x_center : float
 var y_center : float
 
+signal bought
+
 func _ready() -> void:
 	if not x_center and not y_center:
 		call_deferred("_set_center")
+	call_deferred("_update_background")
+	CurrencyManager.money_updated.connect(_update_background)
 
 func _on_pressed() -> void:
 	if CurrencyManager.spend_money(cost):
 		_apply_upgrade()
 		_reveal_next()
+		bought.emit()
 
 func _reveal_next() -> void:
 	disabled = true
@@ -97,6 +102,14 @@ func _get_icon_center() -> Vector2:
 func _set_center() -> void:
 	x_center = size.x/2
 	y_center = icon.get_size().y/2
+
+func _update_background(_money : int = 0) -> void:
+	if CurrencyManager.money >= cost:
+		print(name, " can buy")
+		icon.region.position.y = 193
+		return
+	icon.region.position.y = 0
+	print(name, " cant buy", CurrencyManager.money, " cost:", cost)
 
 func _increase_max_bet() -> void:
 	match data.max_bet:
