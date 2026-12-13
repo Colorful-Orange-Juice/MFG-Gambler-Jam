@@ -88,4 +88,4 @@ func _on_play_pressed():
 
 # go to credit scene
 func _on_credits_pressed():
-	pass
+	get_tree().change_scene_to_file("res://scenes/credits/credits.tscn")
