@@ -3,7 +3,7 @@ extends Node2D
 @export var upgrade_menu : PackedScene
 @export var slot : PackedScene
 @export var game_over : PackedScene
-@export var debt : int = 10000
+@export var debt : int = 1_000_000
 @export_range(1.00, 1.1) var interest : float = 1.02
 
 var upgrade_menu_node : Node

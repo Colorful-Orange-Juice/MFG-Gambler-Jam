@@ -324,10 +324,12 @@ script = ExtResource("1_vkj85")
 layer = -1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1036039022]
-offset_right = 1920.0
-offset_bottom = 1080.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("3_qmlff")
-metadata/_edit_use_anchors_ = true
 
 [node name="MouseFilter" type="TextureRect" parent="." unique_id=371659006]
 clip_contents = true
@@ -380,17 +382,22 @@ text = "Debt: 100"
 label_settings = SubResource("LabelSettings_gymdi")
 metadata/_edit_use_anchors_ = true
 
-[node name="MoneyDisplay" parent="MouseFilter/CanvasLayer" unique_id=1778548141 instance=ExtResource("3_r76p8")]
-offset_left = 1691.0
-offset_top = 31.0
-offset_right = 1691.0
-offset_bottom = 31.0
+[node name="VBoxContainer" type="VBoxContainer" parent="MouseFilter/CanvasLayer" unique_id=509692822]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -345.0
+offset_bottom = 134.0
+grow_horizontal = 0
 
-[node name="FreeSpinsDisplay" parent="MouseFilter/CanvasLayer" unique_id=465310677 instance=ExtResource("4_wkm5d")]
-offset_left = 1535.0
-offset_top = 100.0
-offset_right = -143.0
-offset_bottom = -935.0
+[node name="Margin" type="Control" parent="MouseFilter/CanvasLayer/VBoxContainer" unique_id=886378381]
+layout_mode = 2
+
+[node name="MoneyDisplay" parent="MouseFilter/CanvasLayer/VBoxContainer" unique_id=1778548141 instance=ExtResource("3_r76p8")]
+layout_mode = 2
+
+[node name="FreeSpinsDisplay" parent="MouseFilter/CanvasLayer/VBoxContainer" unique_id=465310677 instance=ExtResource("4_wkm5d")]
+layout_mode = 2
 
 [node name="Buttons" type="Control" parent="." unique_id=624531947]
 anchors_preset = 0
