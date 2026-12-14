@@ -38,6 +38,11 @@ const DEFAULT_CLICK = &"click"
 ## Output bus name
 const SFX_BUS = "Sfx"
 
+## winnings/balance ratio for each extra payout sound
+@export var payout_thresholds: Array[float] = [0.03, 0.09, 0.2, 0.4, 0.7]
+## Seconds between each payout sound
+@export var payout_offset: float = 0.05
+
 ## Generic polyphony stream for sfx, controls polyphony
 # ex: var _impact_playback: AudioStreamPlaybackPolyphonic
 ## Queued poly_request() calls, shared by every poly stream
@@ -111,8 +116,19 @@ func play_spin_loop() -> void:
 func stop_spin_loop() -> void:
 	spin_loop_sfx.stop()
 
-func play_payout() -> void:
-	payout_sfx.play()
+func play_payout(winnings: int, balance: int) -> void:
+	for i in payout_count(winnings, balance):
+		payout_sfx.play()
+		await get_tree().create_timer(payout_offset).timeout
+
+# Returns number of payout sfx to play based on threshold
+func payout_count(winnings: int, balance: int) -> int:
+	var ratio: float = float(winnings) / maxi(balance, 1)
+	var count: int = 1
+	for threshold in payout_thresholds:
+		if ratio >= threshold:
+			count += 1
+	return count
 
 ## Round sfx (called by SlotMachine timer)
 func play_near_end() -> void:

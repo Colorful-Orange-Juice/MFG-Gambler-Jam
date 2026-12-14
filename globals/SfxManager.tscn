@@ -49,5 +49,6 @@ bus = &"Sfx"
 
 [node name="PayoutSfx" type="AudioStreamPlayer" parent="." unique_id=915865253]
 stream = ExtResource("9_x20va")
-volume_db = -1.0
+volume_db = -1.5
+max_polyphony = 6
 bus = &"Sfx"
