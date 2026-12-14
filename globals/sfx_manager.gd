@@ -155,6 +155,8 @@ func _on_node_added(node: Node) -> void:
 	# if not node.mouse_entered.is_connected(_play_hover):
 	# 	node.mouse_entered.connect(_play_hover)
 	var on_pressed: Callable = _play_clicked.bind(click)
+	if node is UpgradeButton:
+		on_pressed = _play_upgrade_clicked.bind(node)
 	# Check if button has no connection to signal yet (new button instance)
 	if not node.pressed.is_connected(on_pressed):
 		node.pressed.connect(on_pressed)
@@ -162,6 +164,10 @@ func _on_node_added(node: Node) -> void:
 ## Disabled UI click function (called by UpgradeButton)
 func play_error() -> void:
 	_play_clicked(&"error")
+
+## UpgradeButton bought state updates first
+func _play_upgrade_clicked(button: UpgradeButton) -> void:
+	_play_clicked(DEFAULT_CLICK if button.already_bought else &"error")
 
 ## Global UI play sfx function
 func _play_clicked(sfx_name: StringName) -> void:
