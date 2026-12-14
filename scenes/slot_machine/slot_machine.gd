@@ -226,10 +226,10 @@ func _handle_spin_finshed() -> void:
 	
 	var score : int = scoring.get_score(symbol_outcome)
 	if score > 0:
-		SfxManager.play_payout()
 		money_display.prepend_winnings(score, upgrade_data.payout_mul, spin_bet)
-		await _flash_winnings(symbol_outcome)
 		var winnings : int = round(upgrade_data.payout_mul * spin_bet * score)
+		SfxManager.play_payout(winnings, CurrencyManager.money)
+		await _flash_winnings(symbol_outcome)
 		CurrencyManager.add_money(winnings)
 		if (DEBUG_SLOTS):
 			print("Bet: %d, Score: %d, Winnings: %d" % [spin_bet, score, winnings])
